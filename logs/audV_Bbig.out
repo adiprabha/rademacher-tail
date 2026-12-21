@@ -1,0 +1,9 @@
+[small] maxw=8 n=2..12: multisets=125961 unimodal-residual=21471 violations(unimodal)=0 violations(non-unimodal)=0
+[small] min slack 1/8-Pr over unimodal = 0 at [1, 1, 1]
+[small] min POSITIVE slack over unimodal = 1/128 at [2, 1, 1, 1, 1, 1, 1, 1]
+[small] equality cases (unimodal) = 326
+[small] 200 random cross-checks vs src.enum: OK (seed 1)
+
+real	0m40.305s
+user	0m40.033s
+sys	0m0.004s

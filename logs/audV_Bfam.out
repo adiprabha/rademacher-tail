@@ -1,0 +1,7 @@
+[K1,K2,1^i,2^j  i<=40 j<=15] residuals=655 unimodal=655 vectors tested=512500 violations=0 min slack=0 at ((2, 2), (2,))
+[K1,K2,1^i,3^j  i<=40 j<=12] residuals=532 unimodal=468 vectors tested=349948 violations=0 min slack=0 at ((3, 3), (3,))
+[K1,K2,c^j,1^i  c=4..8 i<=30 j<=8] residuals=1240 unimodal=307 vectors tested=207392 violations=0 min slack=0 at ((4, 4), (4,))
+
+real	0m10.423s
+user	0m10.320s
+sys	0m0.038s

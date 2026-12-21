@@ -1,0 +1,58 @@
+{'n': 27880, 'cert': 13116, 'viol': 0, 'new': 9693, 'new_even_P8': 9693, 'uncov': 5360}
+examples newly covered (vector, mode, 1-8Pr, P++ parts):
+   [2, 2, 2] + 4 more tail [1, 2] len 7 U 0.12500 []
+   [2, 2, 2] + 5 more tail [1, 2] len 8 U 0.40625 []
+   [2, 2, 2] + 6 more tail [1, 2] len 9 U 0.60938 []
+   [2, 2, 2] + 7 more tail [1, 2] len 10 U 0.31250 []
+   [2, 2, 2] + 8 more tail [1, 2] len 11 U 0.53125 []
+   [2, 2, 2] + 9 more tail [1, 2] len 12 U 0.22461 []
+   [2, 2, 2] + 10 more tail [1, 2] len 13 U 0.45605 []
+   [2, 2, 2] + 11 more tail [1, 2] len 14 U 0.14258 []
+   [2, 2, 2] + 12 more tail [1, 2] len 15 U 0.38428 []
+   [2, 2, 2] + 13 more tail [1, 2] len 16 U 0.56592 []
+   [2, 2, 2] + 14 more tail [1, 2] len 17 U 0.31592 []
+   [2, 2, 2] + 15 more tail [1, 2] len 18 U 0.50757 []
+   [2, 2, 2] + 16 more tail [1, 2] len 19 U 0.25085 []
+   [2, 2, 2] + 17 more tail [1, 2] len 20 U 0.45105 []
+   [2, 2, 2] + 18 more tail [1, 2] len 21 U 0.18893 []
+   [2, 2, 2] + 19 more tail [1, 2] len 22 U 0.39641 []
+   [2, 2, 2] + 20 more tail [1, 2] len 23 U 0.55737 []
+   [2, 2, 2] + 21 more tail [1, 2] len 24 U 0.34367 []
+   [2, 2, 2] + 22 more tail [1, 2] len 25 U 0.51179 []
+   [2, 2, 2] + 23 more tail [1, 2] len 26 U 0.29279 []
+   [2, 2, 2] + 24 more tail [1, 2] len 27 U 0.46723 []
+   [2, 2, 2] + 25 more tail [1, 2] len 28 U 0.24373 []
+   [2, 2, 2] + 26 more tail [1, 2] len 29 U 0.42376 []
+   [2, 2, 2] + 27 more tail [1, 2] len 30 U 0.19644 []
+   [2, 2, 2] + 28 more tail [1, 2] len 31 U 0.38140 []
+   [2, 2, 2] + 29 more tail [1, 2] len 32 U 0.52946 []
+   [2, 2, 2] + 30 more tail [1, 2] len 33 U 0.34016 []
+   [2, 2, 2] + 31 more tail [1, 2] len 34 U 0.49318 []
+   [2, 2, 2] + 32 more tail [1, 2] len 35 U 0.30005 []
+   [2, 2, 2] + 33 more tail [1, 2] len 36 U 0.45754 []
+   [2, 2, 2] + 34 more tail [1, 2] len 37 U 0.26104 []
+   [2, 2, 2] + 35 more tail [1, 2] len 38 U 0.42259 []
+   [2, 2, 2] + 36 more tail [1, 2] len 39 U 0.22313 []
+   [2, 2, 2] + 37 more tail [1, 2] len 40 U 0.38834 []
+   [2, 2, 2] + 38 more tail [1, 2] len 41 U 0.52332 []
+   [2, 2, 2] + 39 more tail [1, 2] len 42 U 0.35480 []
+   [2, 2, 2] + 40 more tail [1, 2] len 43 U 0.49349 []
+   [3, 2, 2] + 5 more tail [1, 2] len 8 U 0.43750 []
+   [3, 2, 2] + 6 more tail [1, 2] len 9 U 0.10938 []
+   [3, 2, 2] + 7 more tail [1, 2] len 10 U 0.36719 []
+examples uncovered by mixture and by all of P1..P9:
+   [4, 4, 4, 1] len 10 slack 0.20312
+   [4, 4, 4, 1] len 11 slack 0.35156
+   [4, 4, 4, 1] len 12 slack 0.19531
+   [4, 4, 4, 1] len 13 slack 0.34473
+   [4, 4, 4, 1] len 14 slack 0.17627
+   [4, 4, 4, 1] len 15 slack 0.32935
+   [5, 4, 4, 1] len 12 slack 0.21289
+   [5, 4, 4, 1] len 13 slack 0.35449
+   [5, 4, 4, 1] len 14 slack 0.20312
+   [5, 4, 4, 1] len 15 slack 0.34546
+   [5, 5, 4, 1] len 12 slack 0.23047
+   [5, 5, 4, 1] len 13 slack 0.36426
+   [5, 5, 4, 1] len 14 slack 0.22998
+   [5, 5, 4, 1] len 15 slack 0.36157
+   [5, 5, 5, 1] len 12 slack 0.24805

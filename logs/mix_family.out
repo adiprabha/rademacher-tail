@@ -1,0 +1,16 @@
+NEW (outside P1..P9 incl. P8): K1=21 K2=8 c=8 r=12 k=732 n=746  1-8Pr=0.380891  per-vector u=205/512
+NEW (outside P1..P9 incl. P8): K1=15 K2=15 c=8 r=12 k=732 n=746  1-8Pr=0.380091  per-vector u=27/64
+NEW (outside P1..P9 incl. P8): K1=21 K2=8 c=8 r=12 k=733 n=747  1-8Pr=0.353567  per-vector u=27/64
+NEW (outside P1..P9 incl. P8): K1=15 K2=15 c=8 r=12 k=733 n=747  1-8Pr=0.352639  per-vector u=227/512
+NEW (outside P1..P9 incl. P8): K1=21 K2=8 c=8 r=12 k=739 n=753  1-8Pr=0.351044  per-vector u=217/512
+NEW (outside P1..P9 incl. P8): K1=15 K2=15 c=8 r=12 k=739 n=753  1-8Pr=0.350060  per-vector u=229/512
+NEW (outside P1..P9 incl. P8): K1=21 K2=8 c=8 r=16 k=976 n=994  1-8Pr=0.346333  per-vector u=61/128
+NEW (outside P1..P9 incl. P8): K1=15 K2=15 c=8 r=16 k=976 n=994  1-8Pr=0.390674  per-vector u=233/512
+NEW (outside P1..P9 incl. P8): K1=22 K2=22 c=8 r=16 k=976 n=994  1-8Pr=0.361250  per-vector u=181/512
+NEW (outside P1..P9 incl. P8): K1=21 K2=8 c=8 r=16 k=977 n=995  1-8Pr=0.370128  per-vector u=233/512
+NEW (outside P1..P9 incl. P8): K1=15 K2=15 c=8 r=16 k=977 n=995  1-8Pr=0.366660  per-vector u=245/512
+NEW (outside P1..P9 incl. P8): K1=22 K2=22 c=8 r=16 k=977 n=995  1-8Pr=0.382902  per-vector u=175/512
+NEW (outside P1..P9 incl. P8): K1=21 K2=8 c=8 r=16 k=983 n=1001  1-8Pr=0.368132  per-vector u=117/256
+NEW (outside P1..P9 incl. P8): K1=15 K2=15 c=8 r=16 k=983 n=1001  1-8Pr=0.364622  per-vector u=123/256
+NEW (outside P1..P9 incl. P8): K1=22 K2=22 c=8 r=16 k=983 n=1001  1-8Pr=0.381231  per-vector u=11/32
+family: 15 members outside P1..P9 tested exactly, 0 violations

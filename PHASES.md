@@ -13,3 +13,4 @@ Each later session starts with: "Read RESTART.md, PHASES.md and CLAUDE.md, then 
 - Phase 2: done (2026-12-21). Outcome PATH-C. See logs/decisions.md, logs/worst_S.md.
 - Phase 3: done (2026-12-21). The n = 12 all-real run timed out at 2 h (about 680 of 4,138 subtrees, 0 open); n = 12 uncovered.
 - Phase 4: done (2026-12-21), 12 of 12 subagent calls. Frozen: Theorem P+ (C-0037), packet memos/packet_C-0037.md. Next: Phase 5 (see RESTART.md).
+- Phase 5: tasks 0-4d done (2026-12-21); round 4 (external claimed complete proof) audited: Theorem 3 three times, each glue group twice, no disputed step; C-FINAL frozen as PROPOSED pending the assembly audit (memos/proof_status.md). Report: memos/report_phase5.md. Next: see RESTART.md.

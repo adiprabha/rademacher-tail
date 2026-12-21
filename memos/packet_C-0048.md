@@ -1,5 +1,8 @@
 # Statement-only packet for C-0048 (Theorem P++), frozen 2026-12-21 19:00Z (v2: P9 equality criterion unconditional; P10, P11 added)
 
+> v3 note (2026-12-21 21:35Z, director): region P8 is now **a₁ ≤ 1/4, unconditional** (claim C-0053, two reviewers; inclusive event C-0054). The conditional P8 below (a₁ ≤ 24711/100000, resting on Keller–Klein Prop 4.2) is contained in it and is kept only because the fresh replay (memos/replay_C-0048.md) was run against this text.
+
+
 No proofs here. Self-contained; nothing else in the repository is needed to understand the statement.
 
 **Setting.** n ≥ 1, real a with Σ a_i² = 1, ε_i iid uniform ±1, X = Σ a_i ε_i. Sort magnitudes a₁ ≥ a₂ ≥ a₃ ≥ a₄ ≥ … ≥ 0 (pad with zeros). h = √2 − a₁ − a₂, Q = 1 − a₁² − a₂², Q₃ = Q − a₃², L₃ = Σ_{i≥4} a_i.

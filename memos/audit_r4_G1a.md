@@ -354,9 +354,14 @@ the logged dump1 run; identical tree lines).
  - `candidate` (search heuristic) beyond overflow and array bounds: it is not evidence; `verify` is.
  - The code path "no smaller cap succeeded" (t = 0) and the failure path `require(w>4)`: never executed in the run.
  - Semantic and end-to-end tests are samples (80,790 of 161,142 certificates; 6,648 of 161,142), on rational grids.
- - Compiler, CPU and the Python/numpy runtime are trusted; my checker shares the dump format with my instrumented copy
-   (output-only changes, diff saved), so the tree it checks is the tree the copy printed, not a second run of an
-   independent implementation of the recursion.
+ - Compiler, CPU and the Python/numpy runtime are trusted.
+ - My checker treats the dump (tree + t / F values) as a certificate and verifies coverage and every leaf from the text
+   formulas, so the n = 0 conclusion does not depend on the instrumented copy being faithful to zero.cpp. The separate
+   statement "zero.cpp itself performs exactly these checks" rests on my line-by-line reading (Section 4.1), on the
+   output-only diff (logs/r4G1a_inst_diff.out) and on identical counters; I did not write a second implementation of the
+   search (`cover`/`candidate`), which is not needed for validity.
+ - logs/uncovered.md, logs/hints_seen.md, claims/claims.jsonl: not touched (outside my file list). No parameter region of
+   [1/4,10] x ([0,1] ∪ ray) is uncovered; the only open dependency is Section 6 on the 3,087 conditional boxes.
  - No formal (proof-assistant) verification.
 
 ---------------------------------------------------------------------------------------------------

@@ -80,3 +80,9 @@ Status as of Phase 0 (2026-12-21). Nothing below is evidence for or against the 
 - Lengths 17..22 are ~15% of i.i.d. samples (~3.8e7 total, of which only ~7.7e6 have n in {1,2}); L = 3 is n in {0,1} only by definition.
 - Not sampled: real weights with irrational ratios beyond integer approximation at resolution ~1e-6 relative; exact boundary ties S^2 = 2N2 only where integer generators hit them (small-integer generator G7, G4).
 - Hill-climb (G8/G10) is local and unrestarted beyond ~1.3e4 restarts total; landscape is a union of plateaus, so absence of excess is weak evidence there.
+
+## director, round 4 freeze (2026-12-21 21:35Z)
+- If C-FINAL (claims/claims.jsonl; memos/proof_status.md) is confirmed, no region of TARGET (strict event) is uncovered. At freeze C-FINAL is PROPOSED: the assembly has not been independently rederived. Until then the unconditional coverage is Theorem P++ (C-0048) plus Theorem 3 (C-0062) plus the round-4 cases as separate CHECKED components (C-0065, C-0066 in inductive form, C-0067, C-0068).
+- Inclusive event Pr(X >= sqrt2) <= 1/8: covered only for a_max <= 1/4 (C-0054); everything else uncovered (and it is false for two equal weights).
+- Section 7 of memos/external_round4.md (a_max^2 <= 14161/80000, strict improvement; src/ext_round4/global_bound.py) was run but not audited: no claim filed.
+- T2 (C-0061) remains PROPOSED: two of its five box verifiers were re-run, not reimplemented.

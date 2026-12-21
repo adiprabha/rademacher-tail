@@ -1,0 +1,3 @@
+seed 20261221 n 500
+(a)-(c) box tests: violations = 0
+(d),(e) omega=7/10, c<=3/10 : {'low': 3994, 'high': 2681, 'fail': 0, 'inconcl': 0, 'minslack_low': 0.0, 'minslack_high': 1.146876582225596e-24, 'kmax': 44}

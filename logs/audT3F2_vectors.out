@@ -1,0 +1,8 @@
+== mandatory vectors and code sanity (cross-check against src/enum.py)
+(10, 10, 3, 3, 3) : a=10 b=10 res=(3, 3, 3) N=454 K=21 h~1.307276 n=3 s=0 v~0.00000 v>=10:False hyp:True centre=0 tails=0 total=8 ; strict tail = 4/32 = 1/8 ; (9) holds ; equality:True
+(7, 7, 3, 3, 3, 1) : a=7 b=7 res=(3, 3, 3, 1) N=252 K=15 h~1.874508 n=3 s=1 v~0.28459 v>=10:False hyp:True centre=0 tails=0 total=16 ; strict tail = 8/64 = 1/8 ; (9) holds ; equality:True
+(1, 1, 1) : a=1 b=1 res=(1,) N=6 K=2 h~0.449490 n=1 s=0 v~0.00000 v>=10:False hyp:False centre=0 tails=0 total=2 ; strict tail = 1/8 = 1/8 ; (9) holds ; equality:True
+(1, 1) : a=1 b=1 res=() N=4 K=2 h~0.000000 n=0 s=0 v~nan v>=10:False hyp:False centre=1 tails=0 total=1 ; strict tail = 0/4 = 0 ; (9) holds ; equality:False
+(5, 5, 5) : a=5 b=5 res=(5,) N=150 K=12 h~2.247449 n=1 s=0 v~0.00000 v>=10:False hyp:False centre=0 tails=0 total=2 ; strict tail = 1/8 = 1/8 ; (9) holds ; equality:True
+(3, 3, 3, 1, 1) : a=3 b=3 res=(3, 1, 1) N=58 K=7 h~1.615773 n=1 s=2 v~0.76607 v>=10:False hyp:False centre=2 tails=0 total=8 ; strict tail = 3/32 = 3/32 ; (9) holds ; equality:False
+cross-checks passed (scalar vs src/enum.py vs vectorised grid): 2996 random vectors, seed 20261221

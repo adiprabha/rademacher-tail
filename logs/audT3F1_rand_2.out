@@ -1,0 +1,2 @@
+rand seed=2 tested=20000 admissible=7265 (n>=3:6576, v>=10:1445) violations=0 equalities=940 (with nonzero tails:0) min_slack=(Fraction(0, 1), [101, 101, 32, 31, 29, 6, 2]) min_slack_among_nonzero_tails=(Fraction(8062584795, 68719476736), [76, 72, 6, 6, 6, 6, 6, 6, 6, 6, 6, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 4, 4, 4, 4, 3, 3, 3, 3, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1], 14, 274877906944) wall=5.8s
+RESULT violations=0

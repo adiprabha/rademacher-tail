@@ -1,0 +1,11 @@
+n=   8 r=  4 open Pr(|S|<r) = 0.71093750  a_max=1/sqrt(n)=0.3536  >3/4: False
+n=  18 r=  6 open Pr(|S|<r) = 0.76211548  a_max=1/sqrt(n)=0.2357  >3/4: True
+n=  32 r=  8 open Pr(|S|<r) = 0.78467285  a_max=1/sqrt(n)=0.1768  >3/4: True
+n=  50 r= 10 open Pr(|S|<r) = 0.79736125  a_max=1/sqrt(n)=0.1414  >3/4: True
+n=  72 r= 12 open Pr(|S|<r) = 0.80549483  a_max=1/sqrt(n)=0.1179  >3/4: True
+n=  98 r= 14 open Pr(|S|<r) = 0.81115328  a_max=1/sqrt(n)=0.1010  >3/4: True
+n= 128 r= 16 open Pr(|S|<r) = 0.81531737  a_max=1/sqrt(n)=0.0884  >3/4: True
+n= 162 r= 18 open Pr(|S|<r) = 0.81851013  a_max=1/sqrt(n)=0.0786  >3/4: True
+n= 200 r= 20 open Pr(|S|<r) = 0.82103596  a_max=1/sqrt(n)=0.0707  >3/4: True
+n= 242 r= 22 open Pr(|S|<r) = 0.82308411  a_max=1/sqrt(n)=0.0643  >3/4: True
+n= 288 r= 24 open Pr(|S|<r) = 0.82477839  a_max=1/sqrt(n)=0.0589  >3/4: True

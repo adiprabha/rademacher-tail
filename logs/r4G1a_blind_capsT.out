@@ -1,0 +1,4 @@
+capsT(a) cap=5: 3000 vectors with only T>=sqrt2|p|: max count 6  VIOLATION e.g. ([Fraction(167, 100), Fraction(68, 25), Fraction(101, 100), Fraction(107, 100), Fraction(27, 25)], Fraction(2599874997, 500000000), Fraction(0, 1), 6)
+capsT(b) cap=9: 3000 vectors with only T>=sqrt2|p|: max count 8
+capsT(c) cap=42: 3000 vectors with only T>=sqrt2|p|: max count 38
+capsT(d) cap=112: 3000 vectors with only T>=sqrt2|p|: max count 110

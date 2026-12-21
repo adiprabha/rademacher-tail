@@ -1,0 +1,2 @@
+boundary seed=7 tested=6000 admissible=4841 with_v==10:2704 with_weight==h:4990 violations=0 equalities=189 min_slack=(Fraction(0, 1), [249, 201, 16, 16, 12]) kinds=[('eq_h', 800), ('justbelow10', 857), ('n2+v10', 888), ('n3', 905), ('n3+small', 784), ('v10', 889), ('v10+large', 877)] wall=0.9s
+RESULT violations=0

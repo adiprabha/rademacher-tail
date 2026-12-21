@@ -1,0 +1,4 @@
+  j=7: box [-1.035128e-05,  1.035128e-05]   found min -2.769376e-08  max  9.656889e-08   inside=True
+  j=8: box [-1.143770e-03,  1.143770e-03]   found min -4.053756e-05  max  3.281857e-04   inside=True
+  j=9: box [-3.680388e-02,  3.680388e-02]   found min -8.174564e-03  max  2.849722e-02   inside=True
+no violation of Lemma B found

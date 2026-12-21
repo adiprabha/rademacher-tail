@@ -1,0 +1,14 @@
+== mix c1<=12 c2<=10 c3<=10 c4<=0, <=2 extra weights in 2..8, b<=60, d<=40; residuals=55944
+grid points checked: 126678930
+hypothesis cases by class: {'n=0_v>=10': 421503, 'n=1_v>=10': 889645, 'n=2_v>=10': 745060, 'n>=3_v<10': 39918248, 'n>=3_v>=10': 629476}
+equality with positive sides: {'n=0_v>=10': 0, 'n=1_v>=10': 0, 'n=2_v>=10': 0, 'n>=3_v<10': 0, 'n>=3_v>=10': 0}
+equality 0=0: {'n=0_v>=10': 0, 'n=1_v>=10': 0, 'n=2_v>=10': 0, 'n>=3_v<10': 2079452, 'n>=3_v>=10': 0}
+cases with v == 10 exactly (hyp): 9066
+worst tails/centre in class n=0_v>=10: 151757/18227955  (0.008326)  at a=21 b=18 res=(3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1) centre=802030020 tails=6677308 total=4294967296
+worst tails/centre in class n=1_v>=10: 30872/8195665  (0.003767)  at a=21 b=20 res=(4, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1) centre=393391920 tails=1481856 total=2147483648
+worst tails/centre in class n=2_v>=10: 305759/194206873  (0.001574)  at a=24 b=21 res=(4, 4, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1) centre=388413746 tails=611518 total=2147483648
+worst tails/centre in class n>=3_v<10: 1/3  (0.333333)  at a=4 b=3 res=(2, 2, 2, 1, 1) centre=6 tails=2 total=32
+worst tails/centre in class n>=3_v>=10: 461/2249562  (0.000205)  at a=18 b=17 res=(3, 3, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1) centre=22495620 tails=4610 total=134217728
+VIOLATIONS of Theorem 3 (hyp holds, (9) fails): 0 []
+violations of (9) outside the hypothesis (would refute TARGET): 0 []
+exit=0

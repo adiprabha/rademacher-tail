@@ -48,7 +48,7 @@ def boxes(nmax, verbose=True):
                 lo[j] = F(0)
                 kind[j] = "t<2pi: [0, exp(-t^2/2)]"
         else:
-            assert j * ll > 2 * pl and j * lh < 4 * pl    # 2 pi < t < 4 pi  (certified)
+            assert j * ll > 2 * ph and j * lh < 4 * pl    # 2 pi < t < 4 pi  (certified)
             s = 4 * pl - j * lh                           # 0 < s <= 4 pi - t
             assert s > 0
             hi[j] = exp_neg_upper(s * s / 2)

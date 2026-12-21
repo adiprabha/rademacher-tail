@@ -1,0 +1,9 @@
+mandatory ADMISSIBLE w=[10, 10, 3, 3, 3] n=3 v>=10:False v==10:False eq_h=0 centre=0 t2=0 t3=0 t4=0 /8 slack=0 h~1.3073 v~0.0000 enum strict=4/32 (=1/8: True) xcheck=True
+mandatory ADMISSIBLE w=[7, 7, 3, 3, 3, 1] n=3 v>=10:False v==10:False eq_h=0 centre=0 t2=0 t3=0 t4=0 /16 slack=0 h~1.8745 v~0.2846 enum strict=8/64 (=1/8: True) xcheck=True
+v=10 exact, weights == h ADMISSIBLE w=[11, 9, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2] n=0 v>=10:True v==10:True eq_h=10 centre=252 t2=0 t3=0 t4=0 /1024 slack=252 h~2.0000 v~10.0000 enum strict=386/4096 (=1/8: False) xcheck=True
+v=10 exact, unit small ADMISSIBLE w=[22, 18, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]... n=0 v>=10:True v==10:True eq_h=0 centre=400411345620 t2=747171208 t3=46484078 t4=0 /1099511627776 slack=399617690334 h~4.0000 v~10.0000 
+v=10 exact, d=6 ADMISSIBLE w=[17, 11, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2] n=0 v>=10:True v==10:True eq_h=10 centre=252 t2=0 t3=0 t4=0 /1024 slack=252 h~2.0000 v~10.0000 enum strict=386/4096 (=1/8: False) xcheck=True
+three equal not-admissible w=[1, 1, 1] n=1 v>=10:False v==10:False eq_h=0 centre=0 t2=0 t3=0 t4=0 /2 slack=0 h~0.4495 v~0.0000 enum strict=1/8 (=1/8: True) xcheck=True
+five equal not-admissible w=[1, 1, 1, 1, 1] n=0 v>=10:False v==10:False eq_h=0 centre=6 t2=0 t3=0 t4=0 /8 slack=6 h~1.1623 v~2.2208 enum strict=1/32 (=1/8: False) xcheck=True
+mandatory: violations+xcheck failures = 0
+RESULT violations=0

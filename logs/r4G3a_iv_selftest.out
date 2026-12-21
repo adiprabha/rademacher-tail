@@ -1,0 +1,3 @@
+pi in [3.141592653589793, 3.141592653589793] width 1.00e-40
+cos_pt widest enclosure 2.060e-38
+r4G3a_iv selftest OK (float comparison is a sanity check only)

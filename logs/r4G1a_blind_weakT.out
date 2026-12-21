@@ -1,0 +1,22 @@
+weakT(a) explicit a=b=r1=r2=r3=1 (then VarX = -? see note): T=sqrt2|p|-0: max count 4 (cap 5)
+weakT(a) explicit a=b=r1=r2=r3=1 (then VarX = -? see note): T=sqrt2|p|-1/1000: max count 4 (cap 5)
+weakT(a) explicit a=b=r1=r2=r3=1 (then VarX = -? see note): T=sqrt2|p|-1/10: max count 4 (cap 5)
+weakT(b) explicit a=b=r1=r2=1, r3=r4=1/2, VarX=0, T=3=sqrt2|p|: T=sqrt2|p|-0: max count 5 (cap 9)
+weakT(b) explicit a=b=r1=r2=1, r3=r4=1/2, VarX=0, T=3=sqrt2|p|: T=sqrt2|p|-1/1000: max count 10 (cap 9)  EXCEEDS
+weakT(b) explicit a=b=r1=r2=1, r3=r4=1/2, VarX=0, T=3=sqrt2|p|: T=sqrt2|p|-1/10: max count 10 (cap 9)  EXCEEDS
+weakT(c) explicit all eight equal (T=sqrt2|p|=4, not the identity): T=sqrt2|p|-0: max count 28 (cap 42)
+weakT(c) explicit all eight equal (T=sqrt2|p|=4, not the identity): T=sqrt2|p|-1/1000: max count 56 (cap 42)  EXCEEDS
+weakT(c) explicit all eight equal (T=sqrt2|p|=4, not the identity): T=sqrt2|p|-1/10: max count 56 (cap 42)  EXCEEDS
+weakT(d) explicit p=(3,1^9), T=sqrt2|p|=6: T=sqrt2|p|-0: max count 84 (cap 112)
+weakT(d) explicit p=(3,1^9), T=sqrt2|p|=6: T=sqrt2|p|-1/1000: max count 168 (cap 112)  EXCEEDS
+weakT(d) explicit p=(3,1^9), T=sqrt2|p|=6: T=sqrt2|p|-1/10: max count 168 (cap 112)  EXCEEDS
+weakT(a) identity configs, T -> T-1/100: 391/1500 exceed cap 5; e.g. (Fraction(5, 4), Fraction(5, 4), [Fraction(1, 1), Fraction(1, 1), Fraction(1, 1)], Fraction(0, 1), Fraction(0, 1), 6)
+weakT(a) identity configs, T -> T-1/4: 423/1500 exceed cap 5; e.g. (Fraction(1745, 256), Fraction(1521, 256), [Fraction(1, 1), Fraction(1, 1), Fraction(1, 1)], Fraction(79, 8), Fraction(0, 1), 6)
+weakT(a) identity configs, T -> T-1: 769/1500 exceed cap 5; e.g. (Fraction(2441, 1024), Fraction(1097, 1024), [Fraction(1, 1), Fraction(1, 1), Fraction(1, 1)], Fraction(3, 32), Fraction(0, 1), 8)
+weakT(b) identity configs, T -> T-1/100: 3/1500 exceed cap 9; e.g. (Fraction(1, 1), Fraction(1, 1), [Fraction(1, 1), Fraction(1, 1), Fraction(1, 2), Fraction(1, 2)], Fraction(0, 1), Fraction(0, 1), 10)
+weakT(b) identity configs, T -> T-1/4: 4/1500 exceed cap 9; e.g. (Fraction(1, 1), Fraction(1, 1), [Fraction(1, 1), Fraction(1, 1), Fraction(1, 2), Fraction(1, 2)], Fraction(0, 1), Fraction(0, 1), 10)
+weakT(b) identity configs, T -> T-1: 39/1500 exceed cap 9; e.g. (Fraction(5, 3), Fraction(4, 3), [Fraction(1, 1), Fraction(1, 1), Fraction(1, 1), Fraction(2, 3)], Fraction(0, 1), Fraction(0, 1), 10)
+weakT(c) identity configs, T -> T-1/100: 0/1500 exceed cap 42
+weakT(c) identity configs, T -> T-1/4: 1/1500 exceed cap 42; e.g. (Fraction(10831, 14400), Fraction(7711, 14400), [Fraction(8, 15), Fraction(8, 15), Fraction(8, 15), Fraction(8, 15), Fraction(8, 15), Fraction(23, 60)], Fraction(39, 200), Fraction(0, 1), 44)
+weakT(c) identity configs, T -> T-1: 42/1500 exceed cap 42; e.g. (Fraction(13007, 14400), Fraction(10847, 14400), [Fraction(41, 60), Fraction(19, 30), Fraction(19, 30), Fraction(11, 20), Fraction(2, 5), Fraction(23, 60)], Fraction(4, 15), Fraction(1007, 14400), 55)
+weakT(d) identity configs, T -> T-1/100: 1/1500 exceed cap 112; e.g. (Fraction(3, 2), Fraction(1, 2), [Fraction(1, 2), Fraction(1, 2), Fraction(1, 2), Fraction(1, 2), Fraction(1, 2), Fraction(1, 2), Fraction(1, 2), Fraction(1, 2)], Fraction(0, 1), Fraction(0, 1), 168)

@@ -152,3 +152,12 @@ so Pr(Y >= sqrt2) = (1 - Pr(|Y| < sqrt2))/2 <= 0.12189457 < 1/8.
  is in runs.jsonl with exit code 1.  (2) four smoke tests were first run without the logger and
  then re-run logged (note field says so).  (3) one stray `sed -n 1,40p src/ext_two_blocks.py >
  /dev/null` (T2's verifier, not a forbidden file; output discarded, nothing read).
+ * NUMERICAL adversarial tests (src/audA4b_adv.py seeds 5, 17; src/audA4b_adv2.py seeds 6, 7):
+   direct optimisation of each phi(j lambda), j = 1..9, over real vectors (n in 16..48) never
+   leaves the Lemma-B box; the lower bounds for j <= 5 are attained at (1/4)^16; for j = 9 the
+   extremes found are -0.00817 and +0.02850 (box +-0.03680).  Direct minimisation of
+   sum c_j phi(j lambda) for my P gives 0.75852531 at ~(1^17)/sqrt17 >= box bound 0.75645769.
+ * Equal weights with atoms exactly at +-sqrt2 (n = 2k^2): open-slab probability 0.7109 (n=8),
+   0.7621 (n=18), 0.7847 (n=32), increasing afterwards (logs/audA4b_equal_boundary.out).
+ * Code-review fix during the stage: one assertion in src/audA4b_own.py compared t > 2pi against
+   the lower instead of the upper bound of pi; tightened and re-run, output unchanged.

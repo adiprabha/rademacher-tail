@@ -1,0 +1,2 @@
+exh len=8 maxw=12 tested=74129 admissible=3840 (n>=3:3840, v>=10:0) violations=0 equalities=65 equalities_with_nonzero_tail=0 min_slack=(Fraction(0, 1), [12, 12, 4, 1, 1, 1, 1, 1]) wall=1.5s
+RESULT violations=0

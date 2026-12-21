@@ -1,0 +1,11 @@
+NUMERICAL adversarial search against Lemma B, seed 5
+  j=1: box [ 5.352912e-01,  5.396415e-01]   found min  5.352912e-01  max  5.378572e-01   inside=True
+  j=2: box [ 7.384748e-02,  8.480497e-02]   found min  7.384748e-02  max  8.040156e-02   inside=True
+  j=3: box [ 1.755532e-03,  3.881039e-03]   found min  1.755532e-03  max  2.915385e-03   inside=True
+  j=4: box [ 2.282314e-06,  5.172319e-05]   found min  2.282314e-06  max  1.808171e-05   inside=True
+  j=5: box [ 1.372939e-12,  2.007397e-07]   found min  1.372939e-12  max  1.229719e-08   inside=True
+  j=6: box [-2.728102e-08,  2.728102e-08]   found min -3.148746e-14  max  1.000979e-13   inside=True
+  j=7: box [-1.035128e-05,  1.035128e-05]   found min -2.250611e-08  max  9.656889e-08   inside=True
+  j=8: box [-1.143770e-03,  1.143770e-03]   found min -4.054696e-05  max  3.281857e-04   inside=True
+  j=9: box [-3.680388e-02,  3.680388e-02]   found min -8.173843e-03  max  2.849722e-02   inside=True
+no violation of Lemma B found

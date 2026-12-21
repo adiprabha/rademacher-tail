@@ -1,0 +1,21 @@
+EQCASE [1, 1, 1] 1/8 is1/8 n= 1 central_nonempty= 0
+EQCASE [7, 7, 7, 0] 2/16 is1/8 n= 1 central_nonempty= 0
+EQCASE [15, 15, 5, 2] 2/16 is1/8 n= 2 central_nonempty= 0
+EQCASE [105, 105, 35, 14, 0] 4/32 is1/8 n= 2 central_nonempty= 0
+EQCASE [5, 5, 3, 1] 2/16 is1/8 n= 2 central_nonempty= 0
+EQCASE [35, 35, 21, 7, 0] 4/32 is1/8 n= 2 central_nonempty= 0
+EQCASE [10, 10, 3, 1] 2/16 is1/8 n= 2 central_nonempty= 0
+EQCASE [70, 70, 21, 7, 0] 4/32 is1/8 n= 2 central_nonempty= 0
+EQCASE [7, 7, 3, 3, 3, 1] 8/64 is1/8 n= 3 central_nonempty= 0
+EQCASE [49, 49, 21, 21, 21, 7, 0] 16/128 is1/8 n= 3 central_nonempty= 0
+EQCASE [1, 1, 1, 1, 1, 1] 7/64 NOT1/8 n= 0 central_nonempty= 1
+EQCASE [7, 7, 7, 7, 7, 7, 0] 14/128 NOT1/8 n= 0 central_nonempty= 1
+EQCASE [2, 2, 1, 1, 1, 1, 1, 1, 1, 1] 111/1024 NOT1/8 n= 0 central_nonempty= 1
+EQCASE [14, 14, 7, 7, 7, 7, 7, 7, 7, 7, 0] 222/2048 NOT1/8 n= 0 central_nonempty= 1
+EQCASE [3, 3, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1] 1744/16384 NOT1/8 n= 0 central_nonempty= 1
+EQCASE [21, 21, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 0] 3488/32768 NOT1/8 n= 0 central_nonempty= 1
+EQCASE [4, 4, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1] 27727/262144 NOT1/8 n= 0 central_nonempty= 1
+EQCASE [28, 28, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 0] 55454/524288 NOT1/8 n= 0 central_nonempty= 1
+EQCASE [5, 5, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1] 444302/4194304 NOT1/8 n= 0 central_nonempty= 1
+EQCASE [35, 35, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 0] 888604/8388608 NOT1/8 n= 0 central_nonempty= 1
+validated 2020 vectors seed=7001: mismatches=0, exact-1/8 hits=468, n-class histogram=[(-1, 84), (0, 1019), (1, 371), (2, 426), (3, 93), (4, 11), (5, 6), (6, 4), (7, 1), (8, 1), (9, 2), (10, 1), (12, 1)], also checked by poly=1614

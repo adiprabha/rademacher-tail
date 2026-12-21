@@ -1,0 +1,2 @@
+capsgrid(a): 65312 grid configs (r on k/4, d on k/8 in [0,6], b-r1 on k/8 up to 6), max joint count 4 <= cap 5
+capsgrid(b): 21627 grid configs (r on k/3, d on k/6 in [0,6], b-r1 on k/6 up to 4), max joint count 8 <= cap 9

@@ -1,0 +1,17 @@
+conditional.py
+Certified boxes 113
+Largest upper bound 999996059169648829/1000000000000000000
+conditional_extension.py
+Certified boxes 120
+Largest upper bound 999995276479364489/1000000000000000000
+one.py
+(84, 1034734)
+two.py
+28800
+zero.cpp
+n=0 OK. Boxes visited 175834, pruned 393, conditional 3087, quadratic 78939, piecewise linear 82203, corners 816860953
+Visits by depth 2652 6703 16886 14646 23687 23377 28614 16773 42496
+global_bound.py
+60 polynomials verified
+5805 boxes examined, 469 pruned, 2450 accepted
+All checks passed.

@@ -1,0 +1,51 @@
+UNMODIFIED Asub.txt cva True cv True
+UNMODIFIED certB.txt cva True cv True
+Q t=0                certB.txt line=176     cva=rejected cv=rejected | FAIL id=1000000174 kind=Q line=176: Q ineq at i=108 || REJECT: quadratic test fails
+Q t=0                certB.txt line=8729    cva=rejected cv=rejected | FAIL id=1000008625 kind=Q line=8729: Q ineq at i=24 || REJECT: quadratic test fails
+Q t=0                Asub.txt  line=20556   cva=rejected cv=rejected | FAIL id=55850 kind=Q line=20556: Q ineq at i=12 || REJECT: quadratic test fails
+Q t=0                Asub.txt  line=38028   cva=rejected cv=rejected | FAIL id=73289 kind=Q line=38028: Q ineq at i=14 || REJECT: quadratic test fails
+Q t=0                Asub.txt  line=27301   cva=rejected cv=rejected | FAIL id=62579 kind=Q line=27301: Q ineq at i=30 || REJECT: quadratic test fails
+Q t=0                certB.txt line=7446    cva=rejected cv=rejected | FAIL id=1000007370 kind=Q line=7446: Q ineq at i=27 || REJECT: quadratic test fails
+Q t*1e7              certB.txt line=479     cva=rejected cv=rejected | FAIL id=1000000477 kind=Q line=479: Q ineq at i=0 || REJECT: quadratic test fails
+Q t*1e7              Asub.txt  line=14464   cva=rejected cv=rejected | FAIL id=49759 kind=Q line=14464: Q ineq at i=0 || REJECT: quadratic test fails
+Q t*1e7              Asub.txt  line=9308    cva=rejected cv=rejected | FAIL id=44603 kind=Q line=9308: Q ineq at i=0 || REJECT: quadratic test fails
+Q t*1e7              certB.txt line=219     cva=rejected cv=rejected | FAIL id=1000000217 kind=Q line=219: Q ineq at i=0 || REJECT: quadratic test fails
+Q t*1e7              certB.txt line=3764    cva=rejected cv=rejected | FAIL id=1000003737 kind=Q line=3764: Q ineq at i=0 || REJECT: quadratic test fails
+Q t*1e7              Asub.txt  line=36377   cva=rejected cv=rejected | FAIL id=71654 kind=Q line=36377: Q ineq at i=0 || REJECT: quadratic test fails
+Q td=0               certB.txt line=9146    cva=rejected cv=rejected | FAIL id=1000009034 kind=Q line=9146: Q t sign || REJECT: bad t
+Q td=0               Asub.txt  line=33991   cva=rejected cv=rejected | FAIL id=69269 kind=Q line=33991: Q t sign || REJECT: bad t
+Q td=0               Asub.txt  line=18350   cva=rejected cv=rejected | FAIL id=53645 kind=Q line=18350: Q t sign || REJECT: bad t
+Q td=0               certB.txt line=7530    cva=rejected cv=rejected | FAIL id=1000007451 kind=Q line=7530: Q t sign || REJECT: bad t
+Q td=0               Asub.txt  line=43630   cva=rejected cv=rejected | FAIL id=78891 kind=Q line=43630: Q t sign || REJECT: bad t
+Q td=0               Asub.txt  line=35352   cva=rejected cv=rejected | FAIL id=70629 kind=Q line=35352: Q t sign || REJECT: bad t
+Q t<0                certB.txt line=3324    cva=rejected cv=rejected | FAIL id=1000003301 kind=Q line=3324: Q t sign || REJECT: bad t
+Q t<0                Asub.txt  line=37104   cva=rejected cv=rejected | FAIL id=72381 kind=Q line=37104: Q t sign || REJECT: bad t
+Q t<0                certB.txt line=5255    cva=rejected cv=rejected | FAIL id=1000005211 kind=Q line=5255: Q t sign || REJECT: bad t
+Q t<0                certB.txt line=6800    cva=rejected cv=rejected | FAIL id=1000006730 kind=Q line=6800: Q t sign || REJECT: bad t
+Q t<0                Asub.txt  line=46629   cva=rejected cv=rejected | FAIL id=81873 kind=Q line=46629: Q t sign || REJECT: bad t
+Q t<0                certB.txt line=4543    cva=rejected cv=rejected | FAIL id=1000004506 kind=Q line=4543: Q t sign || REJECT: bad t
+L F_N=0              certB.txt line=13853   cva=rejected cv=rejected | FAIL id=1000012833 kind=L line=13853: F not monotone || REJECT: F not nondecreasing
+L F_N=0              Asub.txt  line=25789   cva=rejected cv=rejected | FAIL id=61067 kind=L line=25789: F not monotone || REJECT: F not nondecreasing
+L F_N=0              certB.txt line=3543    cva=rejected cv=rejected | FAIL id=1000003518 kind=L line=3543: F not monotone || REJECT: F not nondecreasing
+L F_N=0              certB.txt line=6071    cva=rejected cv=rejected | FAIL id=1000006016 kind=L line=6071: F not monotone || REJECT: F not nondecreasing
+L F_N=0              Asub.txt  line=16961   cva=rejected cv=rejected | FAIL id=52256 kind=L line=16961: F not monotone || REJECT: F not nondecreasing
+L F_N=0              certB.txt line=4351    cva=rejected cv=rejected | FAIL id=1000004314 kind=L line=4351: F not monotone || REJECT: F not nondecreasing
+L swap               certB.txt line=14539   cva=rejected cv=rejected | FAIL id=1000013176 kind=L line=14539: F not monotone || REJECT: F not nondecreasing
+L swap               Asub.txt  line=23830   cva=rejected cv=rejected | FAIL id=59108 kind=L line=23830: F not monotone || REJECT: F not nondecreasing
+L swap               Asub.txt  line=36745   cva=rejected cv=rejected | FAIL id=72022 kind=L line=36745: F not monotone || REJECT: F not nondecreasing
+L swap               Asub.txt  line=49400   cva=rejected cv=rejected | FAIL id=84644 kind=L line=49400: F not monotone || REJECT: F not nondecreasing
+L swap               Asub.txt  line=39077   cva=rejected cv=rejected | FAIL id=74338 kind=L line=39077: F not monotone || REJECT: F not nondecreasing
+L swap               certB.txt line=7545    cva=rejected cv=rejected | FAIL id=1000007465 kind=L line=7545: F not monotone || REJECT: F not nondecreasing
+L F1 huge            Asub.txt  line=8283    cva=rejected cv=rejected | FAIL id=43578 kind=L line=8283: corner x=-8 y=0 || REJECT: corner test fails
+L F1 huge            Asub.txt  line=13752   cva=rejected cv=rejected | FAIL id=49047 kind=L line=13752: corner x=-3 y=0 || REJECT: corner test fails
+L F1 huge            certB.txt line=14953   cva=rejected cv=rejected | FAIL id=1000013383 kind=L line=14953: corner x=-16 y=0 || REJECT: corner test fails
+L F1 huge            certB.txt line=4111    cva=rejected cv=rejected | FAIL id=1000004075 kind=L line=4111: corner x=-6 y=0 || REJECT: corner test fails
+L F1 huge            Asub.txt  line=17073   cva=rejected cv=rejected | FAIL id=52368 kind=L line=17073: corner x=-3 y=0 || REJECT: corner test fails
+L F1 huge            Asub.txt  line=18263   cva=rejected cv=rejected | FAIL id=53558 kind=L line=18263: corner x=-2 y=0 || REJECT: corner test fails
+L N short            Asub.txt  line=60686   cva=rejected cv=rejected | FAIL id=95908 kind=L line=60686: L header || REJECT: N mismatch
+L N short            Asub.txt  line=55      cva=rejected cv=rejected | FAIL id=35350 kind=L line=55: L header || REJECT: N mismatch
+L N short            Asub.txt  line=22220   cva=rejected cv=rejected | FAIL id=57498 kind=L line=22220: L header || REJECT: N mismatch
+L N short            certB.txt line=10831   cva=rejected cv=rejected | FAIL id=1000010639 kind=L line=10831: L header || REJECT: N mismatch
+L N short            certB.txt line=11792   cva=rejected cv=rejected | FAIL id=1000011485 kind=L line=11792: L header || REJECT: N mismatch
+L N short            certB.txt line=2235    cva=rejected cv=rejected | FAIL id=1000002216 kind=L line=2235: L header || REJECT: N mismatch
+L->K bad c           Asub.txt  line=11139   cva=rejected cv=rejected | FAIL id=46434 kind=K line=11139: black-box hypotheses fail || REJECT: black-box condition fails

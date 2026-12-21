@@ -288,11 +288,28 @@ def trace(nodes, children, roots, cfg):
             continue
         if kind == 'U':
             return kind, 'unresolved leaf'
+        DEPTHS.append((path, box['m']))
         return kind, check_leaf(kind, box, extra, cfg)
+
+
+HARD = False
+DEPTHS = []
 
 
 def rnd_cfg(rng):
     for _ in range(10000):
+        if HARD:  # near-extremal region: several weights close to 1/2 (or to b), d close to 0
+            k = rng.randint(4, 11)
+            base = Fr(rng.randint(100, 160), W)
+            r = sorted([base - Fr(rng.randint(0, 6), 4 * W) for _ in range(k)], reverse=True)
+            v = sum(x * x for x in r)
+            if not (Fr(1, 4) <= v <= 10):
+                continue
+            d = Fr(rng.randint(0, 40), 10 * W) if rng.random() < 0.8 else 2 - Fr(rng.randint(0, 40), 10 * W)
+            b = (v + (d - 1) ** 2 / 2 - 1) / 2
+            if b < r[0]:
+                continue
+            return dict(r=r, d=d, v=v, b=b, a=b + d)
         style = rng.random()
         nr = rng.randint(1, 11)
         if style < 0.3:  # near-equal weights, mesh-aligned
@@ -323,7 +340,10 @@ def rnd_cfg(rng):
 
 
 def main():
+    global HARD
     seed = int(sys.argv[1]); cnt = int(sys.argv[2])
+    if seed < 0:
+        HARD = True; seed = -seed
     random.seed(seed); rng = random.Random(seed)
     nodes, children, roots = load(sys.argv[3:])
     print('loaded', len(nodes), 'nodes', flush=True)
@@ -345,7 +365,9 @@ def main():
             print('FAIL', it, kind, err, 'r=', [str(x) for x in cfg['r']], 'd=', cfg['d'], 'v=', cfg['v'])
         if (it + 1) % 250 == 0:
             print('progress', it + 1, stats, 'fails', fails, flush=True)
-    print('DONE count', cnt, 'leaf kinds', stats, 'fails', fails)
+    print('DONE count', cnt, 'leaf kinds', stats, 'fails', fails,
+          'max tree depth', max(x[0] for x in DEPTHS), 'max peeled m', max(x[1] for x in DEPTHS),
+          'leaves with m>=6', sum(1 for x in DEPTHS if x[1] >= 6))
     sys.exit(1 if fails else 0)
 
 

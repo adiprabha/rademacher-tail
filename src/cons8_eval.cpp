@@ -145,7 +145,8 @@ static ull cnt_ge(const vector<ll>&A,const vector<ll>&B,ll t){ ull c=0; size_t j
   size_t p=B.size(); for(size_t i=0;i<A.size();i++){ ll need=t-A[i]; while(p>0 && B[p-1]>=need) p--; c+=B.size()-p; } (void)j; return c; }
 static ll best_below(const vector<ll>&A,const vector<ll>&B,ll t){ // max a+b <= t
   ll best=LLONG_MIN; size_t p=B.size(); for(size_t i=0;i<A.size();i++){ ll need=t-A[i]; while(p>0 && B[p-1]>need) p--; if(p>0) best=max(best,A[i]+B[p-1]); } return best; }
-struct R2 { bool ok; ull cnt; int L; bool cen; int n; ll T; long double gap; };
+struct R2 { bool ok; ull cnt; int L; bool cen; int n; ll T; long double gap; long double g1; };
+static int obj2=0;
 static R2 eval2(vector<ll> w){
   R2 o; o.ok=false; sort(w.rbegin(),w.rend()); int L=w.size(); o.L=L; if(w.back()<1) return o;
   LL N=0; for(ll x:w) N+=(LL)x*x; ll T=isqrtLL(2*N); o.T=T; ll P=w[0]+w[1]; ll c0=T-P; if(c0<0) return o; // h<=0 or centre empty for sure
@@ -155,7 +156,7 @@ static R2 eval2(vector<ll> w){
   ull cin_=cnt_ge(S1,S2,-c0)-cnt_ge(S1,S2,c0+1); o.cen=cin_>0; if(!o.cen) return o;
   vector<ll> g1(w.begin(),w.begin()+L/2), g2(w.begin()+L/2,w.end());
   auto F1=sums(g1), F2=sums(g2); o.cnt=cnt_ge(F1,F2,T+1); ll bb=best_below(F1,F2,T);
-  long double rt=sqrtl((long double)(2*N)); o.gap=(rt-bb)/rt;
+  long double rt=sqrtl((long double)(2*N)); o.gap=(rt-bb)/rt; { ll sr=0; for(ll x:r) sr+=x; o.g1=(rt-(long double)(w[0]-w[1])-(long double)sr)/rt; } if(obj2) o.gap=o.g1;
   o.n=0; for(int i=2;i<L;i++){ LL t=(LL)(w[i]+P); if(t*t>2*N) o.n++; }
   o.ok=true; return o;
 }
@@ -239,7 +240,7 @@ static int mode_pert(ull seed,ll scale,ll rad,ll nsamp,int maxapp,const vector<l
 int main(int argc,char**argv){
   if(argc<2) return 1; string m=argv[1];
   if(m=="dom"||m=="domv"){ distinct_vals=(m=="domv"); } if(m=="dom"||m=="domv") return mode_dom(strtoull(argv[2],0,10),atoll(argv[3]),atoll(argv[4]),atoi(argv[5]));
-  if(m=="cen"){ for(int i=6;i<argc;i++) seedvec.push_back(atoll(argv[i])); } if(m=="cen") return mode_cen(strtoull(argv[2],0,10),atoi(argv[3]),atoll(argv[4]),atoi(argv[5]));
+  if(m=="cen1"){ obj2=1; m="cen"; } if(m=="cen"){ for(int i=6;i<argc;i++) seedvec.push_back(atoll(argv[i])); } if(m=="cen") return mode_cen(strtoull(argv[2],0,10),atoi(argv[3]),atoll(argv[4]),atoi(argv[5]));
   if(m=="pert"){ vector<ll> b; for(int i=7;i<argc;i++) b.push_back(atoll(argv[i])); return mode_pert(strtoull(argv[2],0,10),atoll(argv[3]),atoll(argv[4]),atoll(argv[5]),atoi(argv[6]),b); }
   if(m=="exh") return mode_exh(atoi(argv[2]),atoi(argv[3]));
   if(m=="one"){ vector<ll> w; for(int i=2;i<argc;i++) w.push_back(atoll(argv[i])); sort(w.rbegin(),w.rend());

@@ -1,13 +1,30 @@
 # Audit R4-G1a — external_round4.md Sections 2-3 (n = 0) and src/ext_round4/zero.cpp
 
-Auditor: R4-G1a (reviewer role; did not write the document). Started 2026-12-21 20:33Z.
-Sections 1, 2, 4-7 of this memo are filled at the end; Section 3 (blind) was written first.
+Auditor: R4-G1a (reviewer role; did not write the document). 2026-12-21, 20:33Z-21:35Z. Status labels as in CLAUDE.md.
+Section 3 (blind) was written first and is kept verbatim; Sections 1, 2, 3b, 4-7 were written after Stages 2-3.
 
-(Sections 1-2, 4-7 follow Section 3 below; see the end of the file for the verdict.)
+Summary card.
+ Definitions: packet section 0 (h, R, n, v, scaled a, b, d, U; t_1..t_4); H(y) = N(y)+N(-y)-C with N(y) = #{eta: eta.p - T + y > 0}.
+ Precise claim audited: for n = 0 and 1/4 <= v <= 10, (9) holds, by the recursion of zero.cpp; v <= 1/4 by Chebyshev.
+ Proof status: every step of Sections 2-3 rederived (G1.1-G1.9, G1.12 blind; G1.10, code facts after reading). No missing implication
+   found inside G1. The result is CONDITIONAL on two things outside G1: Section 6 (3,087 boxes) and H2 (v >= 10).
+ Sources read (all local, 2026-12-21; no network): TARGET.md; CLAUDE.md; memos/packet_round4.md sections 0, G1 (sha256 bdbca7fa...) and
+   its lines 154-165 (statements G3.1/G3.2, interface only); memos/external_round4.md lines 1-203 and 415-432 (sha256 d9c7b6da...);
+   src/ext_round4/zero.cpp, all 226 lines (sha256 fd4f3f05...); src/ext_round4/verification.txt, verify.py. HINTS.md NOT opened.
+ Worst examples (tightness): cap 42 attained at a=139/144, b=91/144, r=(7/12)^6, Var X=0, y=0; cap 112 attained at
+   a=251/32, b=219/32, r=1^8, Var X=107/16, y=0; a=b=r_1=r_2=1, r_3=r_4=1/2 has all five group scores = 0 exactly and
+   exceeds cap 9 as soon as T is lowered by 1/1000; H = 3C attained; E hbar(X) = 0 attained for a one-step X at the largest allowed step.
+ Falsification tests run: Sections 5 (caps, weak-T, semantic cell bounds on 80,790 boxes, end-to-end E hbar(X) <= 0 on 6,648
+   certificates, mutations). None produced a counterexample to a statement of the document.
+ Next step: reviewer of G3 must close Section 6 for c_* <= 17/50, s >= sqrt(2/7); then the n = 0 record can move from CONDITIONAL.
+
+Sections 1-2 (verdict, table) are at the END of this file, after the blind section, so that the order of writing is visible.
 
 ---------------------------------------------------------------------------------------------------
 
-## 3. Stage 1 — blind derivations (written 20:34Z-20:50Z, BEFORE opening memos/external_round4.md or zero.cpp)
+## 3. Stage 1 — blind derivations (written 20:34Z-20:45Z, BEFORE opening memos/external_round4.md or zero.cpp)
+[Timestamp corrected at 21:25Z: this section was saved at about 20:44Z; `date -u` immediately before the first read of the
+document printed 20:45:15Z. The closing line below said 20:50Z by mistake (an estimate written in advance).]
 
 Read so far: TARGET.md, CLAUDE.md, memos/packet_round4.md sections 0 and G1 only. HINTS.md not opened.
 Own code: src/r4G1a_blind.py (exact Fractions). Runs in Section 5.

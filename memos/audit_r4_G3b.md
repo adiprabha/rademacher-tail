@@ -2,9 +2,59 @@
 
 Auditor: R4-G3b (independent reviewer; did not read any other memos/audit_r4_* file, any src/r4G* file not mine, or HINTS.md).
 Object: memos/external_round4.md §6 (doc lines 415-552), src/ext_round4/conditional.py, conditional_extension.py, interface in zero.cpp.
-Status labels as in CLAUDE.md. THIS FILE IS WRITTEN INCREMENTALLY; sections 1-2 (verdict, table) are filled last.
+Status labels as in CLAUDE.md. Written incrementally; sections 1-2 were filled last (21:30Z).
 
-Timeline (date -u): start 20:33Z; packet §0+G3 read 20:36Z; Stage 1 text below written before opening the document or the scripts.
+Timeline (date -u, 2026-12-21): start 20:33Z; packet §0+G3 read 20:36Z; Stage 1 proofs (section 3) written 20:37-20:39Z before opening the document or the scripts;
+blind attack code frozen 20:56Z (sha256 dd65748f…, src/r4G3b_blind.py), its logged run ended 20:58Z; Stage 2 reading started 20:57Z (see deviations); Stage 3 21:00-21:24Z; memo closed 21:35Z.
+
+Sources read (no network): memos/packet_round4.md §0 and §G3 (sha256 bdbca7fa… at reading time; line 159 was reworded by the director at 21:13Z, see section 2 note P1);
+memos/external_round4.md (sha256 d9c7b6da…bcf6b9) lines 1-90, 120-149, 150-156, 415-552; src/ext_round4/conditional.py (94131abf…) and conditional_extension.py (3703c8f0…) in full, coefficient tables as data;
+src/ext_round4/zero.cpp (fd4f3f05…) lines 1-49 and 150-226 only. Dated 21 December 2026 (document header). No URL fetched.
+
+## 1. Verdict
+
+**Group G3: NO DISPUTED STEP.**  `first_disputed_step: null`.
+
+- G3.1 (c_* <= 3/10, s >= 3/10) and G3.2 (3/10 < c_* <= 347/1000, s >= 7/20): every analytic step was rederived blind or verified after reading; both scripts were read line by line and
+  check exactly the inequalities of the text or stronger ones (section 4: no UNSAFE mismatch); both certificates were recomputed with my own code from the stored coefficient tables
+  (own interval arithmetic, own enclosures from the text formulas, own exact Bernstein test, exact tiling): max certified four-tail bound 0.999996059 (§6.1; script value reproduced as an upper bound of mine)
+  and 0.999995251 (§6.2, my row table; script 0.999995276). Recommended status for G3.1/G3.2: CHECKED by this reviewer (second independent reviewer G3a exists; reconciliation is the director's).
+- Circularity: none. §6 and the two scripts use only elementary facts (list in section 3, Stage 3); no n <= 2 result, not Theorem 3, not TARGET, not even Reduction (9) (the certificates prove the four-tail inequality directly).
+  Both domains force n = 0 (c_* <= 3/10 <= s, resp. c_* <= 347/1000 < 7/20 <= s), so §6 is a self-contained n = 0 statement.
+- Interface: the acceptance test in zero.cpp line 190 implies c_* <= 17/50 and s >= sqrt(2/7), sigma > 0, for every d; that set lies inside G3.1 ∪ G3.2 (proof in section 3, Stage 3). This uses the box semantics
+  "c/W >= (largest residual step)/h, v in [a.v.l, a.v.u]/W", read from zero.cpp lines 33-49, 176-190 and doc lines 126-148 but owned by group G1.
+- Remark (iii) "s < 7/20 and n <= 2 imply v > 6": correct under the standing hypothesis c_* <= 347/1000 (needed, implicit in the text); NOT used by any proof step.
+- Worst examples: (1) 13 equal steps at t = 15·151/200: t u = 3.14099, phi = -0.999998 (the generic exponent of §6.1 gives nothing; this is why §6.2 needs D-slices; the slice Taylor bound is exact there);
+  (2) u = (3/10 ×11, 1/10): equality in the low-frequency lower bound at every low frequency (margin to the script's rounded value 9.5e-12 at j = 7);
+  (3) 25 steps of 1/5 on the §6.1 leaf s in [167/160, 23/20], r in [1/2, 3/4] (c = 1/5): 1e-9 Σ C_j phi(jω) = 0.998528869 against the per-leaf bound 0.998530353 (gap 1.5e-6): the enclosures are essentially attained;
+  (4) thinnest certified margin 1 - 0.999996059 = 3.9e-6 (§6.1), 4.7e-6 (§6.2); total rounding of the scripts is below 7e-8 per term (run B).
+- Falsification tests run: blind enclosure attack (0 violations / 79 296 rigorous comparisons), configuration-vs-script-table truth test (0 / 2360 configurations, 1270 of 1271 rows hit), 4000 exact end-to-end vectors (0 violations),
+  adversarial 3-scale search on all 233 leaves (0 violations), mutation test of the scripts' Bernstein verifier (0 false acceptances / 679).
+- Next step: reconcile with G3a; the box semantics of zero.cpp (G1) is the only external input of the interface item. A cheap further falsification test: instrument a COPY of zero.cpp to print max 10000c²/(1156 v_l W) and v-range over the 3087 accepted boxes.
+
+## 2. Per-item table
+
+| item | result | where | note |
+|---|---|---|---|
+| (a) thresholds in units of sigma; s >= 2 by second moment | PROVED-BLIND | §3(a) | needs z >= s, i.e. a_2 >= 0 (ordering); doc line 427 says "all four thresholds are at least s" without the reason |
+| (b) box lower bounds, r >= 1 line, 3/5 improvements | PROVED-BLIND | §3(b) | a_2 >= a_3 gives z - s = w - y = 2a_2/sigma >= 2c_* > 3/5: second LEADER vs largest residual step, correct. Exact sampling check, run A |
+| (c) c_* <= (z-s)/2, box bound, rounding of c | PROVED-BLIND | §3(c) | blind warning (bound not valid on the r >= 1 line) is respected: doc line 435 and both scripts use the cap (3/10, 347/1000) on the line |
+| (d) low-frequency two-sided bound | PROVED-BLIND | §3(d) | minimiser exists for each N, value independent of N; monotone in c by nesting; equality case tested |
+| (e) high-frequency parity enclosure, k <= 44 | PROVED-BLIND | §3(e) | exact: 63/20 < 3pi/2, 44 < 441/pi² < 45; k = 0 and k = 45 included in the code |
+| (f) polynomial majorant + alias terms | PROVED-BLIND | §3(f) | same capped t_i in x_i and in the alias term; strict tails only over-counted |
+| (g) Bernstein test; pi/cos/exp/sqrt enclosures | criterion PROVED-BLIND; code VERIFIED-AFTER-READING | §4 | all 233 polynomials re-verified with own exact Bernstein code; 679 mutants rejected by the scripts |
+| (h) §6.2 rows | variance identity, step interval, Taylor enclosure, case split: PROVED-BLIND; U bound for q<k via sqrt(q(1-delta²)), sharpened low-frequency bound: VERIFIED-AFTER-READING | §3(h), Stage 2 | k <= 51 in fact (52 delta² > 1); 18 990 table cells compared with own evaluation of the text formulas |
+| G3.3 (i) no circularity | VERIFIED-AFTER-READING | Stage 3 | enumeration of facts used; scripts import fractions, math, functools only; no file I/O |
+| G3.3 (ii) interface, union of domains | PROVED (after reading the invocation) | Stage 3 | depends on G1's box semantics for c and v |
+| G3.3 (iii) remark v > 6 | VERIFIED-AFTER-READING: correct (with c_* <= 347/1000), not needed | Stage 3 | |
+
+Packet/document slips found:
+- P1 (packet, G3.1): as read at 20:36Z the packet said "with no other restriction on the two leaders"; the document (line 419) says "no restriction on the two leaders beyond the ordering". The ordering a_1 >= a_2 >= a_3 IS used
+  (r >= 0, z >= s, c_* <= (z-s)/2). I worked throughout in the ordered setting of packet §0 and did not list this as a slip before I saw (21:24Z, via `git diff`) that the director had already reworded line 159 at 21:13Z.
+- D1 (doc line 495): "at most 52 such indices by 53 delta² > 1" is true but not tight: 52 delta² = 1.0004 > 1, so k <= 51. Harmless (code loops to 52).
+- D2 (doc lines 486-490): the displayed "> 6" needs c_* <= 347/1000 and 0 < s < 7/20; the hypothesis on c_* is only in the preceding sentence.
+- D3 (doc line 536 vs code): text applies the first row's rule "for q < k"; code takes all q = 0..52 and adds q = k with U = T (superset, safe).
+- No other difference between packet §0/§G3 and the document lines read.
 
 ---------------------------------------------------------------------------------------------------------------
 ## 3. Blind proofs (Stage 1; from memos/packet_round4.md §0 and §G3 only)

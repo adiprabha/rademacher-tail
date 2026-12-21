@@ -374,6 +374,78 @@ def gen_square(rng):
             return [a1, a2] + rest
 
 
+
+def gen_for_row(rng, row):
+    """steer (floats) towards the rectangle of one n=1 row, then round to an integer vector."""
+    N = row.N
+    for _ in range(400):
+        wlo = max(row.r / N, 0.03)
+        w = rng.uniform(wlo, row.R / N)
+        v = rng.uniform(row.a0 / N, row.b0 / N)
+        rem = v - w * w
+        if rem < 0:
+            continue
+        if rem < 1e-9:
+            steps = [w]
+        else:
+            kmin = int(rem / (w * w)) + 1
+            k = kmin + rng.choice([0, 0, 1, 2])
+            if k > 60:
+                continue
+            # many steps only with equal sizes (the lattice law then stays small)
+            raw = [rng.uniform(0.6, 1.0) for _ in range(k)] if (k <= 10 and rng.random() < 0.5) else [1.0] * k
+            sc = (rem / sum(t * t for t in raw)) ** 0.5
+            rest = [t * sc for t in raw]
+            if max(rest) > w:
+                continue
+            steps = [w] + rest
+        c = 1 + rng.choice([rng.uniform(0.001, 0.2), rng.uniform(0.001, 1.5)])
+        d = rng.choice([0.0, rng.uniform(0, 1.5), rng.uniform(0, 4.5)])
+        s_ = v + c * c - 0.5 + d * d / 2
+        b = (s_ - d) / 2
+        a = (s_ + d) / 2
+        if b < c:
+            continue
+        lam = rng.choice([120, 200, 320])
+        ints = [max(1, round(lam * t)) for t in [a, b, c] + steps]
+        vec = sorted(ints, reverse=True)
+        return vec
+    return None
+
+
+def rows_mode(per_row, seed):
+    rng = random.Random(seed)
+    rows1 = [Row1(hd, dt) for hd, dt in load_n1_rows()]
+    rows2 = [Row2(r) for r in load_n2_rows()]
+    hits = {}
+    checked = 0
+    stats = {"rows1": set(), "rows2": set()}
+    for row in rows1:
+        key = (row.N, row.a0, row.b0, row.r, row.R)
+        tries = 0
+        while hits.get(key, 0) < per_row and tries < 4000:
+            tries += 1
+            vec = gen_for_row(rng, row)
+            if vec is None:
+                continue
+            stats["rows1"] = set()
+            try:
+                res = check_vector(vec, rows1, rows2, stats)
+            except Fail as e:
+                print("CHAIN FAILURE:", e.args)
+                return 1
+            if res == "n=1":
+                checked += 1
+                for k2 in stats["rows1"]:
+                    hits[k2] = hits.get(k2, 0) + 1
+    missing = [(r.N, r.a0, r.b0, r.r, r.R) for r in rows1 if hits.get((r.N, r.a0, r.b0, r.r, r.R), 0) == 0]
+    low = min(hits.get((r.N, r.a0, r.b0, r.r, r.R), 0) for r in rows1)
+    print(f"e2e rows: {checked} admissible n=1 integer vectors steered to the 84 rectangles; every chain inequality held; "
+          f"minimum number of vectors per row {low}; rows never reached: {missing}")
+    return 0
+
+
+
 FIXTURES = [[1, 1, 1], [15, 15, 5, 2], [1, 1, 1, 1], [2, 2, 1, 1, 1, 1], [3, 3, 2, 1, 1], [5, 5, 3, 3, 1, 1, 1, 1]]
 
 
@@ -381,6 +453,8 @@ def main():
     want = int(sys.argv[1])
     seed = int(sys.argv[2])
     mode = sys.argv[3] if len(sys.argv) > 3 else "mixed"
+    if mode == "rows":
+        return rows_mode(want, seed)
     rng = random.Random(seed)
     rows1 = [Row1(hd, dt) for hd, dt in load_n1_rows()]
     rows2 = [Row2(r) for r in load_n2_rows()]

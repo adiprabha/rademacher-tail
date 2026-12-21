@@ -1,4 +1,4 @@
-# Statement-only packet for C-0048 (Theorem P++), frozen 2026-12-21 18:00Z
+# Statement-only packet for C-0048 (Theorem P++), frozen 2026-12-21 19:00Z (v2: P9 equality criterion unconditional; P10, P11 added)
 
 No proofs here. Self-contained; nothing else in the repository is needed to understand the statement.
 
@@ -6,10 +6,12 @@ No proofs here. Self-contained; nothing else in the repository is needed to unde
 
 **Target.** Pr(X > √2) ≤ 1/8 (strict event; equality holds for (1,1,1)/√3).
 
-**Theorem P++.** The target holds if at least one of P1–P9 holds.
+**Theorem P++.** The target holds if at least one of P1–P11 holds.
 - (P1)–(P7): as in Theorem P+ (replayed earlier; not part of this task): a₁ ≥ 2√2/3; Q ≤ min(h², (h+2a₂)²/2, (h+2a₁)²/3, (h+2a₁+2a₂)²/4); Q > 0, a₃ ≤ h/2, √Q ≥ 3h; Σa_i ≤ √2+2a₂; the packing condition; a₃ ≤ (5/32)h; Q₃ ≥ ¼ and a₄ ≤ (151/4096)√Q₃.
 - (P8) [conditional on a published proposition, see below] a₁ ≤ 24711/100000. In this case moreover Pr(X ≥ √2) ≤ 0.124997313735 < 1/8 (inclusive event).
-- (P9) a is proportional to (K₁, K₂, 1, 1, …, 1) with integers K₁ ≥ K₂ ≥ 1 and k ≥ 0 ones (any k). Moreover, writing s = K₁+K₂, d = K₁−K₂, N = K₁²+K₂²+k: if 50N < (5s+32)² or (k+d)² ≤ 2N, equality Pr = 1/8 holds exactly when k is odd and d² + 2k ≤ 2s.
+- (P9) a is proportional to (K₁, K₂, 1, …, 1) with integers K₁ ≥ K₂ ≥ 1 and k ≥ 0 ones. Moreover equality Pr = 1/8 holds exactly when k is odd and (K₁−K₂)² + 2k ≤ 2(K₁+K₂).
+- (P10) a is proportional to (K₁, K₂, K₃, 1, …, 1) with integers K₁ ≥ K₂ ≥ K₃ ≥ 1 and k ≥ 0 ones. Moreover, with N² = K₁²+K₂²+K₃²+k and s = √2·N − K₁ − K₂, equality holds exactly when s < dist(K₃, {−k, −k+2, …, k}).
+- (P11) a₁ ≥ a₂ are the two largest magnitudes and the residual R = Σ_{i≥3} aᵢεᵢ (a genuine sign sum) has a law that is unimodal on one centred equally spaced grid δ(p+2ℤ): assigning mass zero to missing grid points, the masses are nonincreasing in |x|.
 
 **P8 rests on:** Keller–Klein, arXiv 2006.16834v4, Proposition 4.2, pp. 14–15, eq. (35): for a₁ ≥ … ≥ a_n > 0, Var X = 1, T > 0, q ∈ [0,1], x real,
 Φ(x) − P(X < x) ≤ ∫₀^q |k| g(Tu) du + ∫_q^1 |k| h(Tu) du + ∫₀^q k e^{−(Tu)²/2} du + ∫₀^x φ(u) du,

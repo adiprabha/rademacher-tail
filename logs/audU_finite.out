@@ -1,0 +1,5 @@
+k 110 count 215820
+k 220 count 1750540
+k 330 count 5935160
+k 440 count 14100680
+finite: count 14100680 min margin (1 - sum of 8 bounds) = 1.549725e-130 at (k,c,q)=(440, 438, 1)

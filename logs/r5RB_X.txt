@@ -1,0 +1,4 @@
+X instances 1025 boundary-built 25 with (a1+a2+a3)^2==2W: 11
+failures {}
+L6 sufficient condition holds on 848
+worst tail 2 / 16 vector [6, 6, 4, 2]

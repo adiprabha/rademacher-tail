@@ -1,0 +1,64 @@
+pert scale=1000 rad=1 samples=200000 maxapp=3 eq1/8=200000 above=0 max=2/2^4
+ max witness=(15001,14999,5001,1999,)
+ nonempty-centre samples=0 max=0/2^1 witness=()
+ nearest miss at 1/8 (smallest (sqrt2N - maxS<=sqrt2N)/sqrt2N = 6.916e-02, tail 16/2^7) =(15001,15000,4999,2000,805,682,360,)
+pert scale=1000 rad=3 samples=200000 maxapp=3 eq1/8=200000 above=0 max=2/2^4
+ max witness=(15002,15001,4999,2001,)
+ nonempty-centre samples=0 max=0/2^1 witness=()
+ nearest miss at 1/8 (smallest (sqrt2N - maxS<=sqrt2N)/sqrt2N = 6.944e-02, tail 16/2^7) =(14999,14998,5002,2001,991,862,3,)
+pert scale=1000 rad=10 samples=200000 maxapp=3 eq1/8=200000 above=0 max=2/2^4
+ max witness=(15002,14997,4993,2001,)
+ nonempty-centre samples=0 max=0/2^1 witness=()
+ nearest miss at 1/8 (smallest (sqrt2N - maxS<=sqrt2N)/sqrt2N = 6.734e-02, tail 16/2^7) =(15004,14997,5005,1992,811,593,515,)
+pert scale=1000 rad=30 samples=200000 maxapp=3 eq1/8=200000 above=0 max=2/2^4
+ max witness=(15020,15009,5000,2016,)
+ nonempty-centre samples=0 max=0/2^1 witness=()
+ nearest miss at 1/8 (smallest (sqrt2N - maxS<=sqrt2N)/sqrt2N = 6.454e-02, tail 16/2^7) =(15000,14975,4981,1998,811,771,394,)
+pert scale=1000 rad=1 samples=200000 maxapp=3 eq1/8=200000 above=0 max=4/2^5
+ max witness=(312999,217001,103999,32000,31999,)
+ nonempty-centre samples=0 max=0/2^1 witness=()
+ nearest miss at 1/8 (smallest (sqrt2N - maxS<=sqrt2N)/sqrt2N = 1.248e-01, tail 32/2^8) =(313001,217001,104001,32001,31999,936,934,9,)
+pert scale=1000 rad=3 samples=200000 maxapp=3 eq1/8=200000 above=0 max=4/2^5
+ max witness=(312998,216998,103998,32003,31997,)
+ nonempty-centre samples=0 max=0/2^1 witness=()
+ nearest miss at 1/8 (smallest (sqrt2N - maxS<=sqrt2N)/sqrt2N = 1.246e-01, tail 32/2^8) =(313003,217002,104001,32003,31998,916,774,270,)
+pert scale=1000 rad=10 samples=200000 maxapp=3 eq1/8=200000 above=0 max=4/2^5
+ max witness=(312991,217002,103999,31996,31990,)
+ nonempty-centre samples=0 max=0/2^1 witness=()
+ nearest miss at 1/8 (smallest (sqrt2N - maxS<=sqrt2N)/sqrt2N = 1.245e-01, tail 32/2^8) =(312990,217007,104002,31994,31990,795,789,478,)
+pert scale=1000 rad=30 samples=200000 maxapp=3 eq1/8=200000 above=0 max=4/2^5
+ max witness=(313016,217027,104002,32011,31983,)
+ nonempty-centre samples=0 max=0/2^1 witness=()
+ nearest miss at 1/8 (smallest (sqrt2N - maxS<=sqrt2N)/sqrt2N = 1.248e-01, tail 32/2^8) =(312974,217003,103974,32004,31972,932,908,2,)
+pert scale=1000 rad=1 samples=200000 maxapp=3 eq1/8=200000 above=0 max=4/2^5
+ max witness=(27999,23999,22001,8999,1000,)
+ nonempty-centre samples=0 max=0/2^1 witness=()
+ nearest miss at 1/8 (smallest (sqrt2N - maxS<=sqrt2N)/sqrt2N = 3.263e-01, tail 32/2^8) =(27999,24000,22000,9000,999,932,898,2,)
+pert scale=1000 rad=3 samples=200000 maxapp=3 eq1/8=200000 above=0 max=4/2^5
+ max witness=(28000,24001,21999,8998,997,)
+ nonempty-centre samples=0 max=0/2^1 witness=()
+ nearest miss at 1/8 (smallest (sqrt2N - maxS<=sqrt2N)/sqrt2N = 3.262e-01, tail 32/2^8) =(28001,24000,22000,8997,1001,948,454,435,)
+pert scale=1000 rad=10 samples=200000 maxapp=3 eq1/8=200000 above=0 max=4/2^5
+ max witness=(27998,23995,21999,9000,1007,)
+ nonempty-centre samples=0 max=0/2^1 witness=()
+ nearest miss at 1/8 (smallest (sqrt2N - maxS<=sqrt2N)/sqrt2N = 3.252e-01, tail 32/2^8) =(27997,24007,22008,9007,1006,792,653,450,)
+pert scale=1000 rad=30 samples=200000 maxapp=3 eq1/8=200000 above=0 max=4/2^5
+ max witness=(27997,24018,21985,8971,1001,)
+ nonempty-centre samples=0 max=0/2^1 witness=()
+ nearest miss at 1/8 (smallest (sqrt2N - maxS<=sqrt2N)/sqrt2N = 3.252e-01, tail 32/2^8) =(27986,23978,21971,8985,994,812,748,324,)
+pert scale=1000 rad=1 samples=40000 maxapp=3 eq1/8=40000 above=0 max=32768/2^18
+ max witness=(159999,157999,18000,1001,1001,1001,1001,1001,1001,1001,1000,1000,1000,1000,1000,999,999,999,)
+ nonempty-centre samples=0 max=0/2^1 witness=()
+ nearest miss at 1/8 (smallest (sqrt2N - maxS<=sqrt2N)/sqrt2N = 7.884e-03, tail 262144/2^21) =(159999,158000,18001,1001,1001,1001,1001,1001,1000,1000,999,999,999,999,999,999,999,999,869,686,8,)
+pert scale=1000 rad=3 samples=40000 maxapp=3 eq1/8=40000 above=0 max=32768/2^18
+ max witness=(159999,157997,18000,1003,1003,1002,1002,1002,1001,1001,1001,1000,1000,999,999,998,997,997,)
+ nonempty-centre samples=0 max=0/2^1 witness=()
+ nearest miss at 1/8 (smallest (sqrt2N - maxS<=sqrt2N)/sqrt2N = 7.409e-03, tail 262144/2^21) =(159997,157997,18003,1003,1002,1002,1002,1002,1002,1002,1000,1000,1000,999,999,997,997,997,910,678,122,)
+pert scale=1000 rad=10 samples=40000 maxapp=3 eq1/8=40000 above=0 max=32768/2^18
+ max witness=(159993,157996,18007,1009,1008,1007,1007,1004,1002,1002,1001,999,998,996,994,993,993,991,)
+ nonempty-centre samples=0 max=0/2^1 witness=()
+ nearest miss at 1/8 (smallest (sqrt2N - maxS<=sqrt2N)/sqrt2N = 7.299e-03, tail 262144/2^21) =(159993,158004,17997,1004,1004,1002,1000,999,999,998,998,997,996,996,994,993,990,990,960,819,4,)
+pert scale=1000 rad=30 samples=40000 maxapp=3 eq1/8=40000 above=0 max=32768/2^18
+ max witness=(160025,158010,18023,1029,1022,1021,1021,1014,1014,1012,1011,1010,999,986,986,983,981,973,)
+ nonempty-centre samples=0 max=0/2^1 witness=()
+ nearest miss at 1/8 (smallest (sqrt2N - maxS<=sqrt2N)/sqrt2N = 7.528e-03, tail 262144/2^21) =(159974,157995,17981,1027,1022,1021,1016,1015,1001,997,996,994,992,984,976,974,973,971,824,607,261,)

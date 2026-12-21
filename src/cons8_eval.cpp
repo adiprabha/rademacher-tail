@@ -219,7 +219,7 @@ static int mode_exh(int L,int M){
 }
 // ---------------- JOB 3: perturbations of sharp examples ----------------
 static int mode_pert(ull seed,ll scale,ll rad,ll nsamp,int maxapp,const vector<ll>&base){
-  rs=seed; ll ev=0, eq=0, above=0; ull bestc=0; int bestL=1; vector<ll> bw; long double bestgap=1e9; vector<ll> gw; ull gcnt=0; int gL=0;
+  rs=seed; ll ncen=0; ull cbest=0; int cL=1; vector<ll> cw; ll ev=0, eq=0, above=0; ull bestc=0; int bestL=1; vector<ll> bw; long double bestgap=1e9; vector<ll> gw; ull gcnt=0; int gL=0;
   for(ll t=0;t<nsamp;t++){
     vector<ll> w; for(ll x:base) w.push_back(x*scale+RI(-rad,rad));
     int k=(t%4==0)?0:RI(0,maxapp); for(int j=0;j<k;j++) w.push_back(RI(1,max(1LL,(ll)(scale*pow(10.0,-3*U())))));
@@ -229,19 +229,35 @@ static int mode_pert(ull seed,ll scale,ll rad,ll nsamp,int maxapp,const vector<l
     ull c=cnt_ge(F1,F2,T+1); ll bb=best_below(F1,F2,T); ev++;
     long double rt=sqrtl((long double)(2*N)), gap=(rt-bb)/rt;
     if((unsigned __int128)c*8>((unsigned __int128)1<<L)){ above++; printf("ABOVE %llu/2^%d (",(unsigned long long)c,L); for(auto x:w) printf("%lld,",x); printf(")\n"); fflush(stdout);} 
+    bool cenne=false; { ll P=w[0]+w[1], c0=T-P; if(c0>=0){ vector<ll> r(w.begin()+2,w.end()); vector<ll> h1(r.begin(),r.begin()+r.size()/2), h2(r.begin()+r.size()/2,r.end()); auto S1=sums(h1),S2=sums(h2); cenne = cnt_ge(S1,S2,-c0)-cnt_ge(S1,S2,c0+1) > 0; } }
+    if(cenne){ ncen++; if(gt(c,L,cbest,cL)){ cbest=c; cL=L; cw=w; } }
+    if(cenne && (unsigned __int128)c*8==((unsigned __int128)1<<L)){ printf("EQCEN %llu/2^%d (",(unsigned long long)c,L); for(auto x:w) printf("%lld,",x); printf(")\n"); fflush(stdout); }
     if((unsigned __int128)c*8==((unsigned __int128)1<<L)){ eq++; if(gap<bestgap){ bestgap=gap; gw=w; gcnt=c; gL=L; } }
     if(gt(c,L,bestc,bestL)){ bestc=c; bestL=L; bw=w; }
   }
   printf("pert scale=%lld rad=%lld samples=%lld maxapp=%d eq1/8=%lld above=%lld max=%llu/2^%d\n",scale,rad,ev,maxapp,eq,above,(unsigned long long)bestc,bestL);
   printf(" max witness=("); for(auto x:bw) printf("%lld,",x); printf(")\n");
+  printf(" nonempty-centre samples=%lld max=%llu/2^%d witness=(",ncen,(unsigned long long)cbest,cL); for(auto x:cw) printf("%lld,",x); printf(")\n");
   if(!gw.empty()){ printf(" nearest miss at 1/8 (smallest (sqrt2N - maxS<=sqrt2N)/sqrt2N = %.3Le, tail %llu/2^%d) =(",bestgap,(unsigned long long)gcnt,gL); for(auto x:gw) printf("%lld,",x); printf(")\n"); }
   return 0;
+}
+static int mode_exhdom(int L,int M){
+  vector<ll> w(L,M); ll tot=0, dom=0; ull bc=0; int bL=1; vector<ll> bw; R1 bo; bo.ok=false;
+  function<void(int,ll)> rec=[&](int pos,ll mx){
+    if(pos==L){ tot++; vector<ll> r(w.begin()+2,w.end()); R1 o=eval1(w[0],w[1],r,true); if(!o.ok) return; dom++;
+      if((unsigned __int128)o.cnt*8>=((unsigned __int128)1<<o.L)) pr1("GE1/8",w[0],w[1],r,o);
+      if(gt(o.cnt,o.L,bc,bL)){ bc=o.cnt; bL=o.L; bw=w; bo=o; } return; }
+    for(ll x=mx;x>=1;x--){ w[pos]=x; rec(pos+1,x);} };
+  rec(0,M);
+  printf("exhdom L=%d M=%d vectors=%lld in_domain=%lld max=%llu/2^%d\n",L,M,tot,dom,(unsigned long long)bc,bL);
+  if(bo.ok){ vector<ll> r(bw.begin()+2,bw.end()); pr1(" witness",bw[0],bw[1],r,bo);} return 0;
 }
 int main(int argc,char**argv){
   if(argc<2) return 1; string m=argv[1];
   if(m=="dom"||m=="domv"){ distinct_vals=(m=="domv"); } if(m=="dom"||m=="domv") return mode_dom(strtoull(argv[2],0,10),atoll(argv[3]),atoll(argv[4]),atoi(argv[5]));
   if(m=="cen1"){ obj2=1; m="cen"; } if(m=="cen"){ for(int i=6;i<argc;i++) seedvec.push_back(atoll(argv[i])); } if(m=="cen") return mode_cen(strtoull(argv[2],0,10),atoi(argv[3]),atoll(argv[4]),atoi(argv[5]));
   if(m=="pert"){ vector<ll> b; for(int i=7;i<argc;i++) b.push_back(atoll(argv[i])); return mode_pert(strtoull(argv[2],0,10),atoll(argv[3]),atoll(argv[4]),atoll(argv[5]),atoi(argv[6]),b); }
+  if(m=="exhdom") return mode_exhdom(atoi(argv[2]),atoi(argv[3]));
   if(m=="exh") return mode_exh(atoi(argv[2]),atoi(argv[3]));
   if(m=="one"){ vector<ll> w; for(int i=2;i<argc;i++) w.push_back(atoll(argv[i])); sort(w.rbegin(),w.rend());
     vector<ll> r(w.begin()+2,w.end()); R1 o=eval1(w[0],w[1],r,false); if(o.ok) pr1("DP",w[0],w[1],r,o);

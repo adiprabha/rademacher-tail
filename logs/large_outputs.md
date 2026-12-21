@@ -9,3 +9,5 @@ Files over 8 MB are not committed. Each can be regenerated with the logged comma
 | logs/cons6_eq_S2wide.txt.gz | about 65 MB | 3,407,734 (reported by the worker; file deleted by the worker after its check logs/cons6_check_D.out) | not recorded | `python3 -m src.runlog --range "S2 wide box" -- python3 -m src.cons6_search S2 100 40 150 25 40` |
 
 Note: gzip output is byte-reproducible only if the generator writes with a fixed mtime; if the hash differs after regeneration, compare the decompressed content (line count and sorted lines).
+| /tmp/claude-0/s/575874993120/scratchpad/r5CV/certA.txt (worker CV, n=0 cover, roots k=0..59) | 121,055,874 | 547,965 | 686d0eacaaf39dc8db3f6c74ddbd2e4cdb682ff213a2fdd3cd37709cd5e23e67 | `g++ -O2 -o $S/cover src/r5CV_cover.cpp; python3 -m src.runlog --range "..." -- $S/cover 0 60 $S/certA.txt 0 1` (~105 s) |
+| /tmp/claude-0/s/575874993120/scratchpad/r5CV/certB.txt (worker CV, roots k=60..155) | 18,672,117 | 15,079 | f24f7c37a2bb0b17a3391978ae1b16163882c97d0fad06dd01da05f33d6db1a2 | `$S/cover 60 156 $S/certB.txt 1000000000 1` (~31 s) |

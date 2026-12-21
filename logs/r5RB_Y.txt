@@ -1,0 +1,4 @@
+Y vectors 11271 boundary-built 1271 v=10 vectors found 96
+case counts {'X+B': 60, 'X': 5927, 'B': 2822, 'direct_N<=3': 2329, 'X+A+B+v=10': 50, 'zero': 83}
+uncovered/split errors 0 tail>1/8 0
+worst tail 1 / 8 [6, 6, 6]

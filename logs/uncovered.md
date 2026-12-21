@@ -87,3 +87,11 @@ Status as of Phase 0 (2026-12-21). Nothing below is evidence for or against the 
 - Section 7 of memos/external_round4.md (a_max^2 <= 14161/80000, strict improvement; src/ext_round4/global_bound.py) was run but not audited: no claim filed.
 - T2 (C-0061) remains PROPOSED: two of its five box verifiers were re-run, not reimplemented.
 - 22:04Z update: the assembly audit (memos/audit_assembly.md) found no gap; C-FINAL is CHECKED under the repo's labels with the policy caveat recorded in memos/proof_status.md. On that label no region of TARGET (strict event) is uncovered. Verified only after reading (so uncovered on a literal reading of the CHECKED rule): Theorem 3's (27) and large-weight part, exhaustiveness of the n = 0 recursion, the sharpened low-frequency bound of section 6.2.
+
+## worker CV
+- 2026-12-21 22:35Z, independent n = 0 cover (memos/cover_n0.md, PROPOSED): zero unresolved boxes for n = 0, 1/4 <= v <= 10, d in [0,1] u [2,inf) (d in (1,2) by the d -> 2-d reduction). The checker src/r5CV_check.cpp accepted 560,392 nodes. Assumed, not covered here: the black-box conditional theorem (Section 6) and Theorem 3 (v > 10).
+
+## constructions, round 5 (cons8), 2026-12-21 — src/cons8_eval.cpp, memos/constructions_r5.md
+- JOB 1 (certificate domain): random+climb only, 6.78M exact in-domain evaluations at L=11..60 (residual sum <= 2e5); exhaustive only for (L,max weight) = (11,16),(12,13),(13,12),(14,10),(15,9),(16,8),(18,6),(20,5). NOT covered: L > 60, larger/generic weights, any exhaustive box beyond these.
+- JOB 2 (nonempty centre): L=23..30 covered only by 2 seeded lineages (plus 2 extra seeds at L=23,26), ~13.4k evals per L per lineage; unseeded starts never reached the 1/8-2^-L plateau. Exhaustive nonempty-centre boxes only L=4..16 with small max weights (see memo). NOT covered: L > 30, other lineages.
+- JOB 3: random samples only around the four sharp bases (x1000, +-1..300, <=5 appended weights <= 1000); no exhaustive local box, no appended weights > 1000, no scale beyond 1000.

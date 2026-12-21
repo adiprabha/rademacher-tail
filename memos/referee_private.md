@@ -10,3 +10,11 @@
 8. **Edelman 2508.13226 is a trap.** If its Thm 1 were true, it would imply T: the e(k) maximum at √2 is 1/8 at k = 3, checked for k ≤ 60. Pinelis's comment says it is wrong. Nobody should cite it as support.
 9. **The rule set conflicts with itself on blocked GitHub.** The todo asks for the rademacher-prod repo, but session GitHub access is disabled (403). The director's probe already showed this. Either drop the item or get human access.
 10. **Novelty caveat.** Two blocked sources (the RSA journal version and Bentkus–Dzindzalieta) and the unread hexagonmath/aixiv hosts mean "open" rests on HP arXiv v1 (2023) and Barritz (Oct 2026) only.
+
+## Phase 5 Task 0 additions (2026-12-21 17:45Z)
+
+11. **Task 2 restates B1's p. 3 sum for "symmetric unit-variance Y". B1 prints it only for the Rademacher sum S_n,** as an unproved "for example" (arXiv 1307.3451v2, p. 3). The general statement is true: ⌊Y²⌋ ≤ Y² and symmetry give it, inclusive (≥), assuming E Y² ≤ 1. But it is our derivation, not a citation. Cite it as "B1 p. 3 (for S_n); general form: elementary, PROPOSED".
+12. **K1 A.6 is a sketch, not a proof, for non-half segment types.** The A<B<−A case of Lemma 3.6 is "fixed by tweaking" PF (p. 36), and the paper uses other types only via Lemma 3.7 with open intervals. Separately, the |A|>|B| reflection step in the proof of Lemma 3.6 (p. 11) swaps endpoint types for asymmetric types ([a,b) ↔ (−b,−a]). Any P+ step that uses Thm 3.1 or Lemma 3.6 with closed, open or mixed types, in the regime A<B<−A, rests on an unproved remark. Task 3 must check this.
+13. **K1 Prop 4.2 is stated for exact a1.** Covering a_max ≤ M needs monotonicity in a1. K1 B.1 p. 36 asserts it without proof; Barritz p. 12 proves it; my rederivation is in referee_reconciled.md §0. Task 1 must cite a proof, not K1's assertion.
+14. **The external review's 0.5583 constant (K2) was not verified**: sciencedirect is blocked. K1 p. 14 gives 0.56 (cutoff 0.08277). Do not lift C-0006's condition by citing 0.5583.
+15. **Bz Prop 5.1 ⊊ our P4** (exact algebra, novelty_table.md note 6). That is a containment, not a priority issue. But anyone claiming "P4 is new" should note that Barritz has a strictly smaller elementary region of the same kind.

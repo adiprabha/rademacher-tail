@@ -232,8 +232,45 @@ NONCOV = {
 }
 
 
+NOVEL = {   # vectors in P_j but in NO Barritz region (searched list below for P4, P5)
+    "P1": [95] + rep(1000, 1), "P2": [95] + rep(1000, 1), "P3": [700, 700] + rep(20000, 1),
+    "P6": [700, 700] + rep(20000, 1), "P7": [10, 10, 10] + rep(1000, 1),
+}
+
+
+def novel_search():
+    """Deterministic scan of small integer vectors for P4/P5 members outside every Bz region."""
+    import itertools
+    found = {}
+    for n in range(4, 9):
+        for w in itertools.combinations_with_replacement(range(6, 0, -1), n):
+            w = list(w)
+            ws, a = norm(w)
+            try:
+                if any(f(a) for f in BZ.values()):
+                    continue
+                for k in ("P4", "P5"):
+                    if k not in found and OURS[k](a) and sum(1 for x in ws if x) >= 7:
+                        found[k] = ws
+            except Tie:
+                continue
+        if len(found) == 2:
+            break
+    return found
+
+
 def main():
     out = []
+    NOVEL.update(novel_search())
+    for o, w in NOVEL.items():
+        ws, a = norm(w)
+        memb = {k: f(a) for k, f in list(OURS.items()) + list(BZ.items())}
+        rec = dict(label=f"novel {o}", head=[x for x in ws if x][:8], n_nonzero=sum(1 for x in ws if x),
+                   in_ours=memb[o], in_any_bz=any(memb[k] for k in BZ), memberships=sorted(k for k, v in memb.items() if v))
+        if rec["n_nonzero"] <= 1100:
+            st, inc, tot = exact_prob(ws)
+            rec["pr_strict_float"] = st / tot
+        out.append(rec)
     for label, o, b, w in WIT:
         ws, a = norm(w)
         try:

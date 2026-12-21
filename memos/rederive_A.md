@@ -79,11 +79,55 @@ Independent brute force src/rdA_brute.py: k<=14, K1<=40: 172,200 instances, 0 vi
 
 ### Stage 1 completion record
 Completed blind with full rigour: R1-R9, R10(a),(b); R10(c) and R11 rigorous as exact computations (code is mine, unreviewed).
-Further exact enumeration: k=144..220 (115,667,034 instances, 0 failures; runs.jsonl 19:45), single k = 300, 399
+Further exact enumeration: k=144..220 (115,667,034 instances, 0 failures; runs.jsonl 19:49:33, out sha 15094146), single k = 300, 399
 (6,438,945 and 15,147,950 instances, 0 failures). Cert at eps0 = 1/14, 1/16, 1/17 FAILS (2164/702/294 cells), so my
 constants give K0 = 400 (passes at 1/20, 1/25). Small-sig lemma R10(b) rechecked with the sharper bound
 max_m (m+b)^3/m^2 = (6+b)^3/36 (valid for m >= 2b): it would hold down to k >= 196, so the cell part is the bottleneck.
-Also k=221..260 (133,619,987 instances, 0 failures; runs.jsonl 19:50).
-NOT completed blind: k in [261, 399] except k = 300, 399 (finite enumeration is O(k^4); ~70 CPU-min more would close it).
+Also k=221..260 (133,619,987 instances, 0 failures; runs.jsonl 19:56:29, out sha af4a4a8c).
+NOT completed blind: k in [261, 399] except k = 300, 399 (finite enumeration is O(k^4); ~55 CPU-min more would close it).
 Equality characterisation: complete (R1+R3).
 Stage 1 ended: Mon Dec 21 20:00:15 UTC 2026 (memos/external_proof_3weights.md not opened before this line).
+
+## Stage 2 (after reading memos/external_proof_3weights.md, sections 'A common estimate' and '1. Three integer weights')
+
+Part not done blind: finite range 261 <= k <= 399 (k != 300, 399). Covered by the external finite check (lines 110-146),
+verified line by line:
+- l.112: under (5) q = floor s in [1, k-c-1], c in [1, k-1]: OK (s+c<k, s>=1).
+- l.114-118: t3 = H-e-c >= max(s+c, V/s-c) >= u0 (V/s > V/z); H+e-c >= V/s+s/2-c >= (2V+z^2)/(2z)-c when z <= sqrt(2V)
+  (V/x+x/2 decreasing on (0,sqrt(2V)], s<z), redundant otherwise since (2V+z^2)/(2z) < z and z-1-c <= q+c; H+p0-c >= 2V/s-c
+  > 2V/z - c. Partners: the eight thresholds are {x_i, x_i+2c} over the four centres, dominating {q-c,u0,v0,w0} + {0,2c}
+  termwise. OK.
+- l.120: T(t) = #{S>t} = sum_{i<=floor((k-t-1)/2)} C(k,i); code index (k-t+1)//2 equals that count +0 shift: OK; index stays
+  in [0,k] since x >= q-c >= 2-k. Strict test "< 2^k". OK. Uniform in a,b: bounds depend only on (k,c,q). OK.
+- Replay (my transcription in src/rdA_s2tests.py, not verify_rademacher.py): see result line below.
+Cross-validation of the finite part by my independent full enumeration (rdA_fin, every (K1,K2,c), exact): k <= 260, 300, 399.
+
+Parts done blind, compared:
+- Lemma (1) == my R7 (u <-> b, 3L^2 = V); theirs allows u = r, mine b < 2: both valid (j=0 term is -2+b-BW^2 < 0 for b <= 2).
+- Tests (2): derivation checked (AM-GM for V_j >= 2 sqrt(ABK); rho <= K/L^2 <= 1; affine >= convex on [0,U] from endpoints;
+  rational form of test 1 equivalent to (1-f) > eta/rho with f < 1). All 18 section-1 rows evaluated exactly by my code:
+  all three tests pass (logs/rdA_s2rows.out). Table coefficients rederived: rows 3-8 (c^2/s-c >= -s/4; H-e, H-c >= k/s;
+  3e^2/(2s)-e >= -s/6, 3c^2/s-c >= -s/12; T_6 = 2s+4H; T_7 = s+6H-c, T_8 = 8H with minima 95/24, 4 and 229/49 >= 9/2,
+  268/49 >= 27/5 for v > 3/7). j=1, j=2 cases (s > 14; P_2 > 2s-2 >= 4s/3 or 2uL/3 < 4*9/63 < 2) checked.
+- d<0: same mechanism as my R9 (log-concave/MLR domination). Line by line: p_{z+2}/p_z = (k-z)/(k+z+2) decreasing => MLR =>
+  dominance; (7) needs v >= 2 so that {S > v-2+p} is inside {S >= p}: OK since v_i >= 2s >= 2. t3-x >= max(2s,(k+x^2)/s);
+  difference multiset {0,2e,2c,2e+2c,2a,2a+2c} >= {0,0,2s,2s,2s,4s} (a >= c > s): OK. Pr(S>=p) >= 1/2 so r = 1. j=1:
+  l(2s-2+p) = p+2floor(s)-1; three s-ranges checked. Rows (2,1)..(12,6) = sums of v_i with M >= k/s: OK.
+  Difference from mine: I keep F(0) as a threshold (G(p) = 1-F(0) exactly) and use r = 2 with pair credit 2s; they discard
+  it via Pr(S>=p) >= 1/2 and use r = 1. Both valid; no error revealed in either.
+- Large k: theirs analytic, K0 = 441; mine exact cell certificate, K0 = 400. Independent methods, consistent.
+- Equality: (6) == my R3 (dist = c-k if c > k, else 0/1 by parity). Consistent with brute force (84,287 equalities).
+first_disputed_step: null.
+- Replay result: k = 1..440, count 14,100,680 (equals the document's figure), 0 FAIL (logs/rdA_s2finite.out).
+
+## Verdict
+Recommend CHECKED for (A) (family (K1,K2,K3,1^k), strict tail <= 1/8, equality iff s < dist(K3, L_k)).
+(i) proved blind: reformulation and equality characterisation; ramp/majorant lemma; d<0 log-concave reduction;
+    all k >= 400 (lemmas + exact cell certificate src/rdA_cert.py, eps0 = 1/20); all k <= 260 and k in {300, 399} by exact
+    enumeration uniform in K1,K2 (src/rdA_fin.py).
+(ii) verified line by line + cross-validated: 261 <= k <= 399 (k != 300, 399) via the external finite check (lines 110-146),
+    replayed with my own transcription, and cross-validated against my full enumeration on k <= 260, 300, 399.
+Caveats: my certificate code (rdA_cert, rdA_fin) is itself unreviewed; the tail-log-concavity fact is proved inline.
+Worst instance seen (exact): min (Q-R)/2^k over k<=143 at (K1,K2,K3,k) = (136,100,100,142), ~2.5e-4.
+Falsification test: rdA_cert with eps0 = 1/12 must fail (it does: 4860 cells), and any (K1,K2,K3,k) with 8*count > 2^(k+3)
+refutes; next test: run rdA_fin on 261..399 (~55 CPU-min) to make the finite part fully (i).

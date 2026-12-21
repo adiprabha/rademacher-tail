@@ -783,3 +783,88 @@ def sanity(n_trials=3000, seed=7):
 
 if __name__ == "__main__" and sys.argv[1] == "sanity":
     sanity()
+
+
+# ---------------------------------------------------------------- Stage 2: own replay of the doc's (10) and M<=2 counts
+# (written from the text of memos/external_proof_3weights.md, section 2; NOT from verify_rademacher.py)
+def _doc_bounds(K, m, B):
+    z = m + 2
+    u0 = max(m + 2 * B, K // z)
+    v0 = max(u0, (2 * K + z * z) // (2 * z))
+    w0 = max(v0, (2 * K) // z)
+    return (m, u0, v0, w0)
+
+
+def _ell(t, p):
+    return 1 + p + 2 * ((t - p) // 2)
+
+
+def doc10(KMAX=399):
+    n_int = 0
+    n_fail = 0
+    for K in range(1, KMAX + 1):
+        p = K % 2
+        C = 3 * K + 1
+        Ws = list(range(1 + p, K + 2, 2))
+        for m in range(p, K - 1, 2):
+            E = [_ell(t, p) for t in _doc_bounds(K, m, 3)]
+            lo, hi = Fr(0), Fr(24)
+            for W in Ws:
+                A = 24 * C * (sum(max(W - e, 0) for e in E) - W)
+                Bp = W * (W * W - C)
+                if Bp > 0:
+                    lo = max(lo, Fr(A, Bp))
+                elif Bp < 0:
+                    hi = min(hi, Fr(A, Bp))
+                elif A > 0:
+                    lo = Fr(25)
+            import math
+            ok = math.ceil(lo) <= math.floor(hi)
+            n_int += 1
+            if not ok:
+                n_fail += 1
+                if n_fail <= 10:
+                    print("doc10 EMPTY K=%d m=%d E=%s lo=%s hi=%s" % (K, m, E, lo, hi))
+    print("doc10: %d (K,m) intersections, %d empty" % (n_int, n_fail))
+    # M <= 2 exact counts
+    n_cmp = 0
+    n_bad = 0
+    for j in range(0, 100):
+        coeffs = [1]
+        for _ in range(j):  # times (1 + x^2)
+            new = coeffs + [0, 0]
+            for l, c in enumerate(coeffs):
+                new[l + 2] += c
+            coeffs = new
+        for i in range(0, 400 - 4 * j):
+            if i > 0:  # times (1 + x)
+                new = coeffs + [0]
+                for l, c in enumerate(coeffs):
+                    new[l + 1] += c
+                coeffs = new
+            K = i + 4 * j
+            if K == 0:
+                continue
+            W0 = i + 2 * j
+            Bm = 2 if j else 1
+            pref = [0]
+            for c in coeffs:
+                pref.append(pref[-1] + c)
+            tot = pref[-1]
+            assert tot == 2 ** (i + j)
+            p = K % 2
+            for m in range(p, K - 1, 2):
+                cnt = 0
+                for t in _doc_bounds(K, m, Bm):
+                    r = max(0, (W0 - t + 1) // 2)
+                    cnt += pref[min(r, len(coeffs))]
+                n_cmp += 1
+                if 2 * cnt > tot:
+                    n_bad += 1
+                    if n_bad <= 10:
+                        print("M<=2 FAIL i=%d j=%d m=%d" % (i, j, m))
+    print("M<=2: %d comparisons, %d failures" % (n_cmp, n_bad))
+
+
+if __name__ == "__main__" and sys.argv[1] == "doc10":
+    doc10()

@@ -1,0 +1,20 @@
+d>=0 j 3 U 2 A 7/4 B 1 tests True True True
+d>=0 j 3 U 1 A 7/4 B 1 tests True True True
+d>=0 j 4 U 2 A 2 B 2 tests True True True
+d>=0 j 4 U 1 A 2 B 2 tests True True True
+d>=0 j 5 U 2 A 13/4 B 3 tests True True True
+d>=0 j 5 U 1 A 13/4 B 3 tests True True True
+d>=0 j 6 U 2 A 4 B 4 tests True True True
+d>=0 j 6 U 1 A 4 B 4 tests True True True
+d>=0 j 7 U 2 A 95/24 B 6 tests True True True
+d>=0 j 7 U 1 A 9/2 B 6 tests True True True
+d>=0 j 8 U 2 A 4 B 8 tests True True True
+d>=0 j 8 U 1 A 27/5 B 8 tests True True True
+d<0 j 2 U 1 A 2 B 1 tests True True True
+d<0 j 3 U 1 A 2 B 2 tests True True True
+d<0 j 4 U 1 A 4 B 3 tests True True True
+d<0 j 5 U 1 A 6 B 4 tests True True True
+d<0 j 6 U 1 A 8 B 5 tests True True True
+d<0 j 7 U 1 A 12 B 6 tests True True True
+95/24 = 4 - 1/24: True  4+6(3/7)^2-3/7 = 229/49 >= 9/2: True  4+8(3/7)^2 = 268/49 >= 27/5: True
+ALL ROWS OK 18 rows

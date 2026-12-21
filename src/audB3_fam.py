@@ -26,6 +26,7 @@ def pr(a, b, k):
 def main():
     A = int(sys.argv[1])
     best = (Fraction(0), None)
+    bestv = (Fraction(0), None)
     eq = []
     cnt = 0
     for a in range(1, A + 1):
@@ -38,6 +39,8 @@ def main():
                     continue
                 cnt += 1
                 p = pr(a, b, k)
+                if vbig and p > bestv[0]:
+                    bestv = (p, (a, b, k, n))
                 if p > best[0]:
                     best = (p, (a, b, k, n, vbig))
                 if p > Fraction(1, 8):
@@ -45,6 +48,7 @@ def main():
                 if p == Fraction(1, 8):
                     eq.append((a, b, k, n, vbig))
     print("tested", cnt, "max", best, float(best[0]))
+    print("max over v>=10 only", bestv, float(bestv[0]))
     print("equality cases", len(eq), "with v>=10:", [e for e in eq if e[4]][:30])
 
 

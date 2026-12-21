@@ -1,0 +1,93 @@
+campaign atoms2  C source sha256 abb8f42147f36774bd7e84ee6e30df3110f5656c6929b418105b72ee9e6c8049
+job 0: 1470 prefixes (len 5..5), V=1..6 (6 values), tail len 0..7
+EQ n=6 w=21 12 9 9 9 1 
+EQ n=6 w=21 13 9 9 9 1 
+EQ n=6 w=21 14 9 9 9 1 
+EQ n=6 w=21 15 9 9 9 2 
+EQ n=6 w=21 15 9 9 9 1 
+EQ n=7 w=21 15 9 9 9 1 1 
+EQ n=6 w=21 14 10 10 9 1 
+EQ n=6 w=21 15 10 10 9 1 
+SUMMARY prefixes=1470 lists=2522520 disproofs=0 equality=378 eqhash=619a8f0c6b736c4c
+FORCED equality cases by #forced coords (w_i > J): f0=0 f1=0 f2=378 f>=3=0
+NEAR c=61 2^(n-3)=64 deficit=3 ratio=0.953125000 n=9 w=23 15 9 9 9 1 1 1 1 
+NEAR c=61 2^(n-3)=64 deficit=3 ratio=0.953125000 n=9 w=24 15 9 9 9 1 1 1 1 
+NEAR c=61 2^(n-3)=64 deficit=3 ratio=0.953125000 n=9 w=25 15 9 9 9 1 1 1 1 
+NEAR c=61 2^(n-3)=64 deficit=3 ratio=0.953125000 n=9 w=26 15 9 9 9 1 1 1 1 
+NEAR c=61 2^(n-3)=64 deficit=3 ratio=0.953125000 n=9 w=21 15 9 9 9 1 1 1 1 
+NEAR c=61 2^(n-3)=64 deficit=3 ratio=0.953125000 n=9 w=22 15 9 9 9 1 1 1 1 
+NEAR c=15 2^(n-3)=16 deficit=1 ratio=0.937500000 n=7 w=21 15 12 11 11 1 1 
+NEAR c=15 2^(n-3)=16 deficit=1 ratio=0.937500000 n=7 w=22 13 10 9 9 1 1 
+NEAR c=15 2^(n-3)=16 deficit=1 ratio=0.937500000 n=7 w=21 13 10 9 9 1 1 
+NEAR c=30 2^(n-3)=32 deficit=2 ratio=0.937500000 n=8 w=21 14 10 10 9 1 1 1 
+NEAR c=15 2^(n-3)=16 deficit=1 ratio=0.937500000 n=7 w=21 15 10 9 9 1 1 
+NEAR c=15 2^(n-3)=16 deficit=1 ratio=0.937500000 n=7 w=21 14 10 9 9 1 1 
+job 1: 495 prefixes (len 8..8), V=1..4 (4 values), tail len 0..6
+SUMMARY prefixes=495 lists=103950 disproofs=0 equality=0 eqhash=14650fb0739d0383
+FORCED equality cases by #forced coords (w_i > J): f0=0 f1=0 f2=0 f>=3=0
+NEAR c=30 2^(n-3)=32 deficit=2 ratio=0.937500000 n=8 w=10 6 6 6 6 6 6 6 
+NEAR c=30 2^(n-3)=32 deficit=2 ratio=0.937500000 n=8 w=9 6 6 6 6 6 6 6 
+NEAR c=30 2^(n-3)=32 deficit=2 ratio=0.937500000 n=8 w=8 6 6 6 6 6 6 6 
+NEAR c=30 2^(n-3)=32 deficit=2 ratio=0.937500000 n=8 w=9 7 7 7 7 7 7 6 
+NEAR c=30 2^(n-3)=32 deficit=2 ratio=0.937500000 n=8 w=10 7 7 7 7 7 7 6 
+NEAR c=60 2^(n-3)=64 deficit=4 ratio=0.937500000 n=9 w=10 6 6 6 6 6 6 6 1 
+NEAR c=30 2^(n-3)=32 deficit=2 ratio=0.937500000 n=8 w=9 7 7 7 7 7 7 7 
+NEAR c=30 2^(n-3)=32 deficit=2 ratio=0.937500000 n=8 w=10 7 7 7 7 7 7 7 
+NEAR c=30 2^(n-3)=32 deficit=2 ratio=0.937500000 n=8 w=10 7 7 7 7 7 6 6 
+NEAR c=30 2^(n-3)=32 deficit=2 ratio=0.937500000 n=8 w=7 6 6 6 6 6 6 6 
+NEAR c=30 2^(n-3)=32 deficit=2 ratio=0.937500000 n=8 w=8 7 7 7 7 7 7 7 
+NEAR c=60 2^(n-3)=64 deficit=4 ratio=0.937500000 n=9 w=9 6 6 6 6 6 6 6 1 
+job 2: 1050 prefixes (len 6..6), V=1..5 (5 values), tail len 0..6
+SUMMARY prefixes=1050 lists=485100 disproofs=0 equality=0 eqhash=14650fb0739d0383
+FORCED equality cases by #forced coords (w_i > J): f0=0 f1=0 f2=0 f>=3=0
+NEAR c=14 2^(n-3)=16 deficit=2 ratio=0.875000000 n=7 w=22 22 22 22 14 10 1 
+NEAR c=7 2^(n-3)=8 deficit=1 ratio=0.875000000 n=6 w=22 22 22 22 13 12 
+NEAR c=14 2^(n-3)=16 deficit=2 ratio=0.875000000 n=7 w=22 22 22 22 12 12 1 
+NEAR c=7 2^(n-3)=8 deficit=1 ratio=0.875000000 n=6 w=22 22 22 22 12 11 
+NEAR c=7 2^(n-3)=8 deficit=1 ratio=0.875000000 n=6 w=22 22 22 22 13 10 
+NEAR c=7 2^(n-3)=8 deficit=1 ratio=0.875000000 n=6 w=22 22 22 22 13 11 
+NEAR c=14 2^(n-3)=16 deficit=2 ratio=0.875000000 n=7 w=22 22 22 22 13 11 1 
+NEAR c=7 2^(n-3)=8 deficit=1 ratio=0.875000000 n=6 w=22 22 22 22 14 10 
+NEAR c=14 2^(n-3)=16 deficit=2 ratio=0.875000000 n=7 w=22 22 22 22 13 12 1 
+NEAR c=7 2^(n-3)=8 deficit=1 ratio=0.875000000 n=6 w=22 22 22 22 12 12 
+NEAR c=7 2^(n-3)=8 deficit=1 ratio=0.875000000 n=6 w=22 22 22 22 14 11 
+NEAR c=14 2^(n-3)=16 deficit=2 ratio=0.875000000 n=7 w=22 22 22 22 14 11 1 
+job 3: 252 prefixes (len 8..8), V=1..4 (4 values), tail len 0..6
+SUMMARY prefixes=252 lists=52920 disproofs=0 equality=0 eqhash=14650fb0739d0383
+FORCED equality cases by #forced coords (w_i > J): f0=0 f1=0 f2=0 f>=3=0
+NEAR c=1549 2^(n-3)=2048 deficit=499 ratio=0.756347656 n=14 w=35 24 12 12 12 12 12 12 4 4 4 4 4 4 
+NEAR c=1549 2^(n-3)=2048 deficit=499 ratio=0.756347656 n=14 w=36 23 12 12 12 12 12 12 4 4 4 4 4 4 
+NEAR c=1549 2^(n-3)=2048 deficit=499 ratio=0.756347656 n=14 w=36 24 12 12 12 12 12 11 4 4 4 4 4 4 
+NEAR c=1549 2^(n-3)=2048 deficit=499 ratio=0.756347656 n=14 w=36 24 12 12 12 12 12 12 4 4 4 4 4 4 
+NEAR c=1549 2^(n-3)=2048 deficit=499 ratio=0.756347656 n=14 w=35 23 12 12 12 12 12 12 4 4 4 4 4 4 
+NEAR c=1543 2^(n-3)=2048 deficit=505 ratio=0.753417969 n=14 w=37 23 12 12 12 12 12 12 4 4 4 4 4 4 
+NEAR c=1543 2^(n-3)=2048 deficit=505 ratio=0.753417969 n=14 w=37 24 12 12 12 12 12 11 4 4 4 4 4 4 
+NEAR c=1543 2^(n-3)=2048 deficit=505 ratio=0.753417969 n=14 w=37 24 12 12 12 12 12 12 4 4 4 4 4 4 
+NEAR c=1528 2^(n-3)=2048 deficit=520 ratio=0.746093750 n=14 w=37 23 11 11 11 11 11 11 4 4 4 4 4 4 
+NEAR c=1528 2^(n-3)=2048 deficit=520 ratio=0.746093750 n=14 w=35 23 11 11 11 11 11 11 4 4 4 4 4 4 
+NEAR c=1528 2^(n-3)=2048 deficit=520 ratio=0.746093750 n=14 w=36 23 11 11 11 11 11 11 4 4 4 4 4 4 
+NEAR c=379 2^(n-3)=512 deficit=133 ratio=0.740234375 n=12 w=35 23 12 12 12 12 12 11 4 4 4 4 
+job 4: 91 prefixes (len 2..2), V=1..4 (4 values), tail len 2..12
+EQ n=6 w=6 6 2 1 1 1 
+EQ n=7 w=6 6 2 2 2 2 2 
+EQ n=7 w=6 6 2 2 1 1 1 
+EQ n=8 w=6 6 2 1 1 1 1 1 
+EQ n=10 w=6 6 2 1 1 1 1 1 1 1 
+EQ n=7 w=6 6 1 1 1 1 1 
+EQ n=9 w=6 6 1 1 1 1 1 1 1 
+EQ n=11 w=6 6 1 1 1 1 1 1 1 1 1 
+SUMMARY prefixes=91 lists=165165 disproofs=0 equality=4563 eqhash=768227cb66f5cc4e
+FORCED equality cases by #forced coords (w_i > J): f0=0 f1=0 f2=3991 f>=3=572
+NEAR c=31 2^(n-3)=32 deficit=1 ratio=0.968750000 n=8 w=16 15 4 4 3 3 3 1 
+NEAR c=31 2^(n-3)=32 deficit=1 ratio=0.968750000 n=8 w=17 15 4 4 3 3 3 1 
+NEAR c=31 2^(n-3)=32 deficit=1 ratio=0.968750000 n=8 w=18 15 4 4 3 3 3 1 
+NEAR c=31 2^(n-3)=32 deficit=1 ratio=0.968750000 n=8 w=16 16 4 4 3 3 3 1 
+NEAR c=31 2^(n-3)=32 deficit=1 ratio=0.968750000 n=8 w=17 16 4 4 3 3 3 1 
+NEAR c=31 2^(n-3)=32 deficit=1 ratio=0.968750000 n=8 w=18 16 4 4 3 3 3 1 
+NEAR c=31 2^(n-3)=32 deficit=1 ratio=0.968750000 n=8 w=17 17 4 4 3 3 3 1 
+NEAR c=31 2^(n-3)=32 deficit=1 ratio=0.968750000 n=8 w=18 17 4 4 3 3 3 1 
+NEAR c=31 2^(n-3)=32 deficit=1 ratio=0.968750000 n=8 w=18 18 4 4 3 3 3 1 
+NEAR c=31 2^(n-3)=32 deficit=1 ratio=0.968750000 n=8 w=15 15 4 4 3 3 3 1 
+NEAR c=61 2^(n-3)=64 deficit=3 ratio=0.953125000 n=9 w=15 15 4 4 4 1 1 1 1 
+NEAR c=61 2^(n-3)=64 deficit=3 ratio=0.953125000 n=9 w=18 14 4 4 4 1 1 1 1 
+TOTAL {'lists': 3329655, 'disproofs': 0, 'equality': 4941}

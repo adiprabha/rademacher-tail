@@ -251,13 +251,15 @@ def clique_cover_size(words, kills):
     """
     count = 0
     rest = words
-    while rest:
-        v = rest.bit_length() - 1
-        rest ^= 1 << v
+    while rest:                      # greedy, lowest mask (highest word) first
+        low = rest & -rest
+        v = low.bit_length() - 1
+        rest ^= low
         cand = kills[v] & rest
         while cand:
-            u = cand.bit_length() - 1
-            rest ^= 1 << u
+            low = cand & -cand
+            u = low.bit_length() - 1
+            rest ^= low
             cand &= kills[u] & rest
         count += 1
     return count
@@ -393,11 +395,12 @@ if __name__ == "__main__":
     ap.add_argument("top", type=int, nargs="?", default=11)
     ap.add_argument("start", type=int, nargs="?", default=1)
     ap.add_argument("--workers", type=int, default=1)
+    ap.add_argument("--frontier", type=int, default=400)
     args = ap.parse_args()
     ok = True
     for n in range(args.start, args.top + 1):
         t0 = time.time()
-        st = run(n, workers=args.workers, progress=True)
+        st = run(n, workers=args.workers, frontier=args.frontier, progress=True)
         ok = ok and st["closed"]
         print("n=%d possible_words=%d incompatible_pairs=%d closed=%s nodes=%d count_leaves=%d "
               "infeasible_leaves=%d max_depth=%d open=%d digest=%s time=%.1fs"

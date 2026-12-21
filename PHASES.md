@@ -11,4 +11,5 @@ Each later session starts with: "Read RESTART.md, PHASES.md and CLAUDE.md, then 
 - Phase 0: done (2026-12-21).
 - Phase 1: done (2026-12-21).
 - Phase 2: done (2026-12-21). Outcome PATH-C. See logs/decisions.md, logs/worst_S.md.
-- Phase 3: next (PATH-C branch).
+- Phase 3: done (2026-12-21) except the n = 12 all-real run, still running under its 2 h limit at checkpoint time (logs/allreal_n12.out).
+- Phase 4: in progress — criteria (a) and (b) met (logs/decisions.md).

@@ -1,13 +1,13 @@
-# RESTART — end of Phase 2 (2026-12-21)
+# RESTART — end of Phase 3 (2026-12-21)
 
-**Strongest precise claim.** C-0001 (EXACT-FINITE): target holds for all real vectors with n ≤ 11. CHECKED partial regions: a_max² ≥ 8/9 (C-0004); a_max ≤ 283/50000 (C-0011). CONDITIONAL on Tyurin's constant: a_max ≤ 0.0826 (C-0006).
+**Strongest precise claims.** General n, CHECKED: target holds if a_max ≥ 2√2/3 (C-0004); if a_max ≤ 283/50000 (C-0011); in the LP-0 region (C-0019); in the Theorem R region |a₃| ≤ c·h, √(1−a₁²−a₂²) ≥ z₀·h, h = √2−|a₁|−|a₂| (C-0018). Finite: all real vectors n ≤ 11 (C-0001, EXACT-FINITE; n ≤ 10 independently replayed).
 
-**Status.** Target open (CONJECTURAL). CHECKED this phase: one-step reduction (C-0003), Reduction E incl. "S ⇒ E" (C-0013), Q ≥ rL with equality cases (C-0014), the 17/128 obstruction at a = 3/5 (C-0015), (x,y,y) equality arc (C-0012).
+**Status.** Target open. CONDITIONAL: a_max ≤ 0.0826 (Tyurin), short sums (Keller–Klein), 103 LP cells (Keller–Klein). PROPOSED: 200 LP cells (C-0020).
 
-**Open hypotheses.** Sufficient condition S for every residual (C-0016: EXACT-FINITE on entries ≤ 8, length ≤ 16, min nontrivial slack 1/32; general case CONJECTURAL). Gap in a_max: (0.0826, 2√2/3).
+**Open hypotheses.** S for all residuals (EXACT-FINITE on entries ≤ 8, length ≤ 16). Uncovered in the two-step plane (x = Q/h², μ = m/h): fine steps with ½ ≲ x ≲ 5.8; coarse middle band; μ > 3/2.
 
-**Counterevidence.** None. PATH-C: S and E hold everywhere tested (logs/worst_S.md).
+**Counterevidence.** None: no counterexample in ~1.08e10 integer lists (C-0017). Obstructions: one-step LP (C-0015), two-step moment LP (C-0022).
 
-**Next falsification test.** S on larger entries / longer lists; E directly near the six-weight worst cells (c^5, x).
+**Next falsification test.** Residuals with Pr(R ≥ τ) slightly above ½ and an atom at τ, on a finer (h, d) mesh.
 
-**Resume.** "Read RESTART.md, PHASES.md and CLAUDE.md, then run Phase 3." (PATH-C branch; see logs/decisions.md.) First command: `python3 -m pytest tests -q`.
+**Resume.** "Read RESTART.md, PHASES.md and CLAUDE.md, then run Phase 4." See logs/decisions.md for the Phase 4 plan. First command: `python3 -m pytest tests -q`.

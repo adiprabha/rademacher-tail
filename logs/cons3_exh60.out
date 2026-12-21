@@ -1,0 +1,25 @@
+campaign exh60  C source sha256 737d7cc44e04bf46ab93118853ca9ee5d726f597d9c3183ee9c014512f2a4dc0
+job 0: 1 prefixes (len 0..0), V=1..60 (60 values), tail len 1..7
+EQ n=6 w=60 60 60 26 1 1 
+EQ n=6 w=60 60 60 25 2 1 
+EQ n=6 w=60 60 60 25 1 1 
+EQ n=6 w=60 60 60 24 4 1 
+EQ n=6 w=60 60 60 24 3 2 
+EQ n=6 w=60 60 60 24 3 1 
+EQ n=6 w=60 60 60 24 2 2 
+EQ n=6 w=60 60 60 24 2 1 
+SUMMARY prefixes=1 lists=869648207 disproofs=0 equality=10052867 eqhash=c63beec771417b87
+FORCED equality cases by #forced coords (w_i > J): f0=0 f1=0 f2=2209298 f>=3=7843569
+NEAR c=15 2^(n-3)=16 deficit=1 ratio=0.937500000 n=7 w=60 60 60 27 1 1 1 
+NEAR c=15 2^(n-3)=16 deficit=1 ratio=0.937500000 n=7 w=60 60 60 26 2 2 2 
+NEAR c=15 2^(n-3)=16 deficit=1 ratio=0.937500000 n=7 w=60 60 60 26 2 1 1 
+NEAR c=15 2^(n-3)=16 deficit=1 ratio=0.937500000 n=7 w=60 60 60 26 1 1 1 
+NEAR c=15 2^(n-3)=16 deficit=1 ratio=0.937500000 n=7 w=60 60 60 25 3 3 3 
+NEAR c=15 2^(n-3)=16 deficit=1 ratio=0.937500000 n=7 w=60 60 60 25 3 2 2 
+NEAR c=15 2^(n-3)=16 deficit=1 ratio=0.937500000 n=7 w=60 60 60 25 3 1 1 
+NEAR c=15 2^(n-3)=16 deficit=1 ratio=0.937500000 n=7 w=60 60 60 25 2 2 2 
+NEAR c=15 2^(n-3)=16 deficit=1 ratio=0.937500000 n=7 w=60 60 60 25 2 2 1 
+NEAR c=15 2^(n-3)=16 deficit=1 ratio=0.937500000 n=7 w=60 60 60 25 2 1 1 
+NEAR c=15 2^(n-3)=16 deficit=1 ratio=0.937500000 n=7 w=60 60 60 24 4 4 4 
+NEAR c=15 2^(n-3)=16 deficit=1 ratio=0.937500000 n=7 w=60 60 60 24 4 3 3 
+TOTAL {'lists': 869648207, 'disproofs': 0, 'equality': 10052867}

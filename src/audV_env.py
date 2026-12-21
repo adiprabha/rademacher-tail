@@ -103,11 +103,18 @@ def run_ones():
             K = i + 4 * j
             M = 2 if j else 1
             if K > 0:
-                vals = sorted(law)
                 tot = 2 ** (i + j)
-                # suffix: number with value > t for integer t
-                def gt(t):
-                    return sum(c for v, c in law.items() if v > t)
+                W0 = i + 2 * j
+                arr = [0] * (2 * W0 + 2)          # arr[v+W0] = count at value v
+                for v, c in law.items():
+                    arr[v + W0] += c
+                suf = [0] * (2 * W0 + 3)          # suf[x] = sum arr[x:]
+                for x in range(2 * W0 + 1, -1, -1):
+                    suf[x] = suf[x + 1] + arr[x]
+
+                def gt(t):                        # #(R > t), integer t >= -W0
+                    x = t + 1 + W0
+                    return suf[x] if x <= 2 * W0 + 1 else 0
                 for m in range(K % 2, K - 1, 2):
                     lbs = lower_bounds(K, m, M, exact=False)
                     s = sum(gt(int(t)) for t in lbs)

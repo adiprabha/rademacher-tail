@@ -1,0 +1,3 @@
+[tables] j=2 (A,B)=(1,1) test1=True (f=0.0500, eta/rho=0.9436) test2=True (8 vs 4) test3=True (8 vs 8)
+[tables] j=3 (A,B)=(2,2) test1=True (f=0.0375, eta/rho=0.9436) test2=True (32 vs 32) test3=True (32 vs 27)
+[tables] j=4 (A,B)=(2,4) test1=True (f=0.0354, eta/rho=0.9436) test2=True (128 vs 108) test3=True (64 vs 64)

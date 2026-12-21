@@ -1,0 +1,6 @@
+[env] pairs (K,m)=39800; real-v feasible (floor cutoffs)=39800; integer v in [0,24] feasible=39800; real-v feasible (exact rational cutoffs)=39800
+[env] narrowest real interval: K=398 m=0 v in [0.2142,1.8099]
+
+real	3m43.388s
+user	3m23.152s
+sys	0m0.058s

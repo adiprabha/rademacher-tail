@@ -252,7 +252,7 @@ def uncov(N, WMAX):
             nunc += 1
             lst.append(w)
         print(f"N={N} max={W}: gcd1 vectors {nall}, uncovered(no P8) {nunc_noP8}, uncovered(with P8) {nunc}")
-        for w in lst[:12]:
+        for w in lst:
             s, t = prob(w)
             print("   uncovered", w, "Pr", f"{s}/{t}", float(s) / t)
         if not lst:

@@ -209,22 +209,24 @@ def chain(A, K0):
                         continue                         # not (5)
                     if ge_sqrt(Y, p0 + c):
                         continue                         # d >= 0
-                    r = isqrt(Y * SC * SC)
-                    Hlo, Hhi = F(r, SC), F(r + 1, SC)
-                    slo, shi = Hlo - p0, Hhi - p0
-                    Mlo = max(2 * slo, F(k) / shi)
+                    r = isqrt(Y * SC * SC)               # floor(H*SC)
+                    slo = r - p0 * SC                    # <= s*SC
+                    shi = slo + 1                        # >  s*SC
+                    Mlo = max(2 * slo, (k * SC * SC) // shi)   # <= M*SC
                     vs = [2 * slo, Mlo, Mlo, Mlo + 2 * slo, Mlo + 2 * slo, Mlo + 2 * slo, Mlo + 4 * slo]
-                    tot = sum(Qup(v - 2 + p) for v in vs)
+                    # Q(v-2+p) <= #{S > floor(vlo) - 2 + p}, vlo = v*SC lower bound
+                    tot = sum(cg(vv // SC - 2 + p) for vv in vs)
                     n += 1
                     if 2 * tot < full:
                         ok += 1
                     else:
                         print("chain inconclusive/fail", a, b, c, k, flush=True)
-                    m = F(full - 2 * tot, 2 * full)
-                    if worst is None or m < worst[0]:
-                        worst = (m, a, b, c, k)
+                    if worst is None or (full - 2 * tot) * worst[1] < worst[0] * full:
+                        worst = (full - 2 * tot, full, a, b, c, k)
+        if k % 500 == 0:
+            print("k", k, "n", n, flush=True)
     print("chain: d<0 tuples a<=%d, %d<=k<=3a^2+50: %d, sum Q(v_i-2+p) < 1/2 certified in %d; "
-          "min margin %.4e at %s" % (A, K0, n, ok, float(worst[0]) if worst else 0, worst[1:] if worst else None))
+          "min margin (1/2 - sum) %.4e at (a,b,c,k)=%s" % (A, K0, n, ok, worst[0] / worst[1] / 2 if worst else 0, worst[2:] if worst else None))
 
 
 if __name__ == "__main__":

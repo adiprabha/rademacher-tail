@@ -1,0 +1,5 @@
+[weak] pairs=16400 failures=0
+
+real	0m13.480s
+user	0m10.571s
+sys	0m0.024s

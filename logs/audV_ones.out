@@ -1,0 +1,5 @@
+[ones] comparisons=2676500 failures=0 min slack (1/2 - sum q at cutoffs)=0 at i=0 j=1 m=0
+
+real	0m25.954s
+user	0m20.970s
+sys	0m0.014s

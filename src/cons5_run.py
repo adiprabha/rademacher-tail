@@ -117,7 +117,7 @@ def main():
     for r in shortnear[:5]:
         print("  8Pr=%s ~ %.15f  %s def=%s" % (r[0] if r[0].denominator < 10**30 else '1-deficit/2^(n-3)', float(r[0]), r[1:7], r[7]))
     # recount top lists exactly
-    for kind in ("U", "W", "T"):
+    for kind in ("U", "W", "Z", "T"):
         rows = [l.split() for l in other if l.startswith(kind + " ")]
         print(f"top list {kind} (exact recount):")
         for r in rows[:12]:

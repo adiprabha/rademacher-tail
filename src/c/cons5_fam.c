@@ -71,7 +71,7 @@ static inline long fl2(long x) { return x >= 0 ? x / 2 : -((-x + 1) / 2); }
 static inline i128 FF(int k, long m) { if (m < 0) return 0; if (m >= k) return Fp[k][k]; return Fp[k][m]; }
 /* exact top list (rank by long double ratio; ranking only, not a decision) */
 typedef struct { long double v; int a, b, c, k, j; long long def; } etop_t;
-static etop_t etop[NTOP], mtop[NTOP];
+static etop_t etop[NTOP], mtop[NTOP], ztop[NTOP];
 static void etop_ins2(etop_t *etop, long double v, int a, int b, int c, int k, int j, long long def) {
     if (v <= etop[NTOP - 1].v) return;
     int i = NTOP - 1;
@@ -90,6 +90,7 @@ static void exact_rec(i128 cnt, int nexp, int a, int b, int c, int k, int j, int
         i128 d = half - cnt;
         if (d <= 10) defhist[(int)d]++; else defhist[11]++;
         if (nexp + 3 >= 12) etop_ins((long double)cnt / (long double)half, a, b, c, k, j, d > 1000000000000LL ? -1 : (long long)d);
+        if (nexp + 3 >= 12 && nh >= 3) etop_ins2(ztop, (long double)cnt / (long double)half, a, b, c, k, j, d > 1000000000000LL ? -1 : (long long)d);
         if (nexp + 3 >= 12 && nh >= 2) etop_ins2(mtop, (long double)cnt / (long double)half, a, b, c, k, j, d > 1000000000000LL ? -1 : (long long)d);
     }
 }
@@ -100,7 +101,7 @@ int main(int argc, char **argv) {
     long nshort = 0, nvec = 0;
     int dump = getenv("CONS5_DUMP") != NULL;
     init_exact();
-    for (int i = 0; i < NTOP; i++) etop[i].v = mtop[i].v = -1;
+    for (int i = 0; i < NTOP; i++) etop[i].v = mtop[i].v = ztop[i].v = -1;
     double bmax[6] = {-1, -1, -1, -1, -1, -1}; /* by r=V/K1^2 buckets */
     double bnd[6] = {0.25, 0.5, 1, 2, 4, 1e18};
     if (argv[1][0] == 'A') {
@@ -137,6 +138,7 @@ int main(int argc, char **argv) {
                         } else if (k + 3 >= 12) {
                             top_ins(f, a, b, c, (int)k, 0);
                             if (t - a - b + c <= L) etop_ins2(mtop, f, a, b, c, (int)k, 0, -2);
+                            if (t - a + b - c <= L) etop_ins2(ztop, f, a, b, c, (int)k, 0, -2);
                             double r = (double)k / ((double)a * a);
                             for (int q = 0; q < 6; q++) if (r < bnd[q]) { if (f > bmax[q]) bmax[q] = f; break; }
                         }
@@ -196,6 +198,7 @@ int main(int argc, char **argv) {
                         } else if (k + j + 2 >= 12) {
                             top_ins(f2, a, b, 0, (int)k, j);
                             if (t - a + b <= L) etop_ins2(mtop, f2, a, b, 0, (int)k, j, -2);
+                            if (t + a - b <= L) etop_ins2(ztop, f2, a, b, 0, (int)k, j, -2);
                             double r = (double)V / ((double)a * a);
                             for (int q = 0; q < 6; q++) if (r < bnd[q]) { if (f2 > bmax[q]) bmax[q] = f2; break; }
                         }
@@ -215,6 +218,8 @@ int main(int argc, char **argv) {
         if (etop[i].v >= 0) printf("U %.15Lf %d %d %d %d %d def %lld\n", etop[i].v, etop[i].a, etop[i].b, etop[i].c, etop[i].k, etop[i].j, etop[i].def);
     for (int i = 0; i < NTOP; i++)
         if (mtop[i].v >= 0) printf("W %.15Lf %d %d %d %d %d def %lld\n", mtop[i].v, mtop[i].a, mtop[i].b, mtop[i].c, mtop[i].k, mtop[i].j, mtop[i].def);
+    for (int i = 0; i < NTOP; i++)
+        if (ztop[i].v >= 0) printf("Z %.15Lf %d %d %d %d %d def %lld\n", ztop[i].v, ztop[i].a, ztop[i].b, ztop[i].c, ztop[i].k, ztop[i].j, ztop[i].def);
     for (int q = 0; q < 6; q++) printf("R bucket_lt %g max8Pr %.12f\n", bnd[q], bmax[q]);
     for (int i = 0; i < NTOP; i++)
         if (top[i].v >= 0) printf("T %.12f %d %d %d %d %d\n", top[i].v, top[i].a, top[i].b, top[i].c, top[i].k, top[i].j);

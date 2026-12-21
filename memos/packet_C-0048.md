@@ -1,0 +1,19 @@
+# Statement-only packet for C-0048 (Theorem P++), frozen 2026-12-21 18:00Z
+
+No proofs here. Self-contained; nothing else in the repository is needed to understand the statement.
+
+**Setting.** n ≥ 1, real a with Σ a_i² = 1, ε_i iid uniform ±1, X = Σ a_i ε_i. Sort magnitudes a₁ ≥ a₂ ≥ a₃ ≥ a₄ ≥ … ≥ 0 (pad with zeros). h = √2 − a₁ − a₂, Q = 1 − a₁² − a₂², Q₃ = Q − a₃², L₃ = Σ_{i≥4} a_i.
+
+**Target.** Pr(X > √2) ≤ 1/8 (strict event; equality holds for (1,1,1)/√3).
+
+**Theorem P++.** The target holds if at least one of P1–P9 holds.
+- (P1)–(P7): as in Theorem P+ (replayed earlier; not part of this task): a₁ ≥ 2√2/3; Q ≤ min(h², (h+2a₂)²/2, (h+2a₁)²/3, (h+2a₁+2a₂)²/4); Q > 0, a₃ ≤ h/2, √Q ≥ 3h; Σa_i ≤ √2+2a₂; the packing condition; a₃ ≤ (5/32)h; Q₃ ≥ ¼ and a₄ ≤ (151/4096)√Q₃.
+- (P8) [conditional on a published proposition, see below] a₁ ≤ 24711/100000. In this case moreover Pr(X ≥ √2) ≤ 0.124997313735 < 1/8 (inclusive event).
+- (P9) a is proportional to (K₁, K₂, 1, 1, …, 1) with integers K₁ ≥ K₂ ≥ 1 and k ≥ 0 ones (any k). Moreover, writing s = K₁+K₂, d = K₁−K₂, N = K₁²+K₂²+k: if 50N < (5s+32)² or (k+d)² ≤ 2N, equality Pr = 1/8 holds exactly when k is odd and d² + 2k ≤ 2s.
+
+**P8 rests on:** Keller–Klein, arXiv 2006.16834v4, Proposition 4.2, pp. 14–15, eq. (35): for a₁ ≥ … ≥ a_n > 0, Var X = 1, T > 0, q ∈ [0,1], x real,
+Φ(x) − P(X < x) ≤ ∫₀^q |k| g(Tu) du + ∫_q^1 |k| h(Tu) du + ∫₀^q k e^{−(Tu)²/2} du + ∫₀^x φ(u) du,
+k(u,x,T) = (1−u) sin(πu − Tux)/sin(πu) − sin(Tux)/π;
+g(v) = e^{−v²/2} − cos(a₁v)^{1/a₁²} if a₁v ≤ π/2, else e^{−v²/2} + 1;
+h(v) = e^{−v²/2} if a₁v ≤ θ; (−cos(a₁v))^{1/a₁²} if θ ≤ a₁v ≤ π; 1 otherwise; θ ≈ 1.778 the root of e^{−y²/2} + cos y on [0, π].
+Claimed certified evaluation: at x = √2, T = 103/8, q = 1/5, a₁ replaced by 24711/100000, the resulting bound on P(X ≥ √2) is ≤ 0.124997313735; and the bound is nondecreasing in a₁.

@@ -86,3 +86,4 @@ Status as of Phase 0 (2026-12-21). Nothing below is evidence for or against the 
 - Inclusive event Pr(X >= sqrt2) <= 1/8: covered only for a_max <= 1/4 (C-0054); everything else uncovered (and it is false for two equal weights).
 - Section 7 of memos/external_round4.md (a_max^2 <= 14161/80000, strict improvement; src/ext_round4/global_bound.py) was run but not audited: no claim filed.
 - T2 (C-0061) remains PROPOSED: two of its five box verifiers were re-run, not reimplemented.
+- 22:04Z update: the assembly audit (memos/audit_assembly.md) found no gap; C-FINAL is CHECKED under the repo's labels with the policy caveat recorded in memos/proof_status.md. On that label no region of TARGET (strict event) is uncovered. Verified only after reading (so uncovered on a literal reading of the CHECKED rule): Theorem 3's (27) and large-weight part, exhaustiveness of the n = 0 recursion, the sharpened low-frequency bound of section 6.2.

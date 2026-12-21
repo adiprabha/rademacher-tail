@@ -1,0 +1,19 @@
+== 1. boundary examples through the classifier ==
+  v=10 exactly                 [11, 9, 2]...x12: case K2 n=0 flags=['a_i=h', 'v=10'] applicable=['K2', 'K3b'] tail=193/2048 -> as expected
+  v=1/4 exactly                [29, 5, 4]: case K3a n=0 flags=['v=1/4'] applicable=['K3a', 'K3b'] tail=0 -> as expected
+  a_i=h                        [313, 217, 104, 32, 32]: case K4 n=1 flags=['a_i=h'] applicable=['K4'] tail=1/8 -> as expected
+  h=0                          [1, 1]: case K1z n=None flags=['h=0'] applicable=['K1z'] tail=0 -> as expected
+  h=0 with sign and zero       [3, -3, 0]: case K1z n=None flags=['h=0'] applicable=['K1z'] tail=0 -> as expected
+  length 1                     [5]: case K1z n=0 flags=[] applicable=['K1z', 'K3a'] tail=0 -> as expected
+  length 1 negative with zeros [0, -5, 0]: case K1z n=0 flags=[] applicable=['K1z', 'K3a'] tail=0 -> as expected
+  length 2 unequal             [4, 3]: case K1z n=0 flags=[] applicable=['K1z', 'K3a'] tail=0 -> as expected
+  all-equal x3                 [1, 1, 1]: case K4 n=1 flags=['v=0 (VarR>0)'] applicable=['K4'] tail=1/8 -> as expected
+  all-equal x4                 [1, 1, 1, 1]: case K5 n=2 flags=['v=0 (VarR>0)'] applicable=['K5'] tail=1/16 -> as expected
+  all-equal x5                 [1, 1, 1, 1, 1]: case K3b n=0 flags=[] applicable=['K3b'] tail=1/32 -> as expected
+  all-equal x16                [1, 1, 1]...x16: case K3b n=0 flags=[] applicable=['K3b', 'K6'] tail=6885/65536 -> as expected
+  sharp (2,2,1,1,1)            [2, 2, 1, 1, 1]: case K2 n=3 flags=['v=0 (VarR>0)'] applicable=['K2'] tail=1/8 -> as expected
+== 2. K1 identity (*) for arbitrary splits (leaders need not be the two largest) ==
+  (vector, pair) cases tested: 59851; failures: 0
+== 3. cap 42 attained (G1a's example) ==
+  normalisation identity T^2 = 2|p|^2: True; b >= r_1: True; r_1 <= 1: True; joint count at y=0: 42
+RESULT: all as expected

@@ -1,0 +1,28 @@
+== A. sharpness examples, exact recount ==
+ (1, 1, 1): 2N2=6 isqrt=2 square=False  strict=1/8=1/8  inclusive=1/8  case=K4 n=1 flags=['v=0 (VarR>0)']  centre=0/2 three-tails=0/2
+ (15, 15, 5, 2): 2N2=958 isqrt=30 square=False  strict=2/16=1/8  inclusive=1/8  case=K5 n=2 flags=['v=0 (VarR>0)']  centre=0/4 three-tails=0/4
+ (7, 7, 3, 3, 3, 1): 2N2=252 isqrt=15 square=False  strict=8/64=1/8  inclusive=1/8  case=K2 n=3 flags=[]  centre=0/16 three-tails=0/16
+ (313, 217, 104, 32, 32): 2N2=315844 isqrt=562 square=True  strict=4/32=1/8  inclusive=1/8  case=K4 n=1 flags=['a_i=h']  centre=0/8 three-tails=0/8
+ (1, 1): 2N2=4 isqrt=2 square=True  strict=0/4=0  inclusive=1/4  case=K1z n=None flags=['h=0']  centre=1/1 three-tails=0/1
+ (2, 2, 1, 1, 1): 2N2=22 isqrt=4 square=False  strict=4/32=1/8  inclusive=1/8  case=K2 n=3 flags=['v=0 (VarR>0)']  centre=0/8 three-tails=0/8
+ (10, 10, 3, 3, 3): 2N2=454 isqrt=21 square=False  strict=4/32=1/8  inclusive=1/8  case=K2 n=3 flags=['v=0 (VarR>0)']  centre=0/8 three-tails=0/8
+ (160,158,18,1^15): 2N2=101806 isqrt=319 square=False  strict=32768/262144=1/8  inclusive=1/8  case=K2 n=1 flags=[]  centre=0/65536 three-tails=0/65536
+  (15,15,5,2): winners == {both 15s +, 5 +}: True 2 of 16; 30^2<958<31^2: True
+  (7,7,3,3,3,1): 15^2<252<16^2: True  wins iff negative sum <= 4: True  winners by negative sum: {0: 1, 1: 1, 3: 3, 4: 3} total 8 of 64
+  (1,1): strict 0 inclusive 1 of 4
+  part A all as stated: True
+
+== B. equality statistics on the Stage-1 families (same generators, same seed) ==
+ vectors: 340250; equality cases (tail exactly 1/8): 60594
+  ('K2', 'n>=3', 'centre empty'): 13681   e.g. [24, 23, 11, 11, 9]
+  ('K4', 'n=1', 'centre empty'): 33632   e.g. [10, 9, 8, 1]
+  ('K5', 'n=2', 'centre empty'): 13281   e.g. [91, 78, 37, 14, 4]
+ equality cases with nonempty centre: 0
+
+== C. K6: packet form (strict four-tail sum <= 1) and audited closed form, exact ==
+ vectors in K6's domain: 6000 ({'in domain 6.2': 3442, 'closed sum differs from strict sum (atom on a threshold)': 3194, 'outside K6 domain (skipped)': 2320, 'in domain 6.1': 2558}); wall 2.9s
+ largest closed four-tail sum: 499/512 = 0.974609 at [12, 12, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6]
+ (2,2,1^10): closed four-tail sum 499/512, inclusive tail 499/4096, strict tail 99/2048
+ K6 failures: 0 []
+
+RESULT: all checks consistent

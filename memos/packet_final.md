@@ -44,3 +44,8 @@ Things the assembly must settle explicitly:
  3. The induction: on what quantity, base case, and that K1-K4, K6 never appeal to TARGET for another vector (so only K5 uses the induction hypothesis, and only for strictly fewer nonzero coefficients).
  4. That the definitions of h, n, v, "small", and of (9) used by K2 (source: memos/external_round3.md, arbitrary units) and by K3-K6 (source: memos/external_round4.md, unit norm, then units of h or sigma) are the same objects.
  5. Sharpness: the bound 1/8 is attained ((1,1,1); (15,15,5,2); (7,7,3,3,3,1); (313,217,104,32,32)), so no component may claim a strict inequality on a range containing these.
+
+## Corrections after the assembly audit (2026-12-21 22:04Z; the audit was run against the text above)
+- K3: "uses no statement about any other vector" is literally false: for 1 < d < 2 Section 3 uses (9) for the reflected vector d -> 2-d (same residual, same number of nonzero coefficients), which the same cover treats directly. No appeal to TARGET by induction. "Second audit pending" is stale: C-0068 is CHECKED (auditors G1a, G1b).
+- The component statements above are consistent paraphrases of the registry records, not quotations. K1's "Var R = 0 => TARGET" and "Var R > 0 => h > 0" are item E0 of memos/audit_reductionE.md.
+- K5's source says "number of coefficients"; the induction is on the number of nonzero coefficients.

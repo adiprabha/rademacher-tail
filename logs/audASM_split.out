@@ -1,0 +1,83 @@
+audASM_split seed=20261221 scale=1.0
+family A random (len 1..12, mixed ranges, zeros, signs): 150000 vectors; primary cases {'K1z': 27838, 'K2': 6530, 'K3a': 653, 'K3b': 46912, 'K4': 39072, 'K5': 28995}; t=13.2s
+family B two-big + mixed residual: 120000 vectors; primary cases {'K1z': 1778, 'K2': 23012, 'K3a': 46714, 'K3b': 21507, 'K4': 16250, 'K5': 10739}; t=26.0s
+family C boundary (len<=3 exhaustive, len 4 sorted, all-equal, h=0, sharp): 3242 vectors; primary cases {'K1z': 738, 'K2': 8, 'K3a': 5, 'K3b': 221, 'K4': 1918, 'K5': 352}; t=26.2s
+family D exact-h constructions (a_i=h, v=10, v=1/4, sqrt(2N2) integer): 7008 vectors; primary cases {'K2': 3432, 'K3a': 114, 'K3b': 1038, 'K4': 1260, 'K5': 1164}; t=28.0s
+family E random with sqrt(2N2) integer: 30000 vectors; primary cases {'K1z': 287, 'K2': 16149, 'K3a': 573, 'K3b': 1623, 'K4': 5748, 'K5': 5620}; t=33.9s
+family F perturbations of sharp examples: 30000 vectors; primary cases {'K1z': 1155, 'K2': 11239, 'K3a': 9, 'K3b': 799, 'K4': 5952, 'K5': 10846}; t=36.2s
+
+TOTAL vectors: 340250
+
+primary case     count      max tail   #tail=1/8   #(9) with equality   examples with tail = 1/8
+  K1z          31796            0          0          0   []
+  K2           60370          1/8      13681      13681   [[24, 23, 11, 11, 9], [2, 2, 1, 1, 1], [3, 3, 1, 1, 1], [4, 3, 1, 1, 1]]
+  K3a          48068        1/128          0          0   []
+  K3b          72100       15/128          0          0   []
+  K4           70200          1/8      33632      33632   [[10, 9, 8, 1], [3, 1, 1], [5, 4, 1], [35, 33, 5]]
+  K5           57716          1/8      13281      13281   [[91, 78, 37, 14, 4], [25, 24, 3, 2], [10, 9, 8, 4], [3, 3, 2, 1]]
+
+primary case x number of nonzero coefficients (6 = six or more):
+  ('K1z', 1): 14304
+  ('K1z', 2): 17492
+  ('K2', 5): 7215
+  ('K2', 6): 53155
+  ('K3a', 3): 8903
+  ('K3a', 4): 6842
+  ('K3a', 5): 5870
+  ('K3a', 6): 26453
+  ('K3b', 3): 3358
+  ('K3b', 4): 2433
+  ('K3b', 5): 3088
+  ('K3b', 6): 63221
+  ('K4', 3): 22802
+  ('K4', 4): 8791
+  ('K4', 5): 7395
+  ('K4', 6): 31212
+  ('K5', 4): 16252
+  ('K5', 5): 12751
+  ('K5', 6): 28713
+
+sets of components whose stated hypotheses hold (K6 omitted), with multiplicity:
+  ('K3b',): 72100
+  ('K4',): 70200
+  ('K2',): 59710
+  ('K5',): 57716
+  ('K3a',): 47906
+  ('K1z', 'K3a'): 29109
+  ('K1z',): 2687
+  ('K2', 'K5'): 282
+  ('K2', 'K3b'): 210
+  ('K2', 'K4'): 168
+  ('K3a', 'K3b'): 162
+
+boundary flags hit (count):
+  K6 hypothesis holds: 79
+  a_i=h: 13681
+  h=0: 2687
+  inclusive != strict: 21063
+  inclusive tail > 1/8: 3118
+  sqrt(2N2) integer: 43383
+  v=0 (VarR>0): 55930
+  v=1/4: 1385
+  v=10: 1002
+
+boundary flag x primary case:
+  ('a_i=h', 'K2'): 5742
+  ('a_i=h', 'K3b'): 3456
+  ('a_i=h', 'K4'): 2477
+  ('a_i=h', 'K5'): 2006
+  ('h=0', 'K1z'): 2687
+  ('v=0 (VarR>0)', 'K2'): 16876
+  ('v=0 (VarR>0)', 'K4'): 22802
+  ('v=0 (VarR>0)', 'K5'): 16252
+  ('v=1/4', 'K2'): 660
+  ('v=1/4', 'K3a'): 162
+  ('v=1/4', 'K4'): 293
+  ('v=1/4', 'K5'): 270
+  ('v=10', 'K2'): 1002
+
+K1 identity 8*Pr(X>sqrt2) = sum of four two-sided strict tails: tested on 340250 vectors
+cross-checked own cube counter against src.enum.hit_counts: 7625 vectors
+unassigned vectors: 0 (assert)   primary-outside-stated-range: 0 (assert)
+FAILURES: 0
+wall 36.2s

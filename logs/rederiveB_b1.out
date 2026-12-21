@@ -1,0 +1,6 @@
+OK k2: 27(1+r^2)^2 > r(2+3r)^3 on [0,2/3], pieces: 4
+OK k3: 27(2+r^2)^2 > r(4+3r)^3 on [0,2/3], pieces: 4
+OK k4: 16 > r(2+r)^3 on [0,2/3], pieces: 1
+OK mu=1 k3 disc -96 < 0
+OK mu=1 k2 disc -32/81 < 0
+OK mu=1 k4 32 > 256/9: True

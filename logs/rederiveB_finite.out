@@ -1,0 +1,8 @@
+K=10 done; m3 worst -1.0 bad 0; exact worst 0.90625 bad 0; K needing exact so far 4
+K=20 done; m3 worst 0.0 bad 0; exact worst 0.90625 bad 0; K needing exact so far 9
+K=30 done; m3 worst 0.0 bad 0; exact worst 0.90625 bad 0; K needing exact so far 13
+K=40 done; m3 worst 0.0 bad 0; exact worst 0.90625 bad 0; K needing exact so far 16
+K=50 done; m3 worst 0.0 bad 0; exact worst 0.90625 bad 0; K needing exact so far 18
+K=60 done; m3 worst 0.0 bad 0; exact worst 0.90625 bad 0; K needing exact so far 19
+K=70 done; m3 worst 0.0 bad 0; exact worst 0.90625 bad 0; K needing exact so far 20
+K=80 done; m3 worst 0.0 bad 0; exact worst 0.90625 bad 0; K needing exact so far 20

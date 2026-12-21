@@ -8,17 +8,17 @@ Reformulation (memos/rederive_A.md, step R1): with s = sqrt2*N - K1 - K2, c = K3
 Enumerates every (K1,K2,c) with t3 < k (proved finite in the memo) and checks exactly.
 All arithmetic is integer: S > sqrt(M) - L  <=>  S + L >= isqrt(M) + 1   (M = 2N^2).
 
-usage: python3 -m src.rdA_fin KMAX
+usage: python3 -m src.rdA_fin KMAX [KMIN]
 """
 import sys
 from math import comb, isqrt
 
 
-def run(kmax):
+def run(kmax, kmin=0):
     worst = None          # min over instances with R > 0 of (Q - R)/2^k  as a fraction (num, den)
     n_inst = 0
     n_eq = 0
-    for k in range(0, kmax + 1):
+    for k in range(kmin, kmax + 1):
         D = 1 << k
         # count[x] = number of sign vectors with S >= x, x integer in [-k-2, k+2]
         ge = {}
@@ -66,4 +66,4 @@ def run(kmax):
 
 
 if __name__ == "__main__":
-    run(int(sys.argv[1]))
+    run(int(sys.argv[1]), int(sys.argv[2]) if len(sys.argv) > 2 else 0)

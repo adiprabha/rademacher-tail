@@ -1,0 +1,5 @@
+Case A at k0=17.66 (k0^2<=312): q2=0.1461925925925926 q3=828.6624 q4=313.3158949423407; all increasing for k>=k0
+Case B D2: small-x zone OK; main zone pieces 73
+Case B D3: small-x zone OK; main zone pieces 34
+Case B D4: small-x zone OK; main zone pieces 16
+ANALYTIC OK: Dk holds for all K >= 312 and all s > 1

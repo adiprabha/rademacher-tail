@@ -64,3 +64,7 @@ Status as of Phase 0 (2026-12-21). Nothing below is evidence for or against the 
 - FAIL cell [2,9/4]x[25/32,27/32] is provably out of reach of every family used here (exact fake PT-ENT at (2,13/16), memos/obstruction_table.md).
 - 217 not-run cells of logs/lp2_cells.json (incl. 5/32 < mu < 1, x below X2(mu)): NOT run with M/ENT rows (budget). KK/BD rows are useless there by Lemma B.
 - Two-peel LP3 with ENT: not run.
+
+## auditor X blind rederivation of (A) (memos/rederive_A.md), 2026-12-21
+- Blind coverage: k<=143 exact enumeration (src/rdA_fin.py), k>=400 cell certificate + lemmas (src/rdA_cert.py, eps0=1/20).
+- NOT covered blind: 221 <= k <= 399 except k=300,399 (exact enumeration done k<=220). Stage 2 relies on the external argument there.

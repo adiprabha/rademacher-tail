@@ -1,0 +1,5 @@
+sec 61: leaves 113 ; grid slack min 1.657e-04 max 2.082e-01
+sec 62: leaves 120 ; grid slack min 2.055e-04 max 4.716e-01
+mutant polynomials (C_0 lowered past the grid slack): 233 ; accepted by the scripts' verify(): 0
+wrong-box pairs with an explicit negative grid value: 446 ; accepted by the scripts' verify(): 0
+RESULT: no false acceptance

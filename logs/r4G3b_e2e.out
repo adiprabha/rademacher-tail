@@ -4,3 +4,10 @@ R4-G3b end-to-end; seed 20261221 target vectors 4000
   ... 1500 vectors, violations 0
   ... 2000 vectors, violations 0
   ... 2500 vectors, violations 0
+  ... 3000 vectors, violations 0
+  ... 3500 vectors, violations 0
+  ... 4000 vectors, violations 0
+vectors checked 4000 (tries 9032) | n=0: 4000 | n>=1: 0 | sec 6.1 domain: 2550 | sec 6.2 domain: 1450 | on r>=1 line: 947 | distinct leaves hit: 189 | s>=2 (second moment, tail<=1 checked): 0 | boundary-ambiguous skipped: 0
+max exact tail sum 0.884766 ; max certificate value 0.999433 ; min (certificate - tail) 5.884e-02 ; min (script bound - certificate) 4.630e-04
+VIOLATIONS: 0
+RESULT: tail <= certificate <= script bound < 1 on every vector

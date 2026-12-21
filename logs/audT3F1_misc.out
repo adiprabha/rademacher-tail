@@ -1,0 +1,15 @@
+(a) n=1 min #signings with |sum|<=max: 2  C(n,n//2)=1  ok
+(a) n=2 min #signings with |sum|<=max: 2  C(n,n//2)=2  ok
+(a) n=3 min #signings with |sum|<=max: 4  C(n,n//2)=3  ok
+(a) n=4 min #signings with |sum|<=max: 6  C(n,n//2)=6  ok
+(a) n=5 min #signings with |sum|<=max: 12  C(n,n//2)=10  ok
+(a) n=6 min #signings with |sum|<=max: 20  C(n,n//2)=20  ok
+(a) n=7 min #signings with |sum|<=max: 40  C(n,n//2)=35  ok
+(a) n=8 min #signings with |sum|<=max: 70  C(n,n//2)=70  ok
+(a) n=9 min #signings with |sum|<=max: 140  C(n,n//2)=126  ok
+(a) n=10 min #signings with |sum|<=max: 252  C(n,n//2)=252  ok
+(a) n=11 min #signings with |sum|<=max: 504  C(n,n//2)=462  ok
+(a) n=12 min #signings with |sum|<=max: 924  C(n,n//2)=924  ok
+(b) accounting identities behind (28) and the v>=10 total, n=0..9, exact: True
+(c) [313, 217, 104, 32, 32]: strict hits 4/32, H^2=315844 (562^2=315844), n=1, #weights==h: 2, centre=0, tails=0 -> equality vector with n=1: True
+RESULT all side checks ok: True

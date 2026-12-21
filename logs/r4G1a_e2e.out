@@ -1,0 +1,6 @@
+end-to-end: 6648 certificates (both kinds, all m), 215779 exact Rademacher laws X (one/two step sizes, largest allowed steps, variance up to V* (n <= 1500 equal steps), atoms on cell boundaries, X=0): E hbar(X) <= 0 in every case; largest E hbar(X)/C = 0 at node 122673 (L), X = (33, 2, 1) None
+E2E OK
+
+real	0m30.105s
+user	0m19.107s
+sys	0m0.275s

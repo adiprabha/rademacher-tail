@@ -226,7 +226,7 @@ def mode_lemma(seed, count):
                     tight["per_i"] = max(tight["per_i"], rr)
             stats["identity"] += 1
             # identity: intervals must overlap and be narrow
-            if not (lhs_id.lo <= rhs_sum.hi and rhs_sum.lo <= lhs_id.hi and (lhs_id - rhs_sum).width_float() < 1e-30):
+            if not (lhs_id.lo <= rhs_sum.hi and rhs_sum.lo <= lhs_id.hi and (lhs_id - rhs_sum).width() < Fr(1, 10 ** 30)):
                 fails += 1
                 print("FAIL identity", w, x, t, lhs_id, rhs_sum)
             stats["(23)"] += 1
@@ -498,7 +498,7 @@ def chain(w, verbose=False, analytic_limit=400):
             rhsI = F0 + v_iv * px * J
             # v == 0 exactly (empty small part): Y = 0, F is constant and the link is the EQUALITY F(D) = F(0);
             # a certain "<=" on two enclosures of the same irrational number is impossible, so require overlap.
-            eq_case = (ssq == 0 and lhsI.lo <= rhsI.hi and rhsI.lo <= lhsI.hi and (lhsI - rhsI).width_float() < 1e-40)
+            eq_case = (ssq == 0 and lhsI.lo <= rhsI.hi and rhsI.lo <= lhsI.hi and (lhsI - rhsI).width() < Fr(1, 10 ** 40))
             if eq_case:
                 out["eq_links"] = out.get("eq_links", 0) + 1
             link("integrated (23): F(D) e^{-vD^2/2} <= F(0) + v p_x J  (D=%s)" % D,

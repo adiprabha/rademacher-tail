@@ -119,6 +119,10 @@ class IV:
     def width_float(self):
         return float(Fraction(self.hi - self.lo, ONE))
 
+    def width(self):
+        """exact width as a Fraction (use this, not width_float, in any decision)."""
+        return Fraction(self.hi - self.lo, ONE)
+
     def upper(self):
         return Fraction(self.hi, ONE)
 
@@ -260,22 +264,22 @@ def selftest():
     p = pi()
     assert p.lower() <= Fraction(3141592653589793238462643383279502884198, 10 ** 39)
     assert p.upper() >= Fraction(3141592653589793238462643383279502884197, 10 ** 39)
-    assert p.width_float() < 1e-50
+    assert p.width() < Fraction(1, 10 ** 50)
     l2 = log(2)
     assert l2.lower() <= Fraction(693147180559945309417232121458176568076, 10 ** 39)
     assert l2.upper() >= Fraction(693147180559945309417232121458176568075, 10 ** 39)
-    assert l2.width_float() < 1e-50
+    assert l2.width() < Fraction(1, 10 ** 50)
     # exp(-37.5)*exp(37.5) contains 1
     x = exp(Fraction(-75, 2)) * exp(Fraction(75, 2))
-    assert x.lo <= ONE <= x.hi and x.width_float() < 1e-40
+    assert x.lo <= ONE <= x.hi and x.width() < Fraction(1, 10 ** 40)
     s = IV.of(2).sqrt()
     assert s.sq().lo <= 2 * ONE <= s.sq().hi
     # int_0^1 e^s ds = e - 1
     q = integrate(exp, 0, 1, 400)
-    assert q.lo <= (e1 - 1).hi and q.hi >= (e1 - 1).lo and q.width_float() < 0.01
+    assert q.lo <= (e1 - 1).hi and q.hi >= (e1 - 1).lo and q.width() < Fraction(1, 100)
     th = tanh(Fraction(1, 2))
     T = Fraction(46211715726000975850231848364367254873, 10 ** 38)      # truncated digits
-    assert th.lower() <= T + Fraction(1, 10 ** 38) and th.upper() >= T and th.width_float() < 1e-50
+    assert th.lower() <= T + Fraction(1, 10 ** 38) and th.upper() >= T and th.width() < Fraction(1, 10 ** 50)
     print("audT3F1_iv selftest OK: e=%r pi=%r ln2=%r" % (e1, p, l2))
 
 

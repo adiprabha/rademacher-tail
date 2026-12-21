@@ -1,0 +1,8 @@
+2 unimodal for all k>= 0  LC for all k>= 0  (checked to k=300); c^2= 4
+3 unimodal for all k>= 6  LC for all k>= 6  (checked to k=300); c^2= 9
+4 unimodal for all k>= 13  LC for all k>= 13  (checked to k=300); c^2= 16
+5 unimodal for all k>= 22  LC for all k>= 22  (checked to k=300); c^2= 25
+6 unimodal for all k>= 33  LC for all k>= 33  (checked to k=300); c^2= 36
+7 unimodal for all k>= 46  LC for all k>= 46  (checked to k=300); c^2= 49
+8 unimodal for all k>= 61  LC for all k>= 61  (checked to k=300); c^2= 64
+9 unimodal for all k>= 78  LC for all k>= 78  (checked to k=300); c^2= 81

@@ -1,0 +1,5 @@
+check_tables 21 passed
+check_three_weights 14100680 passed
+check_lattice_envelopes 39800 passed
+check_ones_and_twos 2676500 passed
+check_weak_inequality 16400 passed

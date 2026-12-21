@@ -1,0 +1,8 @@
+family cs=(3,), K2<=16, K1<=K2+12, k<=80, support bound M=k+0
+   {'n': 14742, 'direct_fail': 2765, 'tb_exact_fail': 0, 'tb_lp_fail': 295, 'eq': 658, 'kmax_direct_fail': 80, 'kmax_tb_lp_fail': 24}
+   largest LP-minus-true gap among direct-LP failures: (Fraction(295699, 1671168), ((5, 5, (3,), 16), Fraction(11871, 32768), Fraction(55, 102), ((0, Fraction(5, 6)), (16, Fraction(1, 6)))))
+   first two-block(exact) failure: None
+   first two-block(lp) failure: ((7, 7, (3,), 4), Fraction(1, 2), {'neg': 1, 'cap_free': Fraction(0, 1), 'D0': (Fraction(4, 5), Fraction(1, 2)), 'F': (Fraction(0, 1), Fraction(0, 1))})
+   two-block(lp) failures by k: {4: 58, 6: 50, 8: 44, 10: 37, 12: 31, 14: 28, 16: 21, 18: 13, 20: 8, 22: 4, 24: 1}
+   last two-block(lp) failure: ((5, 5, (3,), 24), Fraction(13418329, 33554432), {'neg': 1, 'cap_free': Fraction(0, 1), 'D0': (Fraction(53, 105), Fraction(1, 2)), 'F': (Fraction(0, 1), Fraction(0, 1))})
+   tight (1/2 - 4Pr <= 1/64, k>0): count 486 first 12: [((3, 3, (3,), 1), Fraction(1, 2), Fraction(1, 2), True), ((4, 3, (3,), 1), Fraction(1, 2), Fraction(1, 2), True), ((5, 3, (3,), 1), Fraction(1, 2), Fraction(1, 2), True), ((6, 3, (3,), 1), Fraction(1, 2), Fraction(1, 2), True), ((7, 3, (3,), 1), Fraction(1, 2), Fraction(1, 2), True), ((8, 3, (3,), 1), Fraction(1, 2), Fraction(1, 2), True), ((4, 4, (3,), 1), Fraction(1, 2), Fraction(1, 2), True), ((5, 4, (3,), 1), Fraction(1, 2), Fraction(1, 2), True), ((6, 4, (3,), 1), Fraction(1, 2), Fraction(1, 2), True), ((7, 4, (3,), 1), Fraction(1, 2), Fraction(1, 2), True), ((8, 4, (3,), 1), Fraction(1, 2), Fraction(1, 2), True), ((9, 4, (3,), 1), Fraction(1, 2), Fraction(1, 2), True)]

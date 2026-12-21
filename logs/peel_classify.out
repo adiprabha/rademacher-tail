@@ -1,0 +1,45 @@
+length 1 {'LC': 6, 'UNI': 0, 'NON': 0}
+length 2 {'LC': 9, 'UNI': 0, 'NON': 12}
+length 3 {'LC': 10, 'UNI': 5, 'NON': 41}
+length 4 {'LC': 13, 'UNI': 10, 'NON': 103}
+length 5 {'LC': 19, 'UNI': 23, 'NON': 210}
+length 6 {'LC': 23, 'UNI': 45, 'NON': 394}
+length 7 {'LC': 34, 'UNI': 92, 'NON': 666}
+length 8 {'LC': 53, 'UNI': 169, 'NON': 1065}
+length 9 {'LC': 85, 'UNI': 309, 'NON': 1608}
+length 10 {'LC': 145, 'UNI': 533, 'NON': 2325}
+first examples (by length, then lexicographic from large weights): {'LC': (6,), 'NON': (6, 5), 'UNI': (6, 6, 3)}
+1^k LC for k<=40: True
+(2^j,1^i) classes, j=0..7 rows, i=0..15 cols:
+ j=0: - L L L L L L L L L L L L L L L
+ j=1: L L L L L L L L L L L L L L L L
+ j=2: L U L L L L L L L L L L L L L L
+ j=3: L U L L L L L L L L L L L L L L
+ j=4: L U U L L L L L L L L L L L L L
+ j=5: L U U L L L L L L L L L L L L L
+ j=6: L U U L L L L L L L L L L L L L
+ j=7: L U U U L L L L L L L L L L L L
+(c,1^k) classes, c=2..8 rows, k=0..20 cols:
+ c=2: L L L L L L L L L L L L L L L L L L L L L
+ c=3: L N N N N N L L L L L L L L L L L L L L L
+ c=4: L N N N N N N N N N N N N L L L L L L L L
+ c=5: L N N N N N N N N N N N N N N N N N N N N
+ c=6: L N N N N N N N N N N N N N N N N N N N N
+ c=7: L N N N N N N N N N N N N N N N N N N N N
+ c=8: L N N N N N N N N N N N N N N N N N N N N
+(c1,c2,1^k) with c1>=c2>=2, k=0..20: first k from which LC / UNI-or-better:
+  (2,2,1^k): unimodal for all k>=0 (k<=40), LC for all k>=2 (k<=40)
+  (3,2,1^k): unimodal for all k>=1 (k<=40), LC for all k>=3 (k<=40)
+  (3,3,1^k): unimodal for all k>=3 (k<=40), LC for all k>=7 (k<=40)
+  (4,2,1^k): unimodal for all k>=0 (k<=40), LC for all k>=0 (k<=40)
+  (4,3,1^k): unimodal for all k>=5 (k<=40), LC for all k>=10 (k<=40)
+  (4,4,1^k): unimodal for all k>=8 (k<=40), LC for all k>=14 (k<=40)
+  (5,2,1^k): unimodal for all k>=18 (k<=40), LC for all k>=18 (k<=40)
+  (5,3,1^k): unimodal for all k>=6 (k<=40), LC for all k>=11 (k<=40)
+  (5,4,1^k): unimodal for all k>=10 (k<=40), LC for all k>=18 (k<=40)
+  (5,5,1^k): unimodal for all k>=14 (k<=40), LC for all k>=24 (k<=40)
+  (6,2,1^k): unimodal for all k>=29 (k<=40), LC for all k>=29 (k<=40)
+  (6,3,1^k): unimodal for all k>=12 (k<=40), LC for all k>=12 (k<=40)
+  (6,4,1^k): unimodal for all k>=12 (k<=40), LC for all k>=20 (k<=40)
+  (6,5,1^k): unimodal for all k>=16 (k<=40), LC for all k>=28 (k<=40)
+  (6,6,1^k): unimodal for all k>=20 (k<=40), LC for all k>=35 (k<=40)

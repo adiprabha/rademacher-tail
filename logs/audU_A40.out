@@ -5,3 +5,13 @@ k 1500 cases so far 16119292
 k 2000 cases so far 20656635
 k 2500 cases so far 24646811
 k 3000 cases so far 28021584
+k 3500 cases so far 30731337
+k 4000 cases so far 32697505
+k 4500 cases so far 33890938
+box: 1<=c<=b<=a<=40, 0<=k<=3*a^2+50
+cases 34266078 of which c>k: 123410 k=0: 11480
+violations (Pr>1/8): 0
+equality cases: 97613 first: [(1, 1, 1, 0), (2, 1, 1, 0), (2, 2, 1, 0), (2, 2, 2, 0), (3, 1, 1, 0), (3, 2, 1, 0), (3, 2, 2, 0), (3, 3, 1, 0), (3, 3, 2, 0), (3, 3, 3, 0), (4, 2, 1, 0), (4, 2, 2, 0)]
+criterion mismatches (both directions): 0
+closed-form vs nearest-point mismatches: 0
+min strict margin 1/8-Pr = 1.490116e-08 at (a,b,c,k)=(39,39,38,23) exact denom bits 27

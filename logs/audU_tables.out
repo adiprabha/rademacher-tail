@@ -1,0 +1,27 @@
+d>=0 U=2                           j=3 A=7/4 B=1 test1=True test2=True (slack 12) test3=True (slack 1)
+d>=0 U=2                           j=4 A=2 B=2 test1=True test2=True (slack 32) test3=True (slack 0)
+d>=0 U=2                           j=5 A=13/4 B=3 test1=True test2=True (slack 36) test3=True (slack 31)
+d>=0 U=2                           j=6 A=4 B=4 test1=True test2=True (slack 0) test3=True (slack 40)
+d>=0 U=2                           j=7 A=95/24 B=6 test1=True test2=True (slack 76) test3=True (slack 37)
+d>=0 U=2                           j=8 A=4 B=8 test1=True test2=True (slack 160) test3=True (slack 0)
+d>=0 U=1                           j=3 A=7/4 B=1 test1=True test2=True (slack 12) test3=True (slack 6)
+d>=0 U=1                           j=4 A=2 B=2 test1=True test2=True (slack 32) test3=True (slack 5)
+d>=0 U=1                           j=5 A=13/4 B=3 test1=True test2=True (slack 36) test3=True (slack 14)
+d>=0 U=1                           j=6 A=4 B=4 test1=True test2=True (slack 0) test3=True (slack 3)
+d>=0 U=1                           j=7 A=9/2 B=6 test1=True test2=True (slack 76) test3=True (slack 0)
+d>=0 U=1                           j=8 A=27/5 B=8 test1=True test2=True (slack 160) test3=True (slack 13/5)
+d<0                                j=2 A=2 B=1 test1=True test2=True (slack 377/16) test3=True (slack 185/32)
+d<0                                j=3 A=2 B=2 test1=True test2=True (slack 313/4) test3=True (slack 9/16)
+d<0                                j=4 A=4 B=3 test1=True test2=True (slack 2241/16) test3=True (slack 299/16)
+d<0                                j=5 A=6 B=4 test1=True test2=True (slack 185) test3=True (slack 323/8)
+d<0                                j=6 A=8 B=5 test1=True test2=True (slack 3025/16) test3=True (slack 477/8)
+d<0                                j=7 A=12 B=6 test1=True test2=True (slack 513/4) test3=True (slack 1225/8)
+group4 (Section 2, out of scope)   j=2 A=1 B=1 test1=True test2=True (slack 4) test3=True (slack 0)
+group4 (Section 2, out of scope)   j=3 A=2 B=2 test1=True test2=True (slack 0) test3=True (slack 5)
+group4 (Section 2, out of scope)   j=4 A=2 B=4 test1=True test2=True (slack 20) test3=True (slack 0)
+rho valid at k=400: True  k=441: True
+row7 min at v=1/12: 95/24 == 95/24: True
+row7 at 3/7: 229/49 >= 9/2: True  row8 at 3/7: 268/49 >= 27/5: True
+row5 consts: 2+3/2-1/6-1/12 = 13/4
+j=1 d<0 endpoints: [Fraction(31, 63), Fraction(241, 63)]
+rows passing all three tests: 21 of 21

@@ -212,6 +212,25 @@ def slack(*Ks):
                   "eq-regime" if (B * B + 2 * k <= 2 * A) else "")
 
 
+def brute():
+    """Cross-check pr_count against full sign enumeration, K2<=K1<=5, k<=10."""
+    from itertools import product
+    bad = n = 0
+    for K1 in range(1, 6):
+        for K2 in range(1, K1 + 1):
+            for k in range(0, 11):
+                c = pr_count(prefix_counts(k), k, K1, K2)
+                c2 = 2 * (K1 * K1 + K2 * K2 + k)
+                m = 0
+                for e in product((1, -1), repeat=k + 2):
+                    y = K1 * e[0] + K2 * e[1] + sum(e[2:])
+                    if y > 0 and y * y > c2:
+                        m += 1
+                bad += (m != c)
+                n += 1
+    print("brute triples", n, "mismatches", bad)
+
+
 if __name__ == "__main__":
     mode = sys.argv[1]
-    {"sec6": sec6, "sweep": sweep, "mix": mix, "slack": slack}[mode](*sys.argv[2:])
+    {"brute": brute, "sec6": sec6, "sweep": sweep, "mix": mix, "slack": slack}[mode](*sys.argv[2:])

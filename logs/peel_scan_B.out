@@ -1,0 +1,24 @@
+k=0 done, vectors so far 76670, max Pr 1/8 at (3, 3, 2, 1, 0)
+k=10 done, vectors so far 843370, max Pr 1/8 at (3, 3, 2, 1, 0)
+k=20 done, vectors so far 1610070, max Pr 1/8 at (3, 3, 2, 1, 0)
+k=30 done, vectors so far 2376770, max Pr 1/8 at (3, 3, 2, 1, 0)
+k=40 done, vectors so far 3143470, max Pr 1/8 at (3, 3, 2, 1, 0)
+k=50 done, vectors so far 3910170, max Pr 1/8 at (3, 3, 2, 1, 0)
+k=60 done, vectors so far 4676870, max Pr 1/8 at (3, 3, 2, 1, 0)
+k=70 done, vectors so far 5443570, max Pr 1/8 at (3, 3, 2, 1, 0)
+k=80 done, vectors so far 6210270, max Pr 1/8 at (3, 3, 2, 1, 0)
+k=90 done, vectors so far 6976970, max Pr 1/8 at (3, 3, 2, 1, 0)
+k=100 done, vectors so far 7743670, max Pr 1/8 at (3, 3, 2, 1, 0)
+k=110 done, vectors so far 8510370, max Pr 1/8 at (3, 3, 2, 1, 0)
+k=120 done, vectors so far 9277070, max Pr 1/8 at (3, 3, 2, 1, 0)
+k=130 done, vectors so far 10043770, max Pr 1/8 at (3, 3, 2, 1, 0)
+k=140 done, vectors so far 10810470, max Pr 1/8 at (3, 3, 2, 1, 0)
+k=150 done, vectors so far 11577170, max Pr 1/8 at (3, 3, 2, 1, 0)
+k=160 done, vectors so far 12343870, max Pr 1/8 at (3, 3, 2, 1, 0)
+box {'CMAX': 10, 'K2MAX': 40, 'DK': 40, 'KMAX': 160}
+vectors 12343870
+COUNTEREXAMPLES (Pr > 1/8): 0 []
+max Pr 1/8 0.125 at (3, 3, 2, 1, 0)
+equality Pr = 1/8: 123578
+equality with c2 >= 2: 73082 [(7, 7, 3, 2, 0), (8, 7, 3, 2, 0), (9, 7, 3, 2, 0), (8, 8, 3, 2, 0), (9, 8, 3, 2, 0), (10, 8, 3, 2, 0), (11, 8, 3, 2, 0), (9, 9, 3, 2, 0), (10, 9, 3, 2, 0), (11, 9, 3, 2, 0), (12, 9, 3, 2, 0), (13, 9, 3, 2, 0), (10, 10, 3, 2, 0), (11, 10, 3, 2, 0), (12, 10, 3, 2, 0), (13, 10, 3, 2, 0), (14, 10, 3, 2, 0), (11, 11, 3, 2, 0), (12, 11, 3, 2, 0), (13, 11, 3, 2, 0), (14, 11, 3, 2, 0), (15, 11, 3, 2, 0), (16, 11, 3, 2, 0), (12, 12, 3, 2, 0), (13, 12, 3, 2, 0), (14, 12, 3, 2, 0), (15, 12, 3, 2, 0), (16, 12, 3, 2, 0), (17, 12, 3, 2, 0), (13, 13, 3, 2, 0), (14, 13, 3, 2, 0), (15, 13, 3, 2, 0), (16, 13, 3, 2, 0), (17, 13, 3, 2, 0), (18, 13, 3, 2, 0), (19, 13, 3, 2, 0), (14, 14, 3, 2, 0), (15, 14, 3, 2, 0), (16, 14, 3, 2, 0), (17, 14, 3, 2, 0)]
+pair-split failures (diagnostic only) {'plus': 28028, 'minus': 0} {'plus': (1, 1, 1, 1, 2, Fraction(5, 4))}

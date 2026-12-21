@@ -80,6 +80,9 @@
 | 4c | 14 | auditor V (fresh) | external (B) unimodal residual, (C) counterexamples | memos/audit_external_3weights_BC.md |
 | 4c | 15 | referee | novelty/coverage table for (A)/(B) vs P++ | memos/novelty_table_4c.md |
 | 4c | 16 | duality | peel-off induction, LP side, (3,1,1) test | memos/mixture_peel.md (+ section in memos/mixture_method.md) |
+| 5 | 17 | auditor W (fresh) | statement-only replay/attack of P8-P11 from packet v2 | memos/replay_C-0048.md |
+| 5 | 18 | auditor X (fresh) | second reviewer of external (A), own proof first | memos/rederive_A.md |
+| 5 | 19 | auditor Y (fresh) | second reviewer of external (B), own proof first | memos/rederive_B.md |
 
 - 17:30Z memos/referee_external.md did not exist in the repo; the user attached the review as an upload (Rademacher-tail-review.md, 925 lines). Decision: copied it verbatim to memos/referee_external.md (sha256 547a4a8d…f573d) and read it in full. It is treated as unverified data; nothing in it changes any claim status by itself.
 - 17:30Z Subagent definitions all resolve to model: opus (grep of .claude/agents/*.md). Fixtures: 40 passed, 2 skipped.

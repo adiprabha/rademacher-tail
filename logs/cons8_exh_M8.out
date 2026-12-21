@@ -1,0 +1,28 @@
+exh L=10 M=8 vectors=19448 nonempty_centre=19442 max_all=128/2^10 max_nonempty=121/2^10 (deficit 7)
+ nonempty deficit histogram (smallest 5): 7:1 8:8 15:1 16:7 17:19
+ witness_nonempty=(8,8,5,1,1,1,1,1,1,1)
+ witness_all=(8,8,2,1,1,1,1,1,1,1)
+exh L=11 M=8 vectors=31824 nonempty_centre=31814 max_all=256/2^11 max_nonempty=232/2^11 (deficit 24)
+ nonempty deficit histogram (smallest 5): 24:35 28:8 29:2 30:4 31:1
+ witness_nonempty=(8,8,8,8,8,8,8,8,8,8,8)
+ witness_all=(8,8,2,2,1,1,1,1,1,1,1)
+exh L=12 M=8 vectors=50388 nonempty_centre=50385 max_all=512/2^12 max_nonempty=467/2^12 (deficit 45)
+ nonempty deficit histogram (smallest 5): 45:3 46:4 48:12 57:1 59:6
+ witness_nonempty=(8,8,6,1,1,1,1,1,1,1,1,1)
+ witness_all=(8,8,2,1,1,1,1,1,1,1,1,1)
+exh L=13 M=8 vectors=77520 nonempty_centre=77514 max_all=1024/2^13 max_nonempty=928/2^13 (deficit 96)
+ nonempty deficit histogram (smallest 5): 96:2 119:2 120:3 127:1 130:1
+ witness_nonempty=(8,8,8,8,8,8,8,8,8,8,8,1,1)
+ witness_all=(8,8,1,1,1,1,1,1,1,1,1,1,1)
+exh L=14 M=8 vectors=116280 nonempty_centre=116279 max_all=2048/2^14 max_nonempty=1829/2^14 (deficit 219)
+ nonempty deficit histogram (smallest 5): 219:1 220:1 229:1 230:1 231:1
+ witness_nonempty=(8,7,6,1,1,1,1,1,1,1,1,1,1,1)
+ witness_all=(8,8,2,1,1,1,1,1,1,1,1,1,1,1)
+exh L=15 M=8 vectors=170544 nonempty_centre=170541 max_all=4096/2^15 max_nonempty=3603/2^15 (deficit 493)
+ nonempty deficit histogram (smallest 5): 493:1 494:1 495:1 517:5 548:1
+ witness_nonempty=(7,7,4,1,1,1,1,1,1,1,1,1,1,1,1)
+ witness_all=(8,8,1,1,1,1,1,1,1,1,1,1,1,1,1)
+exh L=16 M=8 vectors=245157 nonempty_centre=245157 max_all=7193/2^16 max_nonempty=7193/2^16 (deficit 999)
+ nonempty deficit histogram (smallest 5): 999:1 1010:1 1051:1 1064:1 1077:1
+ witness_nonempty=(8,8,6,1,1,1,1,1,1,1,1,1,1,1,1,1)
+ witness_all=(8,8,6,1,1,1,1,1,1,1,1,1,1,1,1,1)

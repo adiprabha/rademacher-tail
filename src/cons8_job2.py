@@ -1,6 +1,6 @@
 """JOB 2 driver: nonempty-centre climbs at L = 23..30, each seeded from the previous L's best.
 
-python3 -m src.cons8_job2 <seed> <chains> <steps>
+python3 -m src.cons8_job2 <seed> <chains> <steps> [Lstart scale w1 w2 ...]
 Exact counts come from src/cons8_build/cons8 (MITM); the final best of every L is
 re-counted here independently in Python (MITM with exact integers, no shared code).
 """
@@ -41,8 +41,11 @@ def py_check(w):
 
 def main():
     seed, chains, steps = int(sys.argv[1]), int(sys.argv[2]), int(sys.argv[3])
-    cur = SEED22
-    for L in range(23, 31):
+    cur, L0 = SEED22, 23
+    if len(sys.argv) > 4:
+        L0, sc = int(sys.argv[4]), int(sys.argv[5])
+        cur = [int(x) * sc for x in sys.argv[6:]]
+    for L in range(L0, 31):
         out = subprocess.run([BIN, "cen", str(seed + L), str(L), str(chains), str(steps)] + [str(x) for x in cur],
                              capture_output=True, text=True).stdout
         for line in out.splitlines():

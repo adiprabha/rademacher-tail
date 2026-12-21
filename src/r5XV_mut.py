@@ -239,6 +239,8 @@ def main(path, seed, nsample):
     kids = kids_of(nodes)
     roots = kids[0]
     sample = rng.sample(roots, nsample)
+    with_bi = [r for r in roots if r not in sample and any(nodes[x][1] == "BI" for x in subtree(kids, r))]
+    sample += rng.sample(with_bi, min(5, len(with_bi)))      # make sure bisection nodes are present
     keep = {}
     for r in roots:
         if r in sample:
@@ -247,6 +249,9 @@ def main(path, seed, nsample):
         else:
             n = copy.deepcopy(nodes[r])
             par, act, ex, box = n
+            if act in ("PS", "PB"):
+                keep[r] = n
+                continue
             cap = {"CF": ex[1], "DQ": ex[0], "DL": ex[0], "BI": ex[3], "PE": ex[1]}[act]
             mb = GB.my_bounds(box)
             V = int(mb["Ustar"] * W * W)
@@ -408,7 +413,10 @@ def main(path, seed, nsample):
     for nid in rng.sample(cfs, min(10, len(cfs))):
         def mu(m, nid=nid):
             m[nid][3][0] -= 16
-        tree_mut("T6c conditional v_lo lowered (trigger may fail)", (nid,), mu, 1)
+        vl2 = base[nid][3][0] - 16
+        trig = 10000 * base[nid][2][0] ** 2 <= 1156 * vl2 * W
+        tree_mut("T6c conditional v_lo lowered by 16" + ("" if not trig else " (trigger still holds: valid)"), (nid,), mu, 1,
+                 invalid=not trig)
     # T7 root deleted / root shifted
     for r in rng.sample(roots, 5):
         def mu(m, r=r):

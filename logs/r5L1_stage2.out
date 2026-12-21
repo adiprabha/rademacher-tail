@@ -1,0 +1,24 @@
+I_0(0/2) <= 6.39705 (rigorous) vs author M=13/2=6.5 -> OK
+I_0(1/2) <= 4.06817 (rigorous) vs author M=41/10=4.1 -> OK
+I_0(2/2) <= 2.82843 (rigorous) vs author M=29/10=2.9 -> OK
+I_0(3/2) <= 2.12451 (rigorous) vs author M=11/5=2.2 -> OK
+I_0(4/2) <= 1.69698 (rigorous) vs author M=9/5=1.8 -> OK
+I_0(5/2) <= 1.41970 (rigorous) vs author M=3/2=1.5 -> OK
+I_0(6/2) <= 1.22876 (rigorous) vs author M=13/10=1.3 -> OK
+I_0(7/2) <= 1.09027 (rigorous) vs author M=6/5=1.2 -> OK
+eta=0: author's Bernstein max over [0,7/2] = 87/10 = 8.7
+I_1(0/2) <= 26.86613 (rigorous) vs author M=28=28.0 -> OK
+I_1(1/2) <= 14.81966 (rigorous) vs author M=151/10=15.1 -> OK
+I_1(2/2) <= 8.87572 (rigorous) vs author M=9=9.0 -> OK
+I_1(3/2) <= 5.78517 (rigorous) vs author M=59/10=5.9 -> OK
+I_1(4/2) <= 4.08051 (rigorous) vs author M=21/5=4.2 -> OK
+I_1(5/2) <= 3.07920 (rigorous) vs author M=16/5=3.2 -> OK
+I_1(6/2) <= 2.45276 (rigorous) vs author M=13/5=2.6 -> OK
+I_1(7/2) <= 2.03686 (rigorous) vs author M=11/5=2.2 -> OK
+eta=1: author's Bernstein max over [0,7/2] = 61/5 = 12.2
+row2 eta=0 at v=7/2: author-route bound 2.84117 <= 3: True
+row2 eta=1 at v=7/2: author-route bound 3.71332 <= 31/8: True
+exp facts: True True True True True True True True True True True True
+author n=3,4 table: [5.963070447848397, 5.944535546875, 5.894576299979678, 5.95778884375] True
+G5, G6: 14.143046457625 16.48019878050625 True
+ALL OK

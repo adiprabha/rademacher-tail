@@ -1,0 +1,19 @@
+eta=0 v=0/2: I in [6.37310,6.40504] table 13/2 ok=True
+eta=0 v=1/2: I in [4.05586,4.06445] table 41/10 ok=True
+eta=0 v=2/2: I in [2.81812,2.82461] table 29/10 ok=True
+eta=0 v=3/2: I in [2.11486,2.12197] table 11/5 ok=True
+eta=0 v=4/2: I in [1.68808,1.69524] table 9/5 ok=True
+eta=0 v=5/2: I in [1.41149,1.41845] table 3/2 ok=True
+eta=0 v=6/2: I in [1.22110,1.22783] table 13/10 ok=True
+eta=0 v=7/2: I in [1.08306,1.08956] table 6/5 ok=True
+eta=0: max Bernstein coefficient = 87/10 = 8.7
+eta=1 v=0/2: I in [26.66530,26.93329] table 28 ok=True
+eta=1 v=1/2: I in [14.72192,14.81734] table 151/10 ok=True
+eta=1 v=2/2: I in [8.82346,8.85541] table 9 ok=True
+eta=1 v=3/2: I in [5.74878,5.76813] table 59/10 ok=True
+eta=1 v=4/2: I in [4.05156,4.06874] table 21/5 ok=True
+eta=1 v=5/2: I in [3.05534,3.07076] table 16/5 ok=True
+eta=1 v=6/2: I in [2.43255,2.44635] table 13/5 ok=True
+eta=1 v=7/2: I in [2.01928,2.03174] table 11/5 ok=True
+eta=1: max Bernstein coefficient = 61/5 = 12.2
+ALL TABLE ENTRIES VALID

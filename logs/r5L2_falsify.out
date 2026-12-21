@@ -1,0 +1,3 @@
+counts [pass, fail, undecided]: {'T2': [1000, 0, 0], 'T3': [93430, 0, 0], 'T4': [1000, 0, 0], 'T8': [89655, 0, 0], 'THM': [1266, 0, 0], 'THM_outside': [1774, 0, 0]}
+failures (first 10): []
+RESULT: NO VIOLATION

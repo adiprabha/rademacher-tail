@@ -8,9 +8,21 @@ import hashlib
 import json
 import os
 import platform
+import shlex
 import subprocess
 import sys
 import time
+
+
+def src_digest():
+    """sha256 over the sorted contents of src/*.py (identifies the code even on a dirty tree)."""
+    h = hashlib.sha256()
+    for name in sorted(os.listdir("src")):
+        if name.endswith(".py"):
+            h.update(name.encode() + b"\0")
+            with open(os.path.join("src", name), "rb") as f:
+                h.update(f.read())
+    return h.hexdigest()
 
 
 def main():
@@ -39,7 +51,8 @@ def main():
         commit, dirty = None, None
     rec = {
         "utc": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
-        "command": " ".join(cmd),
+        "command": shlex.join(cmd),
+        "src_sha256": src_digest(),
         "seed": a.seed,
         "ranges": a.ranges,
         "environment": {"python": platform.python_version(), "platform": platform.platform(),

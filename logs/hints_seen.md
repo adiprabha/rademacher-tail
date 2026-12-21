@@ -5,3 +5,9 @@
 | 2026-12-21 | director (Phase 0 session) | received the text in the task prompt and wrote HINTS.md verbatim |
 
 No worker has seen HINTS.md. HINTS_STATUS.md: released: false.
+
+## Phase 1 (2026-12-21)
+
+Six workers ran with HINTS_STATUS.md `released: false`. Each memo ends with a self-reported list of files opened; none lists HINTS.md (self-report only — the director cannot inspect what a worker actually read). Off-list reads disclosed: probability, analysis, duality read logs/blocked.md and the tail of logs/runs.jsonl; geometry and referee read the tail of logs/runs.jsonl. Neither file contains hint material.
+
+Note for the record: the constructions worker's range "entries 1..24, length ≤ 8" has 10,518,299 lists, the same count as the HINTS.md baseline "steps 1–8, length ≤ 24" (both equal C(32,8) − 1, so the match is forced by symmetry of the binomial once the pair {8, 24} is chosen). The director has no evidence either way on whether this is coincidence.

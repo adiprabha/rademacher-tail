@@ -1,0 +1,38 @@
+fixed [11, 11, 11, 10, 8, 4] n=1 c0=6/2^4 SumT=4/2^4
+fixed [91, 55, 55, 55, 41, 9] n=2 c0=4/2^4 SumT=2/2^4
+fixed [11988, 11016, 10996, 10984, 6987, 4011] n=2 c0=4/2^4 SumT=2/2^4
+fixed [15, 15, 5, 2] n=2 c0=0/2^2 SumT=0/2^2
+fixed [1, 1, 1, 1] n=2 c0=2/2^2 SumT=0/2^2
+fixed [20, 20, 20, 19, 13, 8] n=1 c0=6/2^4 SumT=4/2^4
+fixed [30, 30, 30, 25, 25] n=1 c0=2/2^3 SumT=0/2^3
+fixed [12, 11, 11, 11, 7, 4] n=2 c0=4/2^4 SumT=2/2^4
+fixed [7, 7, 3, 3, 3, 1] n=None c0=0/2^4 SumT=0/2^4
+fixed [11, 11, 11, 3, 1, 1, 1, 1] n=1 c0=2/2^6 SumT=0/2^6
+fixed [1994, 1020, 1012, 1010, 986, 36] n=2 c0=4/2^4 SumT=2/2^4
+fixed/perturbed seed=62: tried 954, checked 600 (n in {1,2})
+  n1 instances v<10                                            280
+  n1 instances v<10 c0>0                                       100
+  n1 instances v<10 c0>0 SumT>0                                80
+  n1 instances v<10 with minimal centre c0=2^(3-N)             12
+  n1 r=0 SumT=0                                                168
+  n1 r>0 Ef>0                                                  87
+  n1 r>0 SumT>0: strict via lambda*Ef>0                        80
+  n1 r>0 f=0 a.s., SumT=0                                      25
+  n1 row 61                                                    77
+  n1 row 66                                                    168
+  n1 row 69                                                    1
+  n1 row 70                                                    4
+  n1 row 71                                                    2
+  n1 row 73                                                    21
+  n1 row 74                                                    7
+  n2 branch1 SumT=0                                            65
+  n2 branch1 SumT>0 strict                                     155
+  n2 branch2 g=0 a.s.                                          51
+  n2 branch2 x>0 strict via x*Eg>0                             15
+  n2 instances v<10                                            330
+  n2 instances v<10 c0>0                                       266
+  n2 instances v<10 c0>0 SumT>0                                155
+  n2 instances v<10 with minimal centre c0=2^(3-N)             40
+  n2 row 00                                                    66
+  n2 v=0                                                       44
+FIXED OK

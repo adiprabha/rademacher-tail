@@ -1,0 +1,23 @@
+family candidates 290, equality among them 265, total equality vectors 700
+c3_core {'vectors': 3000, 'nonempty': 2963, 'pairs_in_face': 7718, 'pairs_in_signed_face': 7718}
+c1_samples 9800
+c1_inD 7859
+c1_combo 4200
+c1_neg_or_zero_inD 20
+c2_pairs 19045
+c2_c0zero 4477
+c2_variants 2762
+c2_zero_coord_pairs 1767
+c3_vec 700
+c3_pairs_P_in_F 1540
+c3_x_pairs 33143
+c3_x_c0zero 9067
+c3_x_flipped_c0zero 0
+c3_upset 8892
+c3_shift 17117
+c5_checks 134370
+o1_boundary 0
+c0pos 0
+c0zero 700
+byN {3: 394, 5: 149, 7: 98, 9: 38, 4: 11, 6: 10}
+ALL C1 C2 C3 C5 CHECKS PASSED

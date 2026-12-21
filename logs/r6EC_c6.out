@@ -1,0 +1,16 @@
+instances 1513
+k_cases 2372
+k_gt3 859
+multi_k 703
+u_zero 46
+events 3999
+norm_tight 46
+pE_eq_eighth 84
+tail_eq_eighth 345
+first_exposed_gt_ak 545
+ak_minus_y_neg 551
+events_depth_ge2 2440
+max_depth 9
+L_pos 178
+c0pos_cases 2027
+ALL C6 CHECKS PASSED

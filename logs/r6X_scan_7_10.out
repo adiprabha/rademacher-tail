@@ -1,0 +1,3 @@
+scan N=7 M=10 n=1: vectors 3509, c0>0: 3492, of which SumT>0: 1536, min (c0-SumT) in units 2^-(N-2): 2 at (10, 10, 10, 3, 1, 1, 1)
+scan N=7 M=10 n=2: vectors 2872, c0>0: 2872, of which SumT>0: 706, min (c0-SumT) in units 2^-(N-2): 2 at (10, 10, 7, 3, 1, 1, 1)
+SCAN OK: no vector with c0>0 and c0==SumT

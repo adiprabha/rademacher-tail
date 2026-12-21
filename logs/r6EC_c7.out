@@ -1,0 +1,13 @@
+sets 800
+dist_gt 235
+dist_eq 164
+dist_lt 401
+cert_x 235
+cert_comb 565
+uncertified 0
+big_sets 379
+big_sets_comb 379
+tailsets 123
+byN {2: 14, 6: 211, 5: 195, 4: 116, 3: 46, 7: 218}
+bykind {4: 139, 5: 117, 3: 117, 0: 181, 2: 123, 1: 123}
+ALL C7 CHECKS PASSED

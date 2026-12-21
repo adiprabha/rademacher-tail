@@ -1,0 +1,91 @@
+rand seed=65: vectors tried 5268; checked n=1: 2000, n=2: 2000
+  n1 instances v<10                                            2000
+  n1 instances v<10 c0>0                                       1500
+  n1 instances v<10 c0>0 SumT>0                                459
+  n1 instances v<10 with minimal centre c0=2^(3-N)             308
+  n1 r=0 SumT=0                                                235
+  n1 r=0 strict via lambda*Ef>0                                27
+  n1 r>0 Ef>0                                                  1340
+  n1 r>0 SumT>0: strict via lambda*Ef>0                        432
+  n1 r>0 f=0 a.s., SumT=0                                      412
+  n1 row 05                                                    2
+  n1 row 06                                                    1
+  n1 row 09                                                    8
+  n1 row 10                                                    5
+  n1 row 11                                                    10
+  n1 row 12                                                    23
+  n1 row 13                                                    22
+  n1 row 14                                                    28
+  n1 row 15                                                    77
+  n1 row 16                                                    47
+  n1 row 20                                                    2
+  n1 row 23                                                    1
+  n1 row 27                                                    5
+  n1 row 31                                                    2
+  n1 row 32                                                    1
+  n1 row 33                                                    1
+  n1 row 34                                                    1
+  n1 row 36                                                    1
+  n1 row 39                                                    6
+  n1 row 40                                                    1
+  n1 row 43                                                    5
+  n1 row 45                                                    1
+  n1 row 46                                                    4
+  n1 row 47                                                    3
+  n1 row 48                                                    6
+  n1 row 49                                                    14
+  n1 row 50                                                    5
+  n1 row 51                                                    1
+  n1 row 52                                                    9
+  n1 row 53                                                    2
+  n1 row 54                                                    8
+  n1 row 55                                                    3
+  n1 row 56                                                    15
+  n1 row 57                                                    28
+  n1 row 58                                                    59
+  n1 row 59                                                    39
+  n1 row 60                                                    37
+  n1 row 61                                                    21
+  n1 row 62                                                    44
+  n1 row 63                                                    101
+  n1 row 64                                                    95
+  n1 row 65                                                    84
+  n1 row 66                                                    176
+  n1 row 67                                                    182
+  n1 row 68                                                    46
+  n1 row 69                                                    36
+  n1 row 70                                                    74
+  n1 row 71                                                    98
+  n1 row 72                                                    101
+  n1 row 73                                                    185
+  n1 row 74                                                    202
+  n1 row 75                                                    14
+  n1 row 76                                                    14
+  n1 row 77                                                    23
+  n1 row 78                                                    17
+  n1 row 79                                                    8
+  n1 row 80                                                    6
+  n1 row 81                                                    3
+  n1 row 82                                                    1
+  n2 branch1 SumT=0                                            1110
+  n2 branch1 SumT>0 strict                                     100
+  n2 branch2 SumT>0 and x=0: strict via (1-8v/u)K>0            24
+  n2 branch2 SumT>0: strict via (1-8v/u)K>0                    84
+  n2 branch2 g=0 a.s.                                          36
+  n2 branch2 x=0, Eg>0                                         64
+  n2 branch2 x>0 strict via x*Eg>0                             471
+  n2 instances v<10                                            2000
+  n2 instances v<10 c0>0                                       1901
+  n2 instances v<10 c0>0 SumT>0                                184
+  n2 instances v<10 with minimal centre c0=2^(3-N)             361
+  n2 row 00                                                    438
+  n2 row 01                                                    78
+  n2 row 02                                                    35
+  n2 row 03                                                    6
+  n2 row 04                                                    1
+  n2 row 05                                                    3
+  n2 row 06                                                    4
+  n2 row 07                                                    3
+  n2 row 08                                                    3
+  n2 v=0                                                       221
+RAND OK

@@ -1,0 +1,3 @@
+scan N=6 M=14 n=1: vectors 8200, c0>0: 7745, of which SumT>0: 933, min (c0-SumT) in units 2^-(N-2): 2 at (14, 14, 14, 13, 9, 6)
+scan N=6 M=14 n=2: vectors 11215, c0>0: 11193, of which SumT>0: 572, min (c0-SumT) in units 2^-(N-2): 2 at (14, 14, 12, 6, 1, 1)
+SCAN OK: no vector with c0>0 and c0==SumT

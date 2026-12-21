@@ -54,7 +54,9 @@ Strict: majorant is tight only at L in {0, sigma}; such laws have E L^2 <= sigma
   Per s-interval try the 1-parameter (Dk); else per (s,d') box exact lower bounds of tau_j -> integer l_j ->
   (Dk) with actual l_j, else exact two-point envelope (upper hull; equals pairwise optimum on 300 random
   cases, logs/rederiveB_selftest.out), else exact tails. `python3 -m src.rederiveB hybrid3 1 311`.
-  [RESULT: see end]
+  RESULT (logged, out sha 75662992..): 0 bad boxes for K=1..311. m>=3: every box certified by (Dk).
+  m<=2: mixture-only fails at K in {5,7,9,10,12-16,22,23,28,29,34,37,38,46,47,58,69,82}; there all 163
+  lattice-unimodal 2^x1^y pass exactly, worst 2T = 29/32 (K=9, nine unit weights).
 * Lossy relaxation that forgets the (s,d') coupling fails (K=49, m=3: 93/91); coupling is load-bearing.
 
 ## Falsification
@@ -63,3 +65,21 @@ Earlier independent run `ones12b 90` (exact laws, all boxes, no Dk shortcut): 10
 
 ## Stage 1 end: Mon Dec 21 20:00:09 UTC 2026
 Blind work complete for every part listed above; finite run (launched 19:48 UTC from blind code) still running.
+
+## Stage 2 (after reading external_proof_3weights.md: 'A common estimate', section 2 to end of 'All Rademacher residuals ...')
+Every part was completed blind, so Stage 2 is comparison, not repair.
+* Common estimate (1): same majorant as my lemma (their r=1, u = my mu, 3L^2 = my M); their extremum computation
+  (max of cW - uW^3/(3L^2) = (2/3)L c^{3/2}/sqrt u) and strictness remark rechecked line by line: correct.
+* Tests (2): rechecked (V_j >= 2sqrt(ABK); P_j/L > (1-f)rho(AD+B/D); affine-vs-convex endpoint argument goes the
+  right way; AM-GM at u=U). Row values for (r,beta,U,eta^2,lambda,n0)=(1,1,1,8/9,1,20), rho=1200/1201: j=2:
+  0.9492>0.9428, 8>=4, 8>=8; j=3: 0.9617, 32>=32, 32>=27; j=4: 0.9638, 128>=108, 64>=64. All pass (three equalities,
+  allowed since only (1) must be strict and it is via eta<(1-f)rho).
+* (A_j,B_j) = (1,1),(2,2),(2,4): identical to my lower bounds Lam_2 >= s+K/s, Lam_3 >= 2s+2K/s, Lam_4 >= 2s+4K/s.
+  Their large-K cutoff 400 (u = min(1,(s/L)^2)) vs mine 312 (mu = max(1,s-1)/rho): different choices, no conflict.
+* Finite part: their lower bounds (m,u0,v0,w0) are d-free. I checked v0 <= tau_3 myself, which the text only
+  asserts ("same decreasing-function argument"): if z^2 <= 2K, s/2+K/s decreases on (0,z]; if z^2 > 2K then
+  (2K+z^2)/(2z) < z <= m+2B <= tau_2 <= tau_3, so v0 = u0. Valid. Their M>=3 test uses a 25-point grid of slopes
+  and W <= K+1 (weaker than my exact envelope, still sufficient); their M<=2 test needs no unimodality.
+* Own replay from the text (not their script): `doc10` gives 39800 nonempty intersections and 2676500 passing
+  M<=2 comparisons, matching the document's counts exactly (logs/rederiveB_doc10.out).
+* first_disputed_step: null. Only presentational gap: the v0 bound in the z^2 > 2K regime is not spelled out.

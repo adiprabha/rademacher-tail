@@ -1,3 +1,7 @@
 __pycache__/
 .pytest_cache/
 *.pyc
+# large equality lists (tens of MB): kept out of git; see logs/large_outputs.md for sha256, counts and the command that regenerates each
+logs/cons6_eq_S2wide.txt.gz
+logs/cons6_eq_S2.txt.gz
+logs/cons6_eq_S3ccd.txt.gz

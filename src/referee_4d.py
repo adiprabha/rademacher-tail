@@ -270,6 +270,24 @@ def wit():
                 print("   C-0006 cube condition:", ok, "external:", external(r))
 
 
+def gap_flags(w):
+    """Two further conditions from the document's gap list (l.2706-2709), exact:
+    cm  : residual has positive central mass, Pr(|R| <= h) > 0
+    big : residual absolute sum L exceeds V/h  (V = Var R = q / N2 scaled)."""
+    w = srt(w)
+    N2 = sum(x * x for x in w)
+    s = w[0] + w[1] if len(w) >= 2 else sum(w)
+    res = w[2:]
+    q = sum(x * x for x in res)
+    L = sum(res)
+    c = poly.subset_counts(res)
+    # values L - 2t ; |y| <= hN  <=> (|y| + s)^2 <= 2 N2
+    cm = any(c[t] and (abs(L - 2 * t) + s) ** 2 <= 2 * N2 for t in range(len(c)))
+    # L > q / hN  <=>  L (r - s) > q  <=>  L r > q + L s  <=> 2 N2 L^2 > (q + L s)^2
+    big = 2 * N2 * L * L > (q + L * s) ** 2
+    return cm, big
+
+
 # ---------------------------------------------------------------- uncovered census
 def uncov(N, WMAX):
     for W in range(2, WMAX + 1):
@@ -293,6 +311,8 @@ def uncov(N, WMAX):
             tag = "REMAIN" if (w, r) in rem else "now:" + "+".join(t for t in ["T2", "T3", "T4"] if r[t])
             p = prob(w)
             f = ffeat(w)
+            cm, bg = gap_flags(w)
+            tag += "" if (cm and bg) else "[gap-excl cm=%d L>V/h=%d]" % (cm, bg)
             print(f"   {tag:10s} {fmt(w)} Pr={p.numerator}/{p.denominator} ({float(p):.5f}) n={f['n']} v={f['v']:.2f} a1={f['a1']:.3f}")
 
 

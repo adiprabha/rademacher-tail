@@ -1,0 +1,5 @@
+== (a,a,1^m) family, a <= 40, odd m <= 2a: exceptions to [0<h<1, p=0, E is 0>=0 with equality, fraction 1/8]: []
+== residual 1^m (odd m <= 23), h in {1/16..3}, sampled feasible d: 124503 exact E evaluations (24 cross-checked vs enum+poly), min E slack = 0 at m=1 (h,d)=(Fraction(1, 16), Fraction(0, 1))
+== 17/128 law (not a Rademacher sum) used formally as a residual law:
+   step bound m=0: Q=16/25; min S slack over h in {1/200..11/5}: -1/16 at h=143/200; min E slack over 9319 sampled feasible (h,d): -1/16 at (h,d)=(Fraction(149, 200), Fraction(377, 757))
+   step bound m=3/5: Q=16/25; min S slack over h in {1/200..11/5}: 3/16 at h=67/200; min E slack over 6698 sampled feasible (h,d): 3/16 at (h,d)=(Fraction(69, 200), Fraction(0, 1))

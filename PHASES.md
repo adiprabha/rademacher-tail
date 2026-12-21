@@ -6,3 +6,9 @@ Phase 2: release hints. Auditor rederives Reduction E and the Q ≥ rL lemma fro
 Phase 3: pick two distinct proof routes + one cheap disproof search; implement (4); file claims with status.
 Phase 4+: continue only for a structural gain, credible obstruction, or exact witness. Freeze claim; independent replay by a fresh auditor; statement-only packet for an outside referee.
 Each later session starts with: "Read RESTART.md, PHASES.md and CLAUDE.md, then run Phase N."
+
+## Status
+- Phase 0: done (2026-12-21).
+- Phase 1: done (2026-12-21).
+- Phase 2: done (2026-12-21). Outcome PATH-C. See logs/decisions.md, logs/worst_S.md.
+- Phase 3: next (PATH-C branch).

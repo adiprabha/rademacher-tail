@@ -179,3 +179,34 @@ def test_f6_small_range_has_no_disproof():
     assert count == sum(1 for _ in search.sorted_lists(4, 9)) and count > 0
     assert hits == []
     assert best <= 2
+
+
+# ---- computation (3): S test machinery ------------------------------------
+def test_s_exact_evaluation_matches_direct_enumeration():
+    from src import s_test
+    for w in [(1,), (1, 1), (3, 2, 2, 1), (5, 3, 3, 1, 1), (4, 4, 1, 1, 1), (2, 2, 2, 2, 2, 2)]:
+        res = s_test.Residual(w)
+        sums = [abs(y) for y in sign_enum.signed_sums(w)]
+        Q, m = sum(x * x for x in w), max(w)
+        for num in range(1, 4 * sum(w) + 3):
+            h = F(num, 4)
+            cuts = [max(h + 2 * m, Q / h), max(h + 2 * m, Q / h + h / 2), max(h + 4 * m, 2 * Q / h)]
+            direct = sum(1 for y in sums if y <= h) - sum(sum(1 for y in sums if y > c) for c in cuts)
+            assert res.s_slack_at(h) == direct, (w, h)
+
+
+def test_s_cell_bound_is_conservative():
+    from src import s_test
+    for w in s_test.sorted_lists(4, 6):
+        res = s_test.Residual(w)
+        for l, r in res.cells():
+            bound = res.cell_slack(l, r)
+            for k in range(1 if l == 0 else 0, 8):
+                h = l + (r - l) * F(k, 8)
+                assert res.s_slack_at(h) >= bound, (w, l, r, h)
+
+
+def test_s_small_range_passes():
+    from src import s_test
+    t = s_test.scan(4, 8)
+    assert t["fails"] == [] and t["unresolved"] == [] and t["cells"] > 0

@@ -76,8 +76,8 @@ Each trace checks the exact sum ≤ 1−ε, H^ε cell domination, the Q/(S) cert
 |---|---|
 | 1/1000 | k = 8..22 (v ∈ [0.75, 1.5625]) |
 | 1/100 | k = 7..22, 35 |
-| 1/32 | ROW32 |
-| 1/8 | ROW8 |
+| 1/32 | k = 7..37 (v ∈ [0.73, 2.625]) |
+| 1/8 | k = 4..155 (only k = 0..3, v < 0.5, close; all others time out) |
 
 **Diagnosis of the unresolved boxes: looseness of the method, not near-extremal vectors.** Typical boxes: v = [192,193]/W, d = [0,1]/W, five peeled steps in [31,32]/W, cap 32/W (k = 8); v = [633,634]/W, d ≈ 0, eight steps ≈ 126/W (k = 35). Equal-weight configurations a = b = rᵢ = 1/k lie in these boxes, with n = 2k+k²/2 residual weights and d = 0. Their exact four-tail sums (logged run) are:
 
@@ -92,7 +92,7 @@ Each trace checks the exact sum ≤ 1−ε, H^ε cell domination, the Q/(S) cert
 | 16 | 5/8 | 0.541 |
 | 20 | 3/5 | 0.556 |
 
-At the k = 35 box (a = b = 1, ten weights 1/2) the sum is 99/256 = 0.387. All are far below 1. The failures are the many-small-equal-steps regime: the fixed peel depth (m ≤ 8) and the cell bounds cannot resolve it, and in round 5 the black box handled exactly this regime.
+At the k = 35 box (a = b = 1, ten weights 1/2) the sum is 99/256 = 0.387. All are far below 1. At ε = 1/8 the boxes left at high v (e.g. k = 150: v ≈ 9.6, d ≈ 0, five peeled steps ≤ 8/W, cap 8/W, i.e. many tiny steps) were not diagnosed further. A Gaussian heuristic puts the sum there near 0.75 < 7/8, but no exact value was computed. The failures are the many-small-equal-steps regime: the fixed peel depth (m ≤ 8) and the cell bounds cannot resolve it, and in round 5 the black box handled exactly this regime.
 
 **Not checked (round 6).** The two quoted black-box bounds (used as given). The checker was not run on the exploration rows. There was no reviewer rederivation.
 **Deviations.** eqw.py (the equal-weight table) was run from the scratchpad as `python3 <path>` through runlog, not as a src module. The k = 35 diagnosis used `python3 -c` through runlog.

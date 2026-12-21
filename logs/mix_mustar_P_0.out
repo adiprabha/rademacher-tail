@@ -1,0 +1,6 @@
+x in [0,1]: mu* = 0
+x in [1,33/32]: mu* = 3/256
+x in [33/32,17/16]: mu* = 3/128
+x in [17/16,35/32]: mu* = 9/256
+x in [35/32,20]: mu* = 0
+mode P nu0 0: max mu* = 9/256 at x-cell (Fraction(17, 16), Fraction(35, 32)) (None = not certified for mu < 1)

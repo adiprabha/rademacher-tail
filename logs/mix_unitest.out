@@ -1,0 +1,40 @@
+NOT unimodal: (4, 4, 3, 3) x_lo,cnt_lo,x_hi,cnt_hi = (Fraction(3, 2), 6, Fraction(5, 2), 7) of 2^4
+NOT unimodal: (4, 4, 3, 2) x_lo,cnt_lo,x_hi,cnt_hi = (Fraction(1, 2), 6, Fraction(3, 2), 7) of 2^4
+NOT unimodal: (4, 3, 3, 3) x_lo,cnt_lo,x_hi,cnt_hi = (Fraction(1, 2), 6, Fraction(3, 2), 7) of 2^4
+c = 1/1 entries<=4 len<=8: 494 lists, 56 not unimodal
+NOT unimodal: (6, 6, 5, 5) x_lo,cnt_lo,x_hi,cnt_hi = (Fraction(7, 2), 6, Fraction(9, 2), 7) of 2^4
+NOT unimodal: (6, 6, 5, 4) x_lo,cnt_lo,x_hi,cnt_hi = (Fraction(5, 2), 6, Fraction(7, 2), 7) of 2^4
+NOT unimodal: (6, 6, 5, 3) x_lo,cnt_lo,x_hi,cnt_hi = (Fraction(3, 2), 6, Fraction(5, 2), 7) of 2^4
+c = 1/1 entries<=6 len<=6: 923 lists, 191 not unimodal
+NOT unimodal: (4, 4) x_lo,cnt_lo,x_hi,cnt_hi = (Fraction(7, 4), 2, Fraction(9, 4), 3) of 2^2
+NOT unimodal: (4, 3) x_lo,cnt_lo,x_hi,cnt_hi = (Fraction(3, 4), 2, Fraction(5, 4), 3) of 2^2
+NOT unimodal: (3, 3) x_lo,cnt_lo,x_hi,cnt_hi = (Fraction(5, 4), 2, Fraction(7, 4), 3) of 2^2
+c = 3/2 entries<=4 len<=8: 494 lists, 232 not unimodal
+NOT unimodal: (6, 6) x_lo,cnt_lo,x_hi,cnt_hi = (Fraction(11, 4), 2, Fraction(13, 4), 3) of 2^2
+NOT unimodal: (6, 5) x_lo,cnt_lo,x_hi,cnt_hi = (Fraction(7, 4), 2, Fraction(9, 4), 3) of 2^2
+NOT unimodal: (6, 4) x_lo,cnt_lo,x_hi,cnt_hi = (Fraction(3, 4), 2, Fraction(5, 4), 3) of 2^2
+c = 3/2 entries<=6 len<=6: 923 lists, 589 not unimodal
+NOT unimodal: (4, 3, 3) x_lo,cnt_lo,x_hi,cnt_hi = (Fraction(3, 2), 6, Fraction(5, 2), 7) of 2^3
+NOT unimodal: (4, 3, 2) x_lo,cnt_lo,x_hi,cnt_hi = (Fraction(1, 2), 6, Fraction(3, 2), 7) of 2^3
+NOT unimodal: (3, 2, 2) x_lo,cnt_lo,x_hi,cnt_hi = (Fraction(1, 2), 6, Fraction(3, 2), 7) of 2^3
+c = 2/1 entries<=4 len<=8: 494 lists, 55 not unimodal
+NOT unimodal: (6, 5, 5) x_lo,cnt_lo,x_hi,cnt_hi = (Fraction(7, 2), 6, Fraction(9, 2), 7) of 2^3
+NOT unimodal: (6, 5, 4) x_lo,cnt_lo,x_hi,cnt_hi = (Fraction(5, 2), 6, Fraction(7, 2), 7) of 2^3
+NOT unimodal: (6, 5, 3) x_lo,cnt_lo,x_hi,cnt_hi = (Fraction(3, 2), 6, Fraction(5, 2), 7) of 2^3
+c = 2/1 entries<=6 len<=6: 923 lists, 224 not unimodal
+NOT unimodal: (4, 4, 3, 3) x_lo,cnt_lo,x_hi,cnt_hi = (Fraction(3, 2), 14, Fraction(5, 2), 15) of 2^4
+NOT unimodal: (4, 4, 3, 2) x_lo,cnt_lo,x_hi,cnt_hi = (Fraction(1, 2), 14, Fraction(3, 2), 15) of 2^4
+NOT unimodal: (4, 3, 3, 3) x_lo,cnt_lo,x_hi,cnt_hi = (Fraction(1, 2), 14, Fraction(3, 2), 15) of 2^4
+c = 3/1 entries<=4 len<=8: 494 lists, 43 not unimodal
+NOT unimodal: (6, 6, 5, 5) x_lo,cnt_lo,x_hi,cnt_hi = (Fraction(7, 2), 14, Fraction(9, 2), 15) of 2^4
+NOT unimodal: (6, 6, 5, 4) x_lo,cnt_lo,x_hi,cnt_hi = (Fraction(5, 2), 14, Fraction(7, 2), 15) of 2^4
+NOT unimodal: (6, 6, 5, 3) x_lo,cnt_lo,x_hi,cnt_hi = (Fraction(3, 2), 14, Fraction(5, 2), 15) of 2^4
+c = 3/1 entries<=6 len<=6: 923 lists, 172 not unimodal
+NOT unimodal: (4, 4, 4, 3, 3) x_lo,cnt_lo,x_hi,cnt_hi = (Fraction(3, 2), 30, Fraction(5, 2), 31) of 2^5
+NOT unimodal: (4, 4, 4, 3, 2) x_lo,cnt_lo,x_hi,cnt_hi = (Fraction(1, 2), 30, Fraction(3, 2), 31) of 2^5
+NOT unimodal: (4, 4, 3, 3, 3) x_lo,cnt_lo,x_hi,cnt_hi = (Fraction(1, 2), 30, Fraction(3, 2), 31) of 2^5
+c = 4/1 entries<=4 len<=8: 494 lists, 32 not unimodal
+NOT unimodal: (6, 6, 6, 5, 5) x_lo,cnt_lo,x_hi,cnt_hi = (Fraction(7, 2), 30, Fraction(9, 2), 31) of 2^5
+NOT unimodal: (6, 6, 6, 5, 4) x_lo,cnt_lo,x_hi,cnt_hi = (Fraction(5, 2), 30, Fraction(7, 2), 31) of 2^5
+NOT unimodal: (6, 6, 6, 5, 3) x_lo,cnt_lo,x_hi,cnt_hi = (Fraction(3, 2), 30, Fraction(5, 2), 31) of 2^5
+c = 4/1 entries<=6 len<=6: 923 lists, 95 not unimodal

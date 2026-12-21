@@ -50,3 +50,17 @@ Region: N ≥ 4 unless stated, σ₃ := a₁ + a₂ + a₃ ≥ √2, u := σ₃ 
 - **B8 (N = 4).** In the region, c₀ > 0 iff u ≤ a₄, and then tail = 1/16.
 - **O1 (director's remark; no boundary patterns at equality).** Let a be a real vector with at least 3 coordinates and Pr(a·ε > √2‖a‖) = 1/8. Then no sign vector ε has a·ε = √2‖a‖. Consequently the set of equality vectors is open, the set of sign vectors in the tail is locally constant on it, and at an equality vector with c₀ > 0 all central patterns satisfy |R| < h strictly. (Allowed: C-FINAL.)
 - **O2 (director's remark; inclusive form).** For a real unit vector a let B(a) = {ε : a·ε = √2}. If √2·a ∉ conv B(a) (in particular if B(a) = ∅), then Pr(a·ε ≥ √2) ≤ 1/8. More generally, for any B′ ⊆ B(a) with √2·a ∉ conv B′: Pr(a·ε > √2) + |B′|·2^(−N) ≤ 1/8. Examples to check exactly: (4,1,1) (B is one pattern; inclusive tail 1/8); (1,1) (inclusive 1/4; √2a ∈ conv B); (2,1,1,1,1) (inclusive 5/32; in the hull); eight equal weights (37/256; in the hull). (Allowed: C-FINAL.)
+
+---
+
+# Part 3 (added 23:19Z): statements for reviewer EC (cone lemmas of the second pass). Statements only.
+
+Notation. For x ∈ R^N and a sign vector ε: φ_ε(x) = x·ε − √2‖x‖; S(x) = {ε : φ_ε(x) > 0} (the tail set); an *equality vector* has |S(x)| = 2^(N−3). For a set P of sign vectors, D_P = {x : φ_ε(x) > 0 for all ε ∈ P}. For a pair p ≠ q: F_pq = {ε : ε_p = ε_q = +}; for x with x_p, x_q ≥ 0: h_pq = √2‖x‖ − x_p − x_q, Z_pq = Σ_{i∉{p,q}} x_iε_i, c₀^pq(x) = Pr(|Z_pq| ≤ h_pq). (For a sorted nonnegative vector, c₀ = c₀^12.) Known and usable: C-FINAL (|S(x)| ≤ 2^(N−3) for every x); the identity C-0013; statements O1, O2 of Part 2.
+
+- **C1 (cone).** If a is an equality vector and P = S(a), then D_P is an open convex cone containing a, and S(x) = P for every x ∈ D_P.
+- **C2 (pair identity).** Let x be an equality vector and p, q a pair with x_p, x_q ≥ 0. Then c₀^pq(x) = 0 ⇔ S(x) ⊆ F_pq.
+- **C3 (transfer).** Let a be a sorted, strictly positive equality vector with N ≥ 4 and P = S(a). If some x ∈ D_P has c₀^pq(x) = 0 for some pair (after flipping signs of coordinates so that x_p, x_q ≥ 0), then c₀(a) = 0 for the top pair (1,2).
+- **C4 (consequences; conditional).** Assume the equality criterion (tail = 1/8 ⇒ c₀ = 0 for the top pair) for all vectors with at most N−1 nonzero coordinates. Let a be a sorted positive equality vector with N nonzero coordinates and c₀(a) > 0, P = S(a). Then: (i) c₀^pq(x) > 0 for every x ∈ D_P and every pair; (iii) D_P misses every coordinate hyperplane {x_k = 0}; (iv) P is not invariant under negating coordinate k, for any k; (v) if P is invariant under exchanging coordinates i and j then D_P contains a point with x_i = x_j.
+- **C5 (ray).** Let x_p, x_q ≥ 0 with the other coordinates not all zero, x_t = x + t(e_p + e_q), t > 0. Then φ_ε(x_t) is strictly increasing in t if ε ∈ F_pq and strictly decreasing otherwise. For a sorted positive x and (p,q) = (1,2), the window h_t = √2‖x_t‖ − (x_t)_1 − (x_t)_2 is strictly decreasing in t.
+- **C6 (any head).** In the stopping lemma (memos/audit_N2.md Stage 1) and in the defect identity B2 of Part 2, the head {1,2,3} may be replaced by {1,2,k} for any k ≥ 3 with a₁ + a₂ + a_k ≥ √2, the remaining residual coordinates being exposed in decreasing order; the central mass c₀ in the identity is unchanged.
+- **C7 (dual form; director's remark).** For a set P of sign vectors: D_P ≠ ∅ ⇔ dist(0, conv P) > √2. Hence C-FINAL is equivalent to: every set of more than 2^(N−3) sign vectors in {−1,1}^N has a convex combination of Euclidean norm at most √2.

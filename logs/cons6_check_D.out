@@ -1,0 +1,5 @@
+[S2wide] eq lines=3407734 criterion(h>0 and h<dist(0,suppR)) failures=0 d0 classes={'d0=1': 492369, 'd0>=2': 2915365}
+[S2wide] sample re-verified =1/8: poly(full vector) 300, enum(full, n<=16) 100
+[S2wide] max k (ones) among d0>=2 equalities, by largest residual weight c: [(4, 0), (5, 1), (6, 2), (7, 3), (8, 4), (9, 5), (10, 6), (11, 7), (12, 8), (13, 9), (14, 10), (15, 11), (16, 12), (17, 13), (18, 14), (19, 15), (20, 16), (21, 17), (22, 18), (23, 19), (24, 20), (25, 20)]
+[S2wide] max k among d0=1 (parity) equalities: 40
+[S2wide] near-miss lines re-verified by poly(full vector): 13

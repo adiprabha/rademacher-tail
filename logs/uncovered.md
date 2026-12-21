@@ -68,3 +68,8 @@ Status as of Phase 0 (2026-12-21). Nothing below is evidence for or against the 
 ## auditor X blind rederivation of (A) (memos/rederive_A.md), 2026-12-21
 - Blind coverage: k<=143 exact enumeration (src/rdA_fin.py), k>=400 cell certificate + lemmas (src/rdA_cert.py, eps0=1/20).
 - NOT covered blind: 261 <= k <= 399 except k=300,399 (exact enumeration done k<=260). Stage 2 relies on the external argument there.
+
+## constructions worker, Phase 5 Task 4d (cons6), 2026-12-21 — src/cons6_search.py, src/cons6_check.py, memos/constructions_4d.md
+- Exhaustively covered (integer weights only, exact): S1 (a,b;c^3,1^k) and S3 j=2,4,5 (a,b;c^j,1^k): 2<=c<=25, c<=b<=a<=60, a-12<=b, plus b=a<=150, k<=40. S2 (a,b;c,d,1^k): 2<=d<=c<=25, c<=b<=a<=100, a-40<=b, plus b=a<=150, k<=40. S3 (a,b;c,c,d,1^k): 2<=c,d<=25, max(c,d)<=b<=a<=60, a-12<=b, b=a<=150, k<=40. (a,b;c,c,c,d): same a,b box, 2<=c<=25, 1<=d<=25. GEN: any multiset of <=5 weights in 2..10 plus 1^k (k<=10), max<=b<=a<=40 (all b).
+- NOT covered: a > 60 with b < a (a > 100 for S2) except b = a <= 150; b < a-12 (S1/S3); c,d > 25; k > 40; residuals with two distinct non-one weights plus a repeated block beyond c,c,d / c,c,c,d; non-integer (real) weights except via scaling; weights with 2..k mixed blocks of 2s, 3s etc. beyond GEN's 5-weight / entries<=10 box.
+- logs/cons6_eq_S2wide.txt.gz (65 MB) deleted after checking (logs/cons6_check_D.out); regenerate with `python3 -m src.cons6_search S2 100 40 150 25 40` (~60 s).

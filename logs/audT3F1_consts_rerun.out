@@ -33,3 +33,71 @@ ok   C_0(3/2,7/2) bound e^(-21/16)(1+7/2+(3/2)(7/2)(7/6)) <= 3 [2.859679955, 2.8
 ok   C_1(3/2,7/2) bound e^(-21/16)(1+7/2+(3/2)(7/2)(9/5)) <= 31/8 [3.754591565, 3.754591565]
 ok   monotonicity brackets at v>=7/2: 5/8-3v/8<0 and 3/2-(9/16)v<0 
 ok   direct: sup_{v>=7/2} C_0(3/2,v) <= 3 (grid step 1/8 to 40 + tail) sup enclosure upper 2.295723148 ; tail [0.000031837, 0.000031837]
+ok   direct: sup_{v>=7/2} C_1(3/2,v) <= 31/8 (grid step 1/8 to 40 + tail) sup enclosure upper 3.154885583 ; tail [0.000031837, 0.000031837]
+== I_eta(i/2) table (lines 2359-2380) ==
+ok   I_0(0): true <= doc trapezoid bound <= table 13/2 true [6.384797675, 6.393316416] trap [6.448104763, 6.448104763] table 6.500000000
+ok      same via document's Taylor enclosure (exact rational) 6.448104763
+ok   I_0(1/2): true <= doc trapezoid bound <= table 41/10 true [4.055890850, 4.064426894] trap [4.079118196, 4.079118196] table 4.100000000
+ok      same via document's Taylor enclosure (exact rational) 4.079118196
+ok   I_0(1): true <= doc trapezoid bound <= table 29/10 true [2.817612650, 2.825136311] trap [2.841983765, 2.841983765] table 2.900000000
+ok      same via document's Taylor enclosure (exact rational) 2.841983765
+ok   I_0(3/2): true <= doc trapezoid bound <= table 11/5 true [2.115176138, 2.121668087] trap [2.146538137, 2.146538137] table 2.200000000
+ok      same via document's Taylor enclosure (exact rational) 2.146538137
+ok   I_0(2): true <= doc trapezoid bound <= table 9/5 true [1.688834263, 1.694498256] trap [1.725860434, 1.725860434] table 1.800000000
+ok      same via document's Taylor enclosure (exact rational) 1.725860434
+ok   I_0(5/2): true <= doc trapezoid bound <= table 3/2 true [1.412451932, 1.417492138] trap [1.453380114, 1.453380114] table 1.500000000
+ok      same via document's Taylor enclosure (exact rational) 1.453380114
+ok   I_0(3): true <= doc trapezoid bound <= table 13/10 true [1.222182799, 1.226756962] trap [1.265905987, 1.265905987] table 1.300000000
+ok      same via document's Taylor enclosure (exact rational) 1.265905987
+ok   I_0(7/2): true <= doc trapezoid bound <= table 6/5 true [1.084202217, 1.088423398] trap [1.130148482, 1.130148482] table 1.200000000
+ok      same via document's Taylor enclosure (exact rational) 1.130148482
+ok   I_1(0): true <= doc trapezoid bound <= table 28 true [26.763358797, 26.834822998] trap [27.784358014, 27.784358014] table 28.000000000
+ok      same via document's Taylor enclosure (exact rational) 27.784358014
+ok   I_1(1/2): true <= doc trapezoid bound <= table 151/10 true [14.742951493, 14.796275285] trap [15.041400840, 15.041400840] table 15.100000000
+ok      same via document's Taylor enclosure (exact rational) 15.041400840
+ok   I_1(1): true <= doc trapezoid bound <= table 9 true [8.820146536, 8.858771495] trap [8.944323858, 8.944323858] table 9.000000000
+ok      same via document's Taylor enclosure (exact rational) 8.944323858
+ok   I_1(3/2): true <= doc trapezoid bound <= table 59/10 true [5.744268717, 5.772689498] trap [5.834895612, 5.834895612] table 5.900000000
+ok      same via document's Taylor enclosure (exact rational) 5.834895612
+ok   I_1(2): true <= doc trapezoid bound <= table 21/5 true [4.049343686, 4.070997879] trap [4.136299670, 4.136299670] table 4.200000000
+ok      same via document's Taylor enclosure (exact rational) 4.136299670
+ok   I_1(5/2): true <= doc trapezoid bound <= table 16/5 true [3.054475554, 3.071654687] trap [3.141431846, 3.141431846] table 3.200000000
+ok      same via document's Taylor enclosure (exact rational) 3.141431846
+ok   I_1(3): true <= doc trapezoid bound <= table 13/5 true [2.432380355, 2.446543670] trap [2.518599560, 2.518599560] table 2.600000000
+ok      same via document's Taylor enclosure (exact rational) 2.518599560
+ok   I_1(7/2): true <= doc trapezoid bound <= table 11/5 true [2.019489540, 2.031559257] trap [2.104375968, 2.104375968] table 2.200000000
+ok      same via document's Taylor enclosure (exact rational) 2.104375968
+ok   exact closed forms: I_0(0)=e^2-1<=13/2, I_1(0)=(e^4-1)/2<=28 [6.389056099, 6.389056099] [26.799075017, 26.799075017]
+== Bernstein coefficients (lines 2382-2396) ==
+ok   max Bernstein coefficient, eta=0: 87/10 <= stated 9 attained on interval i=6
+ok   max Bernstein coefficient, eta=1: 61/5 <= stated 61/5 attained on interval i=6
+ok   direct: sup_{0<=v<=7/2} C_0(2,v) <= 9 (grid 140, monotone bound) sup upper enclosure 8.350958521
+     true C_0(2,7/2) in [8.294707761, 8.309481893]
+ok   direct: sup_{0<=v<=7/2} C_1(2,v) <= 61/5 (grid 140, monotone bound) sup upper enclosure 11.729851006
+     true C_1(2,7/2) in [11.568213390, 11.610457400]
+== final brackets (lines 2410-2431) ==
+ok   1+e^-4 <= 55/54  (e^4 >= 54) [54.598150033, 54.598150033]
+ok   1+e^-1 <= 11/8   (e >= 8/3) [2.718281828, 2.718281828]
+ok   e^-6 <= 1/400    (n=3,D=2 and n=4,D=3/2) [403.428793493, 403.428793493]
+ok   1+e^-3 <= 21/20  (e^3 >= 20) [20.085536923, 20.085536923]
+ok   1+e^-3/4 <= 3/2  (e^(3/4) >= 2) [2.117000017, 2.117000017]
+ok   e^-9/2 <= 1/80   (n=3,D=3/2) [90.017131301, 90.017131301]
+ok   e^-8 <= 1/2000   (n=4,D=2) [2980.957987042, 2980.957987042]
+ok   n=3,D=2: rational bound < 6 and prefactor 2C matches table value 37558757/6298560 = 5.963070448
+ok   n=3,D=3/2: rational bound < 6 and prefactor 2C matches table value 15218011/2560000 = 5.944535547
+ok   n=4,D=2: rational bound < 6 and prefactor 2C matches table value 14850937/2519424 = 5.894576300
+ok   n=4,D=3/2: rational bound < 6 and prefactor 2C matches table value 190649243/32000000 = 5.957788844
+ok   direct (28) bracket n=3 D=2 with table C=61/5 < B_n=6 [5.931583087, 5.931583087]
+ok   direct (28) bracket n=3 D=3/2 with table C=31/8 < B_n=6 [5.890203862, 5.890203862]
+ok   direct (28) bracket n=4 D=2 with table C=9 < B_n=6 [5.860517318, 5.860517318]
+ok   direct (28) bracket n=4 D=3/2 with table C=3 < B_n=6 [5.913180446, 5.913180446]
+ok   G_n dominates: 2C<=122/5 for all four table constants 
+ok   G_n dominates: 55/54 <= 21/20 and 11/8 <= 3/2 
+ok   G_n dominates: e^(-nD) <= 1/1000 for n>=5, D in {3/2,2}  (e^(15/2) >= 1000) [1808.042414456, 1808.042414456]
+ok   G_5 < G_6 < 20 G_5=14.143046458 G_6=16.480198781
+ok   G_(n+2) < 2 G_n for all n>=0: Bc(2-r^2) > -A 32.870399000 > 32.600000000
+ok   G_(n+2) < 2 G_n and G_n < B_n numerically for 5<=n<=300 
+ok   direct (28) bracket < B_n for 5<=n<=60, both rows largest bracket/B_n ~0.3586 at n=5 D=2
+== document's Taylor enclosure (lines 2398-2408) ==
+ok   sum_{i<=20} t^i/i! <= e^t <= sum + t^21/(21!(1-t/22)) on t=k/8, 0<=t<=8 (vs own interval exp) 
+RESULT failed checks: 0 []

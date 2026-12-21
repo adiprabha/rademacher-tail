@@ -1,0 +1,8 @@
+# Phase plan
+
+Phase 0 (this session): scaffolding, fixtures pass, commit, RESTART.md.
+Phase 1: referee literature pass + blind memos from probability, geometry, analysis, duality, constructions (hints sealed). Each memo to memos/<role>.md. Director reads files only.
+Phase 2: release hints. Auditor rederives Reduction E and the Q ≥ rL lemma from statements alone. Implement computation (3). Separate E from S; log worst instances.
+Phase 3: pick two distinct proof routes + one cheap disproof search; implement (4); file claims with status.
+Phase 4+: continue only for a structural gain, credible obstruction, or exact witness. Freeze claim; independent replay by a fresh auditor; statement-only packet for an outside referee.
+Each later session starts with: "Read RESTART.md, PHASES.md and CLAUDE.md, then run Phase N."

@@ -1,0 +1,6 @@
+POINT FAKE (x, mu) = (2, 3/4), law of |R'|: [('251/1000', '824826677641/1496693698500'), ('1751/1000', '666586245359/1496693698500'), ('13/4', '3517/996799')]
+ masses>=0, sum 1, E s^2 = q exactly: True | E s^4 = 4.582489450727157 in [ 4.58203125 , 6.19921875 ]: True
+ Hoeffding at every atom (float, margin 0.1%): True
+ T1 Pr(|R|<=sqrt x) = 4835573279/6249243000 >= 1/2: True | T2 Pr(|R'|<=sqrt q) = 824826677641/1496693698500 >= 1/2: True
+ Lemma R (bound mu) over all windows with endpoints in the critical set (atoms, atoms-2mu, -atoms, +-1/D): max(far-near) = 0
+ E g(|R|) = 172969121359/997795799000 = 0.17335122229653724

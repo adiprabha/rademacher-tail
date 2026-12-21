@@ -1,0 +1,11 @@
+T1 lemma checks: 14670
+  ZB (G-self lemma) min gap: 2.865e-02  at (('len', 801, 1), -19, False)
+  BE (Tyurin) min gap: 5.720e-03 at (('len', 800, 1), 0, False) ; max |P-Phi|/L3' seen = 0.3988
+T2 chain checks: {'checks': 2421, 'in_kappa_be': 1996, 'in_kappa_s': 1238}
+  min (S slack - BE predicted LB) = 1.0945e-01 at len=1200 max=1 h=1200/67 mu=0.0558 z=1.9341 LB=0.1834 slack=0.2929
+  min (S slack - self predicted LB) = 1.9010e-01 at len=1201 max=1 h=1201/110 mu=0.0916 z=3.1741 LB=0.0347 slack=0.2248
+  min S slack inside kappa_BE region: 0.1767 at len=600 max=1 h=47/2 mu=0.0426 z=1.0423
+T3 (10^4 random z, NUMERICAL decimal-100): min(Gam_true - Gam_cert) = 7.405e-07 at z=5.13281
+  min Gam_BE(z,kappa) - 8*0.5606*kappa/z = 7.116e-05 at z=5.25702 kappa=0.17676
+  min Gam_s(z,kappa) - K_S*kappa/z      = 1.000e-04 at z=4.15256 kappa=0.10840
+ALL TESTS PASSED

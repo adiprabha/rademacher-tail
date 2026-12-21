@@ -1,0 +1,12 @@
+sum masses 1 all >= 0 True
+q 23/16 E s^2 23/16 == q True
+F+ E s^4 <= 3q^2: True | F- E s^4 >= 3q^2 - 2mu^2 q: True 4.58203125 4.582489450727157 6.19921875
+  HO at v=251/1000: Pr(s>=v)=1.000000 <= 2exp lower bound 1.956650: True
+  HO at v=1751/1000: Pr(s>=v)=0.448901 <= 2exp lower bound 0.688467: True
+  HO at v=13/4: Pr(s>=v)=0.003528 <= 2exp lower bound 0.050754: True
+Hoeffding exact at all v: True
+cuts A,B,C 5/2 5/2 4 | E g(|R|) = 172969121359/997795799000 0.17335122229653724 == memo value True
+T1 Pr(|R|<=sqrt x) = 4835573279/6249243000 0.773785445533163 True | T2 Pr(|R'|<=sqrt q) = 824826677641/1496693698500 0.5510991851356418 True
+Lemma R' faces checked 1102 max(far - near) = 0 -> satisfied: True
+signed masses dyadic: [False, False, False, False, False, False]
+P(R' = max) = 3517/1993598 0.0017641470346579401 >= 1/32 ? False

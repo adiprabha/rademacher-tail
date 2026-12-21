@@ -1,0 +1,17 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/user/rademacher-tail/src/r4G1a_check.py", line 637, in <module>
+    main()
+    ~~~~^^
+  File "/home/user/rademacher-tail/src/r4G1a_check.py", line 633, in main
+    sys.exit(fn(path, *args))
+             ~~^^^^^^^^^^^^^
+  File "/home/user/rademacher-tail/src/r4G1a_check.py", line 361, in cmd_quad
+    assert H[i] <= t * (2 * i * i - B), (n.id, i, H[i], t, B)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: (4976, 6, -200000000, 5128206, 125)
+
+real	0m2.512s
+user	0m1.603s
+sys	0m0.121s

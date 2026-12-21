@@ -1,0 +1,75 @@
+r4G2a_mut n2 seed 61 count 60
+baseline ext ('ACCEPT', 28800) own ('ACCEPT', (16, 28800))
+row 15 G[5] += -2                                  ext REJECT | own REJECT
+row 10 G[18] += -5                                 ext ACCEPT | own ACCEPT
+row 0 G[7] += -5                                   ext REJECT | own REJECT
+row 11 G[2] += 20                                  ext REJECT | own REJECT
+row 14 G[5] += 2                                   ext REJECT | own REJECT
+row 10 G[40] += 1                                  ext REJECT | own REJECT
+row 2 G[11] += -5                                  ext ACCEPT | own ACCEPT
+row 0 G[6] += 2                                    ext REJECT | own REJECT
+row 4 G[51] += 5                                   ext REJECT | own REJECT
+row 9 G[11] += -5                                  ext REJECT | own REJECT
+row 14 G[5] += -5                                  ext REJECT | own REJECT
+row 5 G[78] += 5                                   ext REJECT | own REJECT
+row 13 G[6] += -2                                  ext REJECT | own REJECT
+row 4 G[23] += 1                                   ext ACCEPT | own ACCEPT
+row 11 G[15] += 1                                  ext ACCEPT | own ACCEPT
+row 12 G[2] += 5                                   ext ACCEPT | own ACCEPT
+row 0 G[6] += 2                                    ext REJECT | own REJECT
+row 3 G[14] += -5                                  ext REJECT | own REJECT
+row 2 G[25] += -2                                  ext REJECT | own REJECT
+row 3 G[19] += -5                                  ext REJECT | own REJECT
+row 10 G[2] += -20                                 ext REJECT | own REJECT
+row 8 G[54] += 20                                  ext REJECT | own REJECT
+row 6 G[4] += -1                                   ext ACCEPT | own ACCEPT
+row 12 G[15] += -1                                 ext ACCEPT | own ACCEPT
+row 9 G[10] += -20                                 ext REJECT | own REJECT
+row 13 G[0] += -5                                  ext REJECT | own REJECT
+row 6 G[23] += -5                                  ext REJECT | own REJECT
+row 5 G[64] += -20                                 ext ACCEPT | own ACCEPT
+row 14 G[1] += -1                                  ext REJECT | own REJECT
+row 6 G[25] += 2                                   ext REJECT | own REJECT
+row 3 G[19] += 1                                   ext REJECT | own REJECT
+row 12 G[7] += -2                                  ext REJECT | own REJECT
+row 8 G[72] += -20                                 ext REJECT | own REJECT
+row 13 G[5] += -20                                 ext REJECT | own REJECT
+row 2 G[16] += -2                                  ext ACCEPT | own ACCEPT
+row 5 G[13] += 2                                   ext ACCEPT | own ACCEPT
+row 12 G[14] += 2                                  ext ACCEPT | own ACCEPT
+row 10 G[9] += 5                                   ext REJECT | own REJECT
+row 2 G[38] += 2                                   ext REJECT | own REJECT
+row 4 G[47] += -1                                  ext REJECT | own REJECT
+row 4 G[21] += -20                                 ext REJECT | own REJECT
+row 2 G[27] += 5                                   ext REJECT | own REJECT
+row 13 G[3] += 20                                  ext REJECT | own REJECT
+row 14 G[10] += 20                                 ext REJECT | own REJECT
+row 2 G[3] += 2                                    ext ACCEPT | own ACCEPT
+row 10 G[31] += -2                                 ext REJECT | own REJECT
+row 4 G[87] += 1                                   ext ACCEPT | own ACCEPT
+row 1 G[15] += -5                                  ext REJECT | own REJECT
+row 14 G[5] += 5                                   ext REJECT | own REJECT
+row 15 G[22] += 5                                  ext REJECT | own REJECT
+row 4 G[71] += 5                                   ext REJECT | own REJECT
+row 4 G[80] += -5                                  ext REJECT | own REJECT
+row 9 G[2] += 2                                    ext ACCEPT | own ACCEPT
+row 8 G[74] += 20                                  ext REJECT | own REJECT
+row 3 G[4] += 2                                    ext ACCEPT | own ACCEPT
+row 15 G[22] += 5                                  ext REJECT | own REJECT
+row 14 G[1] += -5                                  ext REJECT | own REJECT
+row 3 G[19] += 20                                  ext REJECT | own REJECT
+row 15 G[8] += -2                                  ext REJECT | own REJECT
+row 6 G[11] += -20                                 ext REJECT | own REJECT
+row 0 header u+1 (overlap with next box)           ext REJECT | own REJECT
+row 3 header u+1                                   ext REJECT | own REJECT
+row 15 header u+1 (beyond 10)                      ext REJECT | own ACCEPT   <-- DISAGREE (coverage | (16, 28800))
+row 5 header l-1 (overlap)                         ext REJECT | own REJECT
+row 5 header l+1 (gap)                             ext REJECT | own REJECT
+row 0 header B+1                                   ext REJECT | own REJECT
+row 0 header B-1                                   ext ACCEPT | own ACCEPT
+row 7 header B+100                                 ext REJECT | own REJECT
+row 13 header J+1                                  ext REJECT | own REJECT
+row 9 header u-1 (gap)                             ext REJECT | own REJECT
+n2 mutations 70 agree 69 disagree 1 rejected by both 53
+n2 exhaustive +-1 on every G entry: mutations 1270 disagreements 0 rejected by both 617 accepted by both 653
+RESULT SEE DISAGREEMENTS ABOVE

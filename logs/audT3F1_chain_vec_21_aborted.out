@@ -1,0 +1,6 @@
+FAIL [2792, 2312, 680, 640, 560, 560, 560, 440] ['integrated (23): F(D) e^{-vD^2/2} <= F(0) + v p_x J  (D=2) ']
+FAIL [131, 80, 33, 32, 31, 23] ['integrated (23): F(D) e^{-vD^2/2} <= F(0) + v p_x J  (D=2) ']
+vec seed=21 admissible instances=500 (v>=10: 80, n>=3: 442) links checked=11966 failed instances=2
+instances with nonzero tails=222 ; with centre=0 (then tails=0, chain 0<=0)=20 ; with analytic links (23)/(24)=500
+float diagnostics: max tails/centre=(0.3333333333333333, [2447, 1487, 960, 960, 960, 600, 600]) ; max (25) lhs/rhs=0.0108 ; max (23) lhs/rhs=0.9500 ; max (27) lhs/rhs=0.5000 ; wall=119.8s
+RESULT failures=2

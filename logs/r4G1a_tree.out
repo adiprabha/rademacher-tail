@@ -1,0 +1,11 @@
+nodes 175834
+T1 roots: 2652 start boxes = [64,2560]/W in steps of 16 x ([0,256]/W in steps of 16 + ray): tile OK
+T2-T6 statuses {'P': 393, 'A': 144704, 'C': 3087, 'S': 16438, 'B': 11212}; max depth 8; min raw upper end of a peeled interval 17;
+   cap validity checks 175441 (cap >= min(1, b_max, earlier upper ends) or cap^2 >= W^2 U*): all OK
+   peel nodes with a smaller-cap certificate: 16438; with t = 0 (intervals down to 0): 0
+   every pruned box is empty by my own exact criteria; every bisection/peel covers its parent (closed, shared ends)
+TREE OK
+
+real	0m14.932s
+user	0m6.815s
+sys	0m0.168s

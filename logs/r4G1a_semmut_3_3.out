@@ -1,0 +1,2 @@
+MUTATED CAPS IN CHECKER: {3: 3, 4: 9, 6: 42, 8: 112}
+SEMANTIC VIOLATION node 341 m 3 box (304, 320) (0, 16) [(89, 97), (89, 97), (89, 97)] J,N 16 96 excess 100000000 at (2560, 102, [712, 712, 712], 25, 12)

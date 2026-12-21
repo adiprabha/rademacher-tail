@@ -1,0 +1,6 @@
+seed 12 configs 300 kmax 12
+stats: {'cellpts': 91662, 'EHmax': '-1/8', 'Spairs': 233078, 'pl': 388, 'leaves': 464, 'cf': 7, 'dq': 76, 'dl': 379, 'pes': 9, 'ray': 259, 'pad': 0}
+max E H(X)/C over leaves (must be <= 0): -0.125
+failures: 0
+SEMANTIC TEST PASSED
+Mon Dec 21 20:57:32 UTC 2026

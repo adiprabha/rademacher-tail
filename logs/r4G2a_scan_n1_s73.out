@@ -1,0 +1,4 @@
+r4G2a_scan n1 seed 73 nrandom 4000
+n1 reduced claim: sums 5866 values of l tested 294132 violations 0; E H = 0 at 5866 points, of which with positive tail mass: 0
+   smallest ratio central/tails (tails > 0) = 3/2 (1.5000) at q=4 steps [3, 3, 3] (n=3) l=1/32 v=27/16 central=3/8 tails=1/4
+RESULT PASS

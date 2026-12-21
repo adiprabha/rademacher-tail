@@ -1,0 +1,26 @@
+script src/ext_round4/conditional_extension.py entries 246 certified leaves 120 skipped (no vector) leaves 8
+coverage by exact measure: rectangle [7/20,2]x[0,1] and line [7/20,2] fully tiled by leaves
+line leaves: 8  rectangle leaves: 112
+distinct c: ['31/100', '8/25', '33/100', '17/50', '347/1000']
+  c=31/100 rows=211  (row,j) cells: {'single': 1992, 'highfb': 1158}  [3s]
+  c=8/25 rows=246  (row,j) cells: {'single': 2389, 'highfb': 1286}  [6s]
+  c=33/100 rows=252  (row,j) cells: {'single': 2443, 'highfb': 1322}  [9s]
+  c=17/50 rows=281  (row,j) cells: {'single': 2806, 'highfb': 1394}  [12s]
+  c=347/1000 rows=281  (row,j) cells: {'single': 2589, 'highfb': 1611}  [15s]
+  ok region #0 s[47/40,2] r[1,1] LINE c=347/1000  min(P-step) at cut endpoints=4.716e-01  bound=1-9.625e-03  alias=3.51e-04  worst row=(12, 0)
+  ok region #10 s[521/640,277/320] r[1/4,3/8] c=33/100  min(P-step) at cut endpoints=5.015e-02  bound=1-1.023e-03  alias=5.63e-08  worst row=(13, 8)
+  ok region #20 s[2381/2560,9557/10240] r[0,1/128] c=31/100  min(P-step) at cut endpoints=6.481e-04  bound=1-1.326e-05  alias=1.06e-08  worst row=(11, 0)
+  ok region #30 s[1141/1280,587/640] r[1/32,1/16] c=33/100  min(P-step) at cut endpoints=1.887e-03  bound=1-3.854e-05  alias=1.34e-08  worst row=(14, 20)
+  ok region #40 s[1141/1280,4597/5120] r[0,1/64] c=17/50  min(P-step) at cut endpoints=7.722e-04  bound=1-1.578e-05  alias=1.76e-08  worst row=(9, 10)
+  ok region #50 s[277/320,2249/2560] r[1/64,1/32] c=347/1000  min(P-step) at cut endpoints=6.974e-03  bound=1-1.424e-04  alias=2.37e-08  worst row=(9, 15)
+  ok region #60 s[61/80,521/640] r[0,1/8] c=347/1000  min(P-step) at cut endpoints=3.015e-03  bound=1-6.156e-05  alias=6.82e-08  worst row=('first', None)
+  ok region #70 s[211/320,91/128] r[5/8,3/4] c=347/1000  min(P-step) at cut endpoints=2.951e-02  bound=1-6.024e-04  alias=2.08e-06  worst row=('first', None)
+  ok region #80 s[29/64,323/640] r[3/4,7/8] c=347/1000  min(P-step) at cut endpoints=5.740e-02  bound=1-1.172e-03  alias=1.76e-04  worst row=(9, 0)
+  ok region #90 s[943/1280,61/80] r[7/16,1/2] c=347/1000  min(P-step) at cut endpoints=1.959e-02  bound=1-3.997e-04  alias=3.98e-07  worst row=(13, 18)
+  ok region #100 s[91/128,61/80] r[1/8,1/4] c=347/1000  min(P-step) at cut endpoints=4.275e-02  bound=1-8.726e-04  alias=1.90e-07  worst row=('first', None)
+  ok region #110 s[29/64,89/160] r[1/4,1/2] c=347/1000  min(P-step) at cut endpoints=1.801e-02  bound=1-3.676e-04  alias=3.22e-05  worst row=(9, 0)
+regions re-verified: 120 of 120
+largest own upper bound: 9999952505634707020250383675571838287703/10000000000000000000000000000000000000000 = 1 - 4.749437e-06  at region ['2249/2560', '4531/5120', '0', '1/64'] c=347/1000 row=(11, 0)
+skipped leaves all satisfy the text's emptiness criterion (c-bound <= 3/10)
+wall 20.0s
+RESULT ALL 120 REGIONS OK (own Sturm test of P >= step, own enclosures, bound <= 1)

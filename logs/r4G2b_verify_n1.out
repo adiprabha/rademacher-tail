@@ -1,0 +1,2 @@
+n1 own verifier: rows 84, corner comparisons 1034734, coverage of [0,10]x[0,1] by closed rectangles OK (22x13 compressed boxes)
+  D_i(text) equals the exact infimum of J on every cell: True; rows with some cutoff >= M: 82

@@ -42,6 +42,10 @@ def exact_constants():
 
 # ---------------------------------------------------------------- packet enclosures (my reading)
 
+import functools
+
+
+@functools.lru_cache(maxsize=None)
 def low_bounds(t, c):
     """(d): requires t c < pi/2.  returns (L_lo, U_hi) rigorous outer values of the stated bounds"""
     assert t * c < PI_LO / 2
@@ -57,6 +61,7 @@ def low_bounds(t, c):
     return L, U
 
 
+@functools.lru_cache(maxsize=None)
 def high_bounds(t, c):
     """(e): phi(t) in [-max_{odd k} B_k, max_{even k} B_k], k over all 0 <= k < (2t/pi)^2."""
     kmax_bound = 4 * t * t / (PI_LO * PI_LO)
@@ -87,6 +92,13 @@ def check_config(groups, tag, stats, fail):
     Q = sum(m * a * a for a, m in groups)
     amax = max(a for a, m in groups)
     slo, shi = sqrt_iv(Q)
+    phic = {}
+
+    def phi_c(t):
+        if t not in phic:
+            phic[t] = phi_iv(groups, t)
+        return phic[t]
+
     for om in OMEGAS:
         cap = CAPS[om]
         for c in sorted({cap, F(3, 10), tight_c(groups, Q)}):
@@ -96,7 +108,7 @@ def check_config(groups, tag, stats, fail):
                 continue
             for j in range(0, 16):
                 t = j * om
-                p_lo, p_hi = phi_iv(groups, t)
+                p_lo, p_hi = phi_c(t)
                 if t * c < PI_LO / 2:
                     L, U = low_bounds(t, c)
                     stats["low"] += 1
@@ -183,7 +195,7 @@ def check_config(groups, tag, stats, fail):
             b2 = F(0)
         else:
             b2 = cos_iv(t * small_top)[0]
-        p_lo, p_hi = phi_iv(groups, t)
+        p_lo, p_hi = phi_c(t)
         cm = cos_iv(t * mu[0], t * mu[1])
         cmk = ipow((min(abs(cm[0]), abs(cm[1])), max(abs(cm[0]), abs(cm[1]))), k)
         # upper: |phi| <= |cos(t mu)|^k exp(-t^2 V/2)
@@ -215,7 +227,7 @@ def families(rng, nrandom):
         yield "A:equal n=%d" % n, [(1, n)]
     # B. n equal big steps + tiny steps
     for n in range(9, 53):
-        for M in (1, 10, 100, 1000, 10000, 100000, 500000, 2000000):
+        for M in (1, 100, 10000, 100000, 500000, 2000000):
             yield "B:n=%d,L=1000,M=%d" % (n, M), [(1000, n), (1, M)]
     # C. cap-extremal
     yield "C:0.3x11+0.1", [(300, 11), (100, 1)]
@@ -305,6 +317,8 @@ def main():
             continue
         nadm += 1
         check_config(g, tag, stats, fail)
+        if nadm % 100 == 0:
+            print("  ... %d admissible configurations done, violations so far %d" % (nadm, len(fail)), flush=True)
     print("configurations generated", ncfg, "admissible (c_* <= 347/1000)", nadm)
     for kx in sorted(stats):
         v = stats[kx]

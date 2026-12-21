@@ -1,0 +1,14 @@
+== random quasi-real, seed 32, trials 12000, scale M=7
+grid points checked: 8151597
+hypothesis cases by class: {'n=0_v>=10': 55393, 'n=1_v>=10': 104497, 'n=2_v>=10': 110425, 'n>=3_v<10': 3828751, 'n>=3_v>=10': 289523}
+equality with positive sides: {'n=0_v>=10': 0, 'n=1_v>=10': 0, 'n=2_v>=10': 0, 'n>=3_v<10': 0, 'n>=3_v>=10': 0}
+equality 0=0: {'n=0_v>=10': 0, 'n=1_v>=10': 0, 'n=2_v>=10': 0, 'n>=3_v<10': 103396, 'n>=3_v>=10': 0}
+cases with v == 10 exactly (hyp): 41
+cases with some residual weight == h exactly (hyp): 8048
+worst tails/centre in class n=0_v>=10: 25681/4123340  (0.006228)  at a=44 b=41 res=(8, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 3, 3, 3, 3, 3) centre=57726760 tails=359534 total=268435456
+worst tails/centre in class n=1_v>=10: 2/429  (0.004662)  at a=46 b=46 res=(9, 8, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7) centre=12870 tails=60 total=65536
+worst tails/centre in class n=2_v>=10: 44419116/26334619103  (0.001687)  at a=43 b=40 res=(7, 7, 6, 6, 6, 5, 5, 5, 5, 5, 5, 5, 5, 4, 4, 4, 4, 4, 4, 4, 3, 3, 3, 3, 3, 3, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1) centre=52669238206 tails=88838232 total=274877906944
+worst tails/centre in class n>=3_v<10: 1/3  (0.333333)  at a=6 b=4 res=(3, 3, 3, 2) centre=6 tails=2 total=16
+worst tails/centre in class n>=3_v>=10: 23/24496  (0.000939)  at a=44 b=43 res=(7, 7, 7, 6, 6, 6, 6, 6, 6, 6, 6, 6, 5, 5, 5, 5, 5, 5) centre=48992 tails=46 total=262144
+VIOLATIONS of Theorem 3 (hyp holds, (9) fails): 0 []
+violations of (9) outside the hypothesis (would refute TARGET): 0 []

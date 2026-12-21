@@ -182,13 +182,14 @@ int main(int argc,char**argv){
       printf("%lld %d %d %d %d\n",c,L,nc,(int)hp,ce); }
     return 0; }
   if(argc<6){ fprintf(stderr,"usage\n"); return 1; }
-  int G=atoi(argv[2]); ull seed=strtoull(argv[3],0,10); ll NACC=atoll(argv[4]); int lmax=atoi(argv[5]); if(lmax>LM) lmax=LM;
+  int G=atoi(argv[2]); ull seed=strtoull(argv[3],0,10); ll NACC=atoll(argv[4]); int lmax=atoi(argv[5]); if(lmax>LM) lmax=LM; int NSTEP = argc>6? atoi(argv[6]) : 400;
   rs = seed*0x2545F4914F6CDD1DULL + 12345;
   ll acc[3]={0,0,0}, rej_n3=0, rej_h0=0, gens=0; ll perL[3][LM+1]; memset(perL,0,sizeof perL);
   ll vb[3][22]; memset(vb,0,sizeof vb); // bins of 0.5 on [0,10), bin 20 = [10,inf)
   ll db[3][6]; memset(db,0,sizeof db); // d/a1 bins: 0, (0,.001], (.001,.01], (.01,.1], (.1,.5], >.5
   ll best[3]={-1,-1,-1}; vector<ll> argbest[3];
   ll eqhits[3]={0,0,0}; ll eq_central_empty=0, eq_central_nonempty=0; int eqex=0;
+  ll bestCN[3]={-1,-1,-1}; vector<ll> argCN[3];
   ll over=0; map<Key,ll> top; ll topmin=-1; // canonical -> pscore
   vector<ll> w; double gap;
   auto record=[&](const vector<ll>& w, ll cnt, int nc, double v, FILE* out){
@@ -196,6 +197,7 @@ int main(int argc,char**argv){
     int bi = v>=10? 20 : (int)(v/0.5); if(bi>19&&v<10) bi=19; vb[nc][bi]++;
     double d=(double)(w[0]-w[1])/(double)w[0]; int di= d==0?0: d<=1e-3?1: d<=1e-2?2: d<=0.1?3: d<=0.5?4:5; db[nc][di]++;
     if(ps>best[nc]){ best[nc]=ps; argbest[nc]=w; }
+    if(ps>bestCN[nc] && central_nonempty(w)){ bestCN[nc]=ps; argCN[nc]=w; }
     if(ps>EIGHTH){ over++; fprintf(out,"OVER1/8 cnt=%lld L=%d n=%d v=%.6f ",cnt,L,nc,v); prvec(out,w); fprintf(out,"\n"); fflush(out); }
     if(ps==EIGHTH){ eqhits[nc]++; int ce=central_nonempty(w); if(ce) eq_central_nonempty++; else eq_central_empty++;
       if(eqex<12){ eqex++; fprintf(out,"EQHIT n=%d v=%.6f central_nonempty=%d ",nc,v,ce); prvec(out,w); fprintf(out,"\n"); } }
@@ -204,18 +206,19 @@ int main(int argc,char**argv){
         topmin=(1LL<<62); for(auto& kv:top) topmin=min(topmin,kv.second); } }
   };
   FILE* out=stdout;
-  if(G!=8){
+  if(G!=8 && G!=10){
     while(acc[0]+acc[1]+acc[2] < NACC){ gen(G,lmax,w); gens++;
       int nc; bool hp; double v; classify(w,nc,hp,v); if(!hp){rej_h0++; continue;} if(nc>=3){rej_n3++; continue;}
       ll cnt=count_hits(w,nullptr); record(w,cnt,nc,v,out); }
   } else {
+    bool needCN = (G==10);
     // adversarial: restarts from generators 0..7, annealed hill-climb on (prob, -gap)
     ll evals=0; while(evals<NACC){
       int g0=ri(0,8); if(g0==8) g0=9; int nc; bool hp; double v;
-      do{ gen(g0,lmax,w); gens++; classify(w,nc,hp,v);}while(!hp||nc>=3);
+      do{ gen(g0,lmax,w); gens++; classify(w,nc,hp,v);}while(!hp||nc>=3||(needCN&&!central_nonempty(w)));
       ll cnt=count_hits(w,&gap); evals++; record(w,cnt,nc,v,out);
       ll cur=pscore(cnt,w.size()); double cg=gap; double T=0.02;
-      for(int step=0; step<400 && evals<NACC; step++){
+      for(int step=0; step<NSTEP && evals<NACC; step++){
         vector<ll> x=w; int L=x.size(); double u=ru(); ll mx=x[0];
         if(u<0.5){ int i=ri(0,L-1); ll sc=max<ll>(1,(ll)(mx*logu(1e-6,0.05))); x[i]=max<ll>(0,x[i]+ri(-sc,sc)); }
         else if(u<0.6){ ll f=ri(2,10); for(auto& y:x) y=y*f+ri(-1,1); for(auto&y:x) if(y<0)y=0; }
@@ -225,11 +228,11 @@ int main(int argc,char**argv){
         else { int i=ri(0,L-1), j=ri(0,L-1); ll s=ri(1,max<ll>(1,mx/1000)); x[i]+=s; x[j]=max<ll>(0,x[j]-s); }
         if(x.size()<3) continue; if(x[0]>4000000000LL) continue; // keep overflow-safe
         sort(x.begin(),x.end(),greater<ll>()); ll z=0; for(ll y:x) z+=y; if(z==0) continue;
-        classify(x,nc,hp,v); if(!hp||nc>=3) continue;
+        classify(x,nc,hp,v); if(!hp||nc>=3) continue; if(needCN && !central_nonempty(x)) continue;
         double g2; ll c2=count_hits(x,&g2); evals++; record(x,c2,nc,v,out); ll p2=pscore(c2,x.size());
         bool accept = p2>cur || (p2==cur && (g2<=cg || ru()<exp(-(g2-cg)/T)));
         if(accept){ w=x; cur=p2; cg=g2; }
-        T*=0.995;
+        T*= (NSTEP>400? 0.999 : 0.995);
       }
     }
   }
@@ -239,6 +242,7 @@ int main(int argc,char**argv){
     printf("  perL:"); for(int L=3;L<=LM;L++) printf(" %lld",perL[n][L]); printf("\n");
     printf("  vbins(0.5 wide,[10,inf) last):"); for(int b=0;b<21;b++) printf(" %lld",vb[n][b]); printf("\n");
     printf("  dbins(0,1e-3,1e-2,.1,.5,>.5):"); for(int b=0;b<6;b++) printf(" %lld",db[n][b]); printf("\n"); }
+  for(int n=0;n<3;n++){ printf("CN n=%d max_with_central_nonempty=%lld/%lld ",n,bestCN[n],1LL<<LM); if(bestCN[n]>=0) prvec(stdout,argCN[n]); printf("\n"); }
   printf("eq_central_empty=%lld eq_central_nonempty=%lld over1/8=%lld\n",eq_central_empty,eq_central_nonempty,over);
   vector<pair<ll,vector<ll>>> tv; for(auto& kv:top) tv.push_back({kv.second,kv.first.v}); sort(tv.begin(),tv.end(),[](auto&a,auto&b){return a.first>b.first;});
   for(auto& p:tv){ printf("TOP %lld/%lld ",p.first,1LL<<LM); prvec(stdout,p.second); printf("\n"); }

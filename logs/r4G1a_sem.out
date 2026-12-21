@@ -1,0 +1,6 @@
+semantic test: 13817 certified boxes (all m, both kinds; ray and finite d), 53212 exact true configurations inside them, y on the half-mesh k/(2J) up to beyond the window: D*H_true(y) <= H_i on every closed cell; boxes where the bound is attained (excess 0): 13482
+SEM OK
+
+real	0m23.916s
+user	0m13.413s
+sys	0m0.186s

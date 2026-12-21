@@ -1,0 +1,4 @@
+r4G2a_ver1 e2e 55 60
+e2e: sign sums checked 5040 violations 0; equalities E J = lambda E f: 141
+     min (E J - lambda E f) = 0.0 row 12 Dn 32 first steps [25, 25, 25, 14, 2, 1] nsteps 6 l 86/25
+RESULT PASS

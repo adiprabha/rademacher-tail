@@ -1,0 +1,7 @@
+  fixture [1, 1, 1] -> n=1
+  fixture [15, 15, 5, 2] -> n=2
+  fixture [1, 1, 1, 1] -> n=2
+  fixture [2, 2, 1, 1, 1, 1] -> n=3
+  fixture [3, 3, 2, 1, 1] -> n=3
+  fixture [5, 5, 3, 3, 1, 1, 1, 1] -> n=2
+CHAIN FAILURE: (('G2.2 dominations', [6, 4, 8, 2]),)

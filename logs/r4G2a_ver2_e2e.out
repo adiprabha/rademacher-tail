@@ -1,0 +1,4 @@
+r4G2a_ver2 e2e 54 150
+e2e: sign sums checked 2400 violations 0; equalities E H_l = x E g: 48
+     min (E H_l - x E g) = 0.0 row 0 Dn 2 first steps [1, 1, 1, 1] nsteps 4 x 7/2
+RESULT PASS

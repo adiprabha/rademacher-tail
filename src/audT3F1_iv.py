@@ -130,29 +130,38 @@ class IV:
 
 
 def _exp_point(k):
-    """enclosure of exp(k/2^P) for an integer k."""
-    m = 0
+    """enclosure of exp(k/2^P) for an integer k (plain-int inner loop, outward rounding).
+
+    |x| = |k|/2^P is reduced to y = |x|/2^m <= 2^-10; lower/upper Taylor sums of e^y are
+    accumulated with floor/ceil rounding (all terms positive), the neglected tail is
+    covered by +2 ulp once the upper term is <= 1 ulp (later terms at least halve),
+    then m squarings; a negative argument is handled by one outward reciprocal."""
     kk = abs(k)
-    while (kk >> m) > (ONE >> 1):
+    m = 0
+    while (kk >> m) > (ONE >> 10):
         m += 1
-    # y = k / 2^(P+m) exactly; represent y as the interval [floor, ceil] at scale 2^P
-    ylo = k >> m
-    yhi = -((-k) >> m)
-    y = IV(ylo, yhi)
-    term = IV(ONE, ONE)
-    total = IV(ONE, ONE)
-    N = 60
-    for j in range(1, N + 1):
-        term = term * y
-        term = IV(term.lo // j, -((-term.hi) // j))      # floor / ceil: outward
-        total = total + term
-    # remainder: |R| <= 2 |y|^(N+1)/(N+1)!  <= 2 * (1/2)^(N+1)/(N+1)!  (tiny); use |term|*|y| bound
-    amax = max(abs(term.lo), abs(term.hi))
-    rem = (amax >> 0)  # |y|^N/N! ; next term <= that * 1/2 / (N+1); 2x safety => rem itself is a valid bound
-    total = IV(total.lo - rem - 1, total.hi + rem + 1)
+    ylo = kk >> m                      # floor(|x| 2^P / 2^m)
+    yhi = -((-kk) >> m)                # ceil
+    tlo = thi = ONE
+    slo = shi = ONE
+    j = 0
+    while True:
+        j += 1
+        tlo = (tlo * ylo) // (ONE * j)
+        thi = -((-(thi * yhi)) // (ONE * j))
+        slo += tlo
+        shi += thi
+        if thi <= 1:
+            break
+        if j > 400:
+            raise ArithmeticError("exp series did not terminate")
+    shi += 2
     for _ in range(m):
-        total = total.sq()
-    return total
+        slo = (slo * slo) >> P
+        shi = -((-(shi * shi)) >> P)
+    if k >= 0:
+        return IV(slo, shi)
+    return IV((ONE * ONE) // shi, -((-(ONE * ONE)) // slo))
 
 
 def exp(x):

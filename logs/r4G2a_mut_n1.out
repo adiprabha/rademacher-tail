@@ -1,0 +1,79 @@
+r4G2a_mut n1 seed 62 count 30
+baseline ext ('ACCEPT', (84, 1034734)) own ('ACCEPT', (84, 1034734))
+row 0 F[48] += 1861010 (tightest test (i,j,p,q)=(46, 48, 47, 48), slack/(2V)=1861010) ext ACCEPT | own ACCEPT
+row 0 F[48] += 1861011 (tightest test (i,j,p,q)=(46, 48, 47, 48), slack/(2V)=1861010) ext ACCEPT | own ACCEPT
+row 0 F[48] += 1862010 (tightest test (i,j,p,q)=(46, 48, 47, 48), slack/(2V)=1861010) ext ACCEPT | own ACCEPT
+row 43 F[15] += 6565 (tightest test (i,j,p,q)=(13, 14, 14, 15), slack/(2V)=6565) ext REJECT | own REJECT
+row 43 F[15] += 6566 (tightest test (i,j,p,q)=(13, 14, 14, 15), slack/(2V)=6565) ext REJECT | own REJECT
+row 43 F[15] += 7565 (tightest test (i,j,p,q)=(13, 14, 14, 15), slack/(2V)=6565) ext REJECT | own REJECT
+row 2 F[16] += 1265563 (tightest test (i,j,p,q)=(14, 16, 15, 16), slack/(2V)=1265563) ext ACCEPT | own ACCEPT
+row 2 F[16] += 1265564 (tightest test (i,j,p,q)=(14, 16, 15, 16), slack/(2V)=1265563) ext ACCEPT | own ACCEPT
+row 2 F[16] += 1266563 (tightest test (i,j,p,q)=(14, 16, 15, 16), slack/(2V)=1265563) ext ACCEPT | own ACCEPT
+row 67 F[8] += 9217974 (tightest test (i,j,p,q)=(6, 7, 7, 8), slack/(2V)=9217974) ext ACCEPT | own ACCEPT
+row 67 F[8] += 9217975 (tightest test (i,j,p,q)=(6, 7, 7, 8), slack/(2V)=9217974) ext REJECT | own REJECT
+row 67 F[8] += 9218974 (tightest test (i,j,p,q)=(6, 7, 7, 8), slack/(2V)=9217974) ext REJECT | own REJECT
+row 83 F[68] += 1171046 (tightest test (i,j,p,q)=(66, 68, 67, 68), slack/(2V)=1171046) ext ACCEPT | own ACCEPT
+row 83 F[68] += 1171047 (tightest test (i,j,p,q)=(66, 68, 67, 68), slack/(2V)=1171046) ext ACCEPT | own ACCEPT
+row 83 F[68] += 1172046 (tightest test (i,j,p,q)=(66, 68, 67, 68), slack/(2V)=1171046) ext ACCEPT | own ACCEPT
+row 73 data[11] += -1                                                          ext ACCEPT | own ACCEPT
+row 30 data[118] += 100000                                                     ext REJECT | own REJECT
+row 45 data[21] += 10000000                                                    ext REJECT | own REJECT
+row 23 data[82] += 1                                                           ext REJECT | own REJECT
+row 33 data[163] += 1000                                                       ext REJECT | own REJECT
+row 15 data[1] += -1000000                                                     ext ACCEPT | own ACCEPT
+row 60 data[33] += 1                                                           ext REJECT | own REJECT
+row 43 data[75] += 100000000                                                   ext REJECT | own REJECT
+row 20 data[44] += -1000                                                       ext REJECT | own REJECT
+row 10 data[20] += 10000000                                                    ext ACCEPT | own ACCEPT
+row 57 data[72] += 1                                                           ext REJECT | own REJECT
+row 78 data[50] += 100000                                                      ext REJECT | own REJECT
+row 43 data[46] += -1000000                                                    ext REJECT | own REJECT
+row 1 data[19] += 100000                                                       ext ACCEPT | own ACCEPT
+row 77 data[27] += -1000                                                       ext REJECT | own REJECT
+row 78 data[35] += -1000                                                       ext ACCEPT | own ACCEPT
+row 22 data[38] += 1                                                           ext ACCEPT | own ACCEPT
+row 73 data[36] += -10000000                                                   ext REJECT | own REJECT
+row 25 data[3] += 1000                                                         ext REJECT | own REJECT
+row 31 data[35] += -1                                                          ext ACCEPT | own ACCEPT
+row 82 data[93] += -1000000                                                    ext REJECT | own REJECT
+row 62 data[38] += -1000                                                       ext REJECT | own REJECT
+row 47 data[72] += 1000                                                        ext REJECT | own REJECT
+row 43 data[18] += 1000000                                                     ext REJECT | own REJECT
+row 69 data[182] += 1000000                                                    ext REJECT | own REJECT
+row 43 data[51] += -1000000                                                    ext REJECT | own REJECT
+row 0 data[23] += 10000000                                                     ext REJECT | own REJECT
+row 66 data[4] += -1                                                           ext ACCEPT | own ACCEPT
+row 2 data[47] += 100000000                                                    ext REJECT | own REJECT
+row 58 data[14] += 100000000                                                   ext REJECT | own REJECT
+row 0 header b0+1                                                              ext REJECT | own REJECT
+      reasons: ext 'invalid n=1 certificate' | own 'corner test fails i=5 j=6 p=6 q=7'
+row 0 header a0-1                                                              ext REJECT | own REJECT
+      reasons: ext 'invalid n=1 certificate' | own 'some G_i < 0'
+row 0 header a0+1                                                              ext REJECT | own REJECT
+      reasons: ext 'invalid n=1 certificate' | own 'coverage of [0,10]x[0,1] fails on 1 elementary cells, e.g. [(Fraction(2, 1), Fraction(17, 8), Fraction(0, 1), Fraction(3, 8))]'
+row 2 header r-1                                                               ext REJECT | own REJECT
+      reasons: ext 'invalid n=1 certificate' | own 'some G_i < 0'
+row 2 header r+1 (r=R)                                                         ext REJECT | own REJECT
+      reasons: ext 'invalid n=1 certificate' | own 'coverage of [0,10]x[0,1] fails on 2 elementary cells, e.g. [(Fraction(2, 1), Fraction(17, 8), Fraction(3, 8), Fraction(1, 2))]'
+row 2 header R+1                                                               ext REJECT | own REJECT
+      reasons: ext 'invalid n=1 certificate' | own 'length of F'
+row 0 header R+1 (r=0 row)                                                     ext REJECT | own REJECT
+      reasons: ext 'invalid n=1 certificate' | own 'corner test fails i=-1 j=6 p=0 q=7'
+row 0 header E-1                                                               ext REJECT | own REJECT
+      reasons: ext 'invalid n=1 certificate' | own 'length of F'
+row 0 header N 8->16                                                           ext REJECT | own REJECT
+      reasons: ext 'invalid n=1 certificate' | own 'length of F'
+row 66 header b0+1                                                             ext REJECT | own REJECT
+      reasons: ext 'invalid n=1 certificate' | own 'corner test fails i=6 j=7 p=7 q=8'
+row 83 header a0-8                                                             ext REJECT | own REJECT
+      reasons: ext 'invalid n=1 certificate' | own 'some G_i < 0'
+row 83 header b0+8                                                             ext REJECT | own REJECT
+      reasons: ext 'invalid n=1 certificate' | own 'v-range'
+row 40 header r-1                                                              ext REJECT | own REJECT
+      reasons: ext 'invalid n=1 certificate' | own 'corner test fails i=-21 j=5 p=-20 q=6'
+row 40 header R+1                                                              ext REJECT | own REJECT
+      reasons: ext 'invalid n=1 certificate' | own 'length of F'
+n1 mutations 59 agree 59 disagree 0 rejected by both 41
+threshold: row 0 F[10] += delta accepted up to delta = ext 1861011 | own 1861011  SAME
+threshold: row 43 F[14] += delta accepted up to delta = ext 6567 | own 6567  SAME
+RESULT VERIFIERS AGREE ON ALL MUTATIONS, SOME REJECTED

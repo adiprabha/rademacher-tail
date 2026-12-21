@@ -1,0 +1,362 @@
+mandatory equality  w=[10, 10, 3, 3, 3]
+   ok   split agrees with falsifier (n, v>=10) 
+   ok   centre count = sum over assignments of window counts = falsifier centre 
+   ok   number of balanced assignments = B_n 6
+   ok   every balanced |Z| <= (Delta+eta) h 
+   ok   2^n centre >= B_n p centre=0 B_n*p=0
+   ok   (26): every one-sided threshold >= (v+Delta+2j+z_k) h 
+   ok   2*sum of one-sided tail counts = falsifier t2+t3+t4 0
+   ok   [n>=3] (27): Q(T)+Q(T+1/2) <= 2p 0+0 vs 2*0
+   ok   [n>=3] j=0 first two tails <= Q(T), Q(T+1/2) 
+   ok   [n>=3] true C_eta(D,v) <= table constant D=2 C in IV[1, 1] table 61/5
+   ok   [n>=3] remaining thresholds >= (x+1) h 
+   ok   [n>=3] (25) for every remaining (assignment, threshold) 
+   ok   [n>=3] (28) bracket <= B_n bracket in IV[5.93158308731198, 5.93158308731198] B_n=6
+   ok   [n>=3] 2^n RHS(9) <= bracket * p 
+   ok   [n>=3] remaining tails <= C{...} p 
+   ok   END: 2^n RHS(9) <= B_n p <= 2^n centre and falsifier slack >= 0 
+   ok   (24): v p_x >= E[1_{Y>0} Y (f(Y)-f(-Y))] = F'(0) 
+   ok   Q_Y(x+1) <= v p_x/(x+1) 
+   ok   F(0) <= (1+v) p_x 
+   ok   (23) at t=0 
+   ok   (23) at t=1 
+   ok   (23) at t=2 
+   ok   integrated (23): F(D) e^{-vD^2/2} <= F(0) + v p_x J  (D=2) 
+   ok   Q_Y(T) <= e^{-DT} F(D) for all used T >= x+1 (D=2) 
+   -> ok  n=3 v>=10:False  p=0/1  2^n*centre=0  2^n*RHS(9)=0  (counts over 2^|small|)
+mandatory equality  w=[7, 7, 3, 3, 3, 1]
+   ok   split agrees with falsifier (n, v>=10) 
+   ok   centre count = sum over assignments of window counts = falsifier centre 
+   ok   number of balanced assignments = B_n 6
+   ok   every balanced |Z| <= (Delta+eta) h 
+   ok   2^n centre >= B_n p centre=0 B_n*p=0
+   ok   (26): every one-sided threshold >= (v+Delta+2j+z_k) h 
+   ok   2*sum of one-sided tail counts = falsifier t2+t3+t4 0
+   ok   [n>=3] (27): Q(T)+Q(T+1/2) <= 2p 0+0 vs 2*0
+   ok   [n>=3] j=0 first two tails <= Q(T), Q(T+1/2) 
+   ok   [n>=3] true C_eta(D,v) <= table constant D=2 C in IV[6.55799514004495, 6.77490051876844] table 61/5
+   ok   [n>=3] remaining thresholds >= (x+1) h 
+   ok   [n>=3] (25) for every remaining (assignment, threshold) 
+   ok   [n>=3] (28) bracket <= B_n bracket in IV[5.93158308731198, 5.93158308731198] B_n=6
+   ok   [n>=3] 2^n RHS(9) <= bracket * p 
+   ok   [n>=3] remaining tails <= C{...} p 
+   ok   END: 2^n RHS(9) <= B_n p <= 2^n centre and falsifier slack >= 0 
+   ok   (24): v p_x >= E[1_{Y>0} Y (f(Y)-f(-Y))] = F'(0) 
+   ok   Q_Y(x+1) <= v p_x/(x+1) 
+   ok   F(0) <= (1+v) p_x 
+   ok   (23) at t=0 
+   ok   (23) at t=1 
+   ok   (23) at t=2 
+   ok   integrated (23): F(D) e^{-vD^2/2} <= F(0) + v p_x J  (D=2) 
+   ok   Q_Y(T) <= e^{-DT} F(D) for all used T >= x+1 (D=2) 
+   -> ok  n=3 v>=10:False  p=0/2  2^n*centre=0  2^n*RHS(9)=0  (counts over 2^|small|)
+hill-climb worst (ratio 3)  w=[372, 228, 190, 186, 182, 88, 3]
+   ok   split agrees with falsifier (n, v>=10) 
+   ok   centre count = sum over assignments of window counts = falsifier centre 
+   ok   number of balanced assignments = B_n 6
+   ok   every balanced |Z| <= (Delta+eta) h 
+   ok   2^n centre >= B_n p centre=12 B_n*p=12
+   ok   (26): every one-sided threshold >= (v+Delta+2j+z_k) h 
+   ok   2*sum of one-sided tail counts = falsifier t2+t3+t4 4
+   ok   [n>=3] (27): Q(T)+Q(T+1/2) <= 2p 2+0 vs 2*2
+   ok   [n>=3] j=0 first two tails <= Q(T), Q(T+1/2) 
+   ok   [n>=3] true C_eta(D,v) <= table constant D=2 C in IV[6.03770029100475, 6.23036202326553] table 61/5
+   ok   [n>=3] remaining thresholds >= (x+1) h 
+   ok   [n>=3] (25) for every remaining (assignment, threshold) 
+   ok   [n>=3] (28) bracket <= B_n bracket in IV[5.93158308731198, 5.93158308731198] B_n=6
+   ok   [n>=3] 2^n RHS(9) <= bracket * p 
+   ok   [n>=3] remaining tails <= C{...} p 
+   ok   END: 2^n RHS(9) <= B_n p <= 2^n centre and falsifier slack >= 0 
+   ok   (24): v p_x >= E[1_{Y>0} Y (f(Y)-f(-Y))] = F'(0) 
+   ok   Q_Y(x+1) <= v p_x/(x+1) 
+   ok   F(0) <= (1+v) p_x 
+   ok   (23) at t=0 
+   ok   (23) at t=1 
+   ok   (23) at t=2 
+   ok   integrated (23): F(D) e^{-vD^2/2} <= F(0) + v p_x J  (D=2) 
+   ok   Q_Y(T) <= e^{-DT} F(D) for all used T >= x+1 (D=2) 
+   -> ok  n=3 v>=10:False  p=2/4  2^n*centre=12  2^n*RHS(9)=4  (counts over 2^|small|)
+v = 10 exactly, weights == h, n=0  w=[11, 9, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]
+   ok   split agrees with falsifier (n, v>=10) 
+   ok   centre count = sum over assignments of window counts = falsifier centre 
+   ok   number of balanced assignments = B_n 1
+   ok   every balanced |Z| <= (Delta+eta) h 
+   ok   2^n centre >= B_n p centre=252 B_n*p=252
+   ok   (26): every one-sided threshold >= (v+Delta+2j+z_k) h 
+   ok   2*sum of one-sided tail counts = falsifier t2+t3+t4 0
+   ok   [v>=10] C_eta(1,v) <= e^{-v/2}(1+v+v e^{2/v}) <= e^{-v/2}(1+9v/4) < 1/6 C in IV[0.108470584876719, 0.109603759620124]
+   ok   [v>=10] all thresholds >= (x+1) h 
+   ok   [v>=10] (25) with D=1 for every (assignment, threshold) 
+   ok   [v>=10] 2^n RHS(9) <= (1+e^-2)^n p <= B_n p tails2=0 p=252
+   ok   END: 2^n RHS(9) <= B_n p <= 2^n centre and falsifier slack >= 0 
+   ok   (24): v p_x >= E[1_{Y>0} Y (f(Y)-f(-Y))] = F'(0) 
+   ok   Q_Y(x+1) <= v p_x/(x+1) 
+   ok   F(0) <= (1+v) p_x 
+   ok   (23) at t=0 
+   ok   (23) at t=1/2 
+   ok   (23) at t=1 
+   ok   integrated (23): F(D) e^{-vD^2/2} <= F(0) + v p_x J  (D=1) 
+   ok   Q_Y(T) <= e^{-DT} F(D) for all used T >= x+1 (D=1) 
+   -> ok  n=0 v>=10:True  p=252/1024  2^n*centre=252  2^n*RHS(9)=0  (counts over 2^|small|)
+v = 10 exactly, d=6, n=0  w=[17, 11, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]
+   ok   split agrees with falsifier (n, v>=10) 
+   ok   centre count = sum over assignments of window counts = falsifier centre 
+   ok   number of balanced assignments = B_n 1
+   ok   every balanced |Z| <= (Delta+eta) h 
+   ok   2^n centre >= B_n p centre=252 B_n*p=252
+   ok   (26): every one-sided threshold >= (v+Delta+2j+z_k) h 
+   ok   2*sum of one-sided tail counts = falsifier t2+t3+t4 0
+   ok   [v>=10] C_eta(1,v) <= e^{-v/2}(1+v+v e^{2/v}) <= e^{-v/2}(1+9v/4) < 1/6 C in IV[0.108470584876719, 0.109603759620124]
+   ok   [v>=10] all thresholds >= (x+1) h 
+   ok   [v>=10] (25) with D=1 for every (assignment, threshold) 
+   ok   [v>=10] 2^n RHS(9) <= (1+e^-2)^n p <= B_n p tails2=0 p=252
+   ok   END: 2^n RHS(9) <= B_n p <= 2^n centre and falsifier slack >= 0 
+   ok   (24): v p_x >= E[1_{Y>0} Y (f(Y)-f(-Y))] = F'(0) 
+   ok   Q_Y(x+1) <= v p_x/(x+1) 
+   ok   F(0) <= (1+v) p_x 
+   ok   (23) at t=0 
+   ok   (23) at t=1/2 
+   ok   (23) at t=1 
+   ok   integrated (23): F(D) e^{-vD^2/2} <= F(0) + v p_x J  (D=1) 
+   ok   Q_Y(T) <= e^{-DT} F(D) for all used T >= x+1 (D=1) 
+   -> ok  n=0 v>=10:True  p=252/1024  2^n*centre=252  2^n*RHS(9)=0  (counts over 2^|small|)
+v = 10 exactly, unit small, n=0  w=[22, 18, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]...
+   ok   split agrees with falsifier (n, v>=10) 
+   ok   centre count = sum over assignments of window counts = falsifier centre 
+   ok   number of balanced assignments = B_n 1
+   ok   every balanced |Z| <= (Delta+eta) h 
+   ok   2^n centre >= B_n p centre=400411345620 B_n*p=400411345620
+   ok   (26): every one-sided threshold >= (v+Delta+2j+z_k) h 
+   ok   2*sum of one-sided tail counts = falsifier t2+t3+t4 793655286
+   ok   [v>=10] C_eta(1,v) <= e^{-v/2}(1+v+v e^{2/v}) <= e^{-v/2}(1+9v/4) < 1/6 C in IV[0.108470584876719, 0.109603759620124]
+   ok   [v>=10] all thresholds >= (x+1) h 
+   ok   [v>=10] (25) with D=1 for every (assignment, threshold) 
+   ok   [v>=10] 2^n RHS(9) <= (1+e^-2)^n p <= B_n p tails2=793655286 p=400411345620
+   ok   END: 2^n RHS(9) <= B_n p <= 2^n centre and falsifier slack >= 0 
+   ok   (24): v p_x >= E[1_{Y>0} Y (f(Y)-f(-Y))] = F'(0) 
+   ok   Q_Y(x+1) <= v p_x/(x+1) 
+   ok   F(0) <= (1+v) p_x 
+   ok   (23) at t=0 
+   ok   (23) at t=1/2 
+   ok   (23) at t=1 
+   ok   integrated (23): F(D) e^{-vD^2/2} <= F(0) + v p_x J  (D=1) 
+   ok   Q_Y(T) <= e^{-DT} F(D) for all used T >= x+1 (D=1) 
+   -> ok  n=0 v>=10:True  p=400411345620/1099511627776  2^n*centre=400411345620  2^n*RHS(9)=793655286  (counts over 2^|small|)
+n=3, v=0 (empty small part)  w=[40, 40, 31, 31, 31]
+   ok   split agrees with falsifier (n, v>=10) 
+   ok   centre count = sum over assignments of window counts = falsifier centre 
+   ok   number of balanced assignments = B_n 6
+   ok   every balanced |Z| <= (Delta+eta) h 
+   ok   2^n centre >= B_n p centre=0 B_n*p=0
+   ok   (26): every one-sided threshold >= (v+Delta+2j+z_k) h 
+   ok   2*sum of one-sided tail counts = falsifier t2+t3+t4 0
+   ok   [n>=3] (27): Q(T)+Q(T+1/2) <= 2p 0+0 vs 2*0
+   ok   [n>=3] j=0 first two tails <= Q(T), Q(T+1/2) 
+   ok   [n>=3] true C_eta(D,v) <= table constant D=2 C in IV[1, 1] table 61/5
+   ok   [n>=3] remaining thresholds >= (x+1) h 
+   ok   [n>=3] (25) for every remaining (assignment, threshold) 
+   ok   [n>=3] (28) bracket <= B_n bracket in IV[5.93158308731198, 5.93158308731198] B_n=6
+   ok   [n>=3] 2^n RHS(9) <= bracket * p 
+   ok   [n>=3] remaining tails <= C{...} p 
+   ok   END: 2^n RHS(9) <= B_n p <= 2^n centre and falsifier slack >= 0 
+   ok   (24): v p_x >= E[1_{Y>0} Y (f(Y)-f(-Y))] = F'(0) 
+   ok   Q_Y(x+1) <= v p_x/(x+1) 
+   ok   F(0) <= (1+v) p_x 
+   ok   (23) at t=0 
+   ok   (23) at t=1 
+   ok   (23) at t=2 
+   ok   integrated (23): F(D) e^{-vD^2/2} <= F(0) + v p_x J  (D=2) 
+   ok   Q_Y(T) <= e^{-DT} F(D) for all used T >= x+1 (D=2) 
+   -> ok  n=3 v>=10:False  p=0/1  2^n*centre=0  2^n*RHS(9)=0  (counts over 2^|small|)
+n=3, one weight == h (small), rational h  w=[514, 418, 168, 192, 216, 144, 72, 48]
+   ok   split agrees with falsifier (n, v>=10) 
+   ok   centre count = sum over assignments of window counts = falsifier centre 
+   ok   number of balanced assignments = B_n 6
+   ok   every balanced |Z| <= (Delta+eta) h 
+   ok   2^n centre >= B_n p centre=20 B_n*p=18
+   ok   (26): every one-sided threshold >= (v+Delta+2j+z_k) h 
+   ok   2*sum of one-sided tail counts = falsifier t2+t3+t4 0
+   ok   [n>=3] (27): Q(T)+Q(T+1/2) <= 2p 0+0 vs 2*3
+   ok   [n>=3] j=0 first two tails <= Q(T), Q(T+1/2) 
+   ok   [n>=3] true C_eta(D,v) <= table constant D=2 C in IV[10.8579895147291, 11.3830421097923] table 61/5
+   ok   [n>=3] remaining thresholds >= (x+1) h 
+   ok   [n>=3] (25) for every remaining (assignment, threshold) 
+   ok   [n>=3] (28) bracket <= B_n bracket in IV[5.93158308731198, 5.93158308731198] B_n=6
+   ok   [n>=3] 2^n RHS(9) <= bracket * p 
+   ok   [n>=3] remaining tails <= C{...} p 
+   ok   END: 2^n RHS(9) <= B_n p <= 2^n centre and falsifier slack >= 0 
+   ok   (24): v p_x >= E[1_{Y>0} Y (f(Y)-f(-Y))] = F'(0) 
+   ok   Q_Y(x+1) <= v p_x/(x+1) 
+   ok   F(0) <= (1+v) p_x 
+   ok   (23) at t=0 
+   ok   (23) at t=1 
+   ok   (23) at t=2 
+   ok   integrated (23): F(D) e^{-vD^2/2} <= F(0) + v p_x J  (D=2) 
+   ok   Q_Y(T) <= e^{-DT} F(D) for all used T >= x+1 (D=2) 
+   -> ok  n=3 v>=10:False  p=3/8  2^n*centre=20  2^n*RHS(9)=0  (counts over 2^|small|)
+d = 0, n = 4  w=[50, 50, 20, 19, 18, 17, 5, 4, 3]
+   ok   split agrees with falsifier (n, v>=10) 
+   ok   centre count = sum over assignments of window counts = falsifier centre 
+   ok   number of balanced assignments = B_n 6
+   ok   every balanced |Z| <= (Delta+eta) h 
+   ok   2^n centre >= B_n p centre=44 B_n*p=42
+   ok   (26): every one-sided threshold >= (v+Delta+2j+z_k) h 
+   ok   2*sum of one-sided tail counts = falsifier t2+t3+t4 0
+   ok   [n>=3] (27): Q(T)+Q(T+1/2) <= 2p 0+0 vs 2*7
+   ok   [n>=3] j=0 first two tails <= Q(T), Q(T+1/2) 
+   ok   [n>=3] true C_eta(D,v) <= table constant D=2 C in IV[2.63947551980332, 2.67024407992485] table 9
+   ok   [n>=3] remaining thresholds >= (x+1) h 
+   ok   [n>=3] (25) for every remaining (assignment, threshold) 
+   ok   [n>=3] (28) bracket <= B_n bracket in IV[5.86051731787966, 5.86051731787966] B_n=6
+   ok   [n>=3] 2^n RHS(9) <= bracket * p 
+   ok   [n>=3] remaining tails <= C{...} p 
+   ok   END: 2^n RHS(9) <= B_n p <= 2^n centre and falsifier slack >= 0 
+   ok   (24): v p_x >= E[1_{Y>0} Y (f(Y)-f(-Y))] = F'(0) 
+   ok   Q_Y(x+1) <= v p_x/(x+1) 
+   ok   F(0) <= (1+v) p_x 
+   ok   (23) at t=0 
+   ok   (23) at t=1 
+   ok   (23) at t=2 
+   ok   integrated (23): F(D) e^{-vD^2/2} <= F(0) + v p_x J  (D=2) 
+   ok   Q_Y(T) <= e^{-DT} F(D) for all used T >= x+1 (D=2) 
+   -> ok  n=4 v>=10:False  p=7/8  2^n*centre=44  2^n*RHS(9)=0  (counts over 2^|small|)
+large weights >> h  w=[1000, 1000, 400, 390, 380, 1, 1, 1]
+   ok   split agrees with falsifier (n, v>=10) 
+   ok   centre count = sum over assignments of window counts = falsifier centre 
+   ok   number of balanced assignments = B_n 6
+   ok   every balanced |Z| <= (Delta+eta) h 
+   ok   2^n centre >= B_n p centre=0 B_n*p=0
+   ok   (26): every one-sided threshold >= (v+Delta+2j+z_k) h 
+   ok   2*sum of one-sided tail counts = falsifier t2+t3+t4 0
+   ok   [n>=3] (27): Q(T)+Q(T+1/2) <= 2p 0+0 vs 2*0
+   ok   [n>=3] j=0 first two tails <= Q(T), Q(T+1/2) 
+   ok   [n>=3] true C_eta(D,v) <= table constant D=2 C in IV[1.00175019049835, 1.00180734745198] table 61/5
+   ok   [n>=3] remaining thresholds >= (x+1) h 
+   ok   [n>=3] (25) for every remaining (assignment, threshold) 
+   ok   [n>=3] (28) bracket <= B_n bracket in IV[5.93158308731198, 5.93158308731198] B_n=6
+   ok   [n>=3] 2^n RHS(9) <= bracket * p 
+   ok   [n>=3] remaining tails <= C{...} p 
+   ok   END: 2^n RHS(9) <= B_n p <= 2^n centre and falsifier slack >= 0 
+   ok   (24): v p_x >= E[1_{Y>0} Y (f(Y)-f(-Y))] = F'(0) 
+   ok   Q_Y(x+1) <= v p_x/(x+1) 
+   ok   F(0) <= (1+v) p_x 
+   ok   (23) at t=0 
+   ok   (23) at t=1 
+   ok   (23) at t=2 
+   ok   integrated (23): F(D) e^{-vD^2/2} <= F(0) + v p_x J  (D=2) 
+   ok   Q_Y(T) <= e^{-DT} F(D) for all used T >= x+1 (D=2) 
+   -> ok  n=3 v>=10:False  p=0/8  2^n*centre=0  2^n*RHS(9)=0  (counts over 2^|small|)
+h small  w=[1000, 999, 30, 29, 28, 2, 1]
+   ok   split agrees with falsifier (n, v>=10) 
+   ok   centre count = sum over assignments of window counts = falsifier centre 
+   ok   number of balanced assignments = B_n 6
+   ok   every balanced |Z| <= (Delta+eta) h 
+   ok   2^n centre >= B_n p centre=0 B_n*p=0
+   ok   (26): every one-sided threshold >= (v+Delta+2j+z_k) h 
+   ok   2*sum of one-sided tail counts = falsifier t2+t3+t4 0
+   ok   [n>=3] (27): Q(T)+Q(T+1/2) <= 2p 0+0 vs 2*0
+   ok   [n>=3] j=0 first two tails <= Q(T), Q(T+1/2) 
+   ok   [n>=3] true C_eta(D,v) <= table constant D=2 C in IV[3.88943718553122, 3.95436408594128] table 9
+   ok   [n>=3] remaining thresholds >= (x+1) h 
+   ok   [n>=3] (25) for every remaining (assignment, threshold) 
+   ok   [n>=3] (28) bracket <= B_n bracket in IV[5.86051731787966, 5.86051731787966] B_n=6
+   ok   [n>=3] 2^n RHS(9) <= bracket * p 
+   ok   [n>=3] remaining tails <= C{...} p 
+   ok   END: 2^n RHS(9) <= B_n p <= 2^n centre and falsifier slack >= 0 
+   ok   (24): v p_x >= E[1_{Y>0} Y (f(Y)-f(-Y))] = F'(0) 
+   ok   Q_Y(x+1) <= v p_x/(x+1) 
+   ok   F(0) <= (1+v) p_x 
+   ok   (23) at t=0 
+   ok   (23) at t=1 
+   ok   (23) at t=2 
+   ok   integrated (23): F(D) e^{-vD^2/2} <= F(0) + v p_x J  (D=2) 
+   ok   Q_Y(T) <= e^{-DT} F(D) for all used T >= x+1 (D=2) 
+   -> ok  n=4 v>=10:False  p=0/2  2^n*centre=0  2^n*RHS(9)=0  (counts over 2^|small|)
+h tiny, large weights ~ 2e4 h, v=0  w=[100000, 100000, 3, 3, 3]
+   ok   split agrees with falsifier (n, v>=10) 
+   ok   centre count = sum over assignments of window counts = falsifier centre 
+   ok   number of balanced assignments = B_n 6
+   ok   every balanced |Z| <= (Delta+eta) h 
+   ok   2^n centre >= B_n p centre=0 B_n*p=0
+   ok   (26): every one-sided threshold >= (v+Delta+2j+z_k) h 
+   ok   2*sum of one-sided tail counts = falsifier t2+t3+t4 0
+   ok   [n>=3] (27): Q(T)+Q(T+1/2) <= 2p 0+0 vs 2*0
+   ok   [n>=3] j=0 first two tails <= Q(T), Q(T+1/2) 
+   ok   [n>=3] true C_eta(D,v) <= table constant D=2 C in IV[1, 1] table 61/5
+   ok   [n>=3] remaining thresholds >= (x+1) h 
+   ok   [n>=3] (25) for every remaining (assignment, threshold) 
+   ok   [n>=3] (28) bracket <= B_n bracket in IV[5.93158308731198, 5.93158308731198] B_n=6
+   ok   [n>=3] 2^n RHS(9) <= bracket * p 
+   ok   [n>=3] remaining tails <= C{...} p 
+   ok   END: 2^n RHS(9) <= B_n p <= 2^n centre and falsifier slack >= 0 
+   ok   (24): v p_x >= E[1_{Y>0} Y (f(Y)-f(-Y))] = F'(0) 
+   ok   Q_Y(x+1) <= v p_x/(x+1) 
+   ok   F(0) <= (1+v) p_x 
+   ok   (23) at t=0 
+   ok   (23) at t=1 
+   ok   (23) at t=2 
+   ok   integrated (23): F(D) e^{-vD^2/2} <= F(0) + v p_x J  (D=2) 
+   ok   Q_Y(T) <= e^{-DT} F(D) for all used T >= x+1 (D=2) 
+   -> ok  n=3 v>=10:False  p=0/1  2^n*centre=0  2^n*RHS(9)=0  (counts over 2^|small|)
+v>=10 and n=3 together  w=[149, 141, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 24, 24, 32]
+   ok   split agrees with falsifier (n, v>=10) 
+   ok   centre count = sum over assignments of window counts = falsifier centre 
+   ok   number of balanced assignments = B_n 6
+   ok   every balanced |Z| <= (Delta+eta) h 
+   ok   2^n centre >= B_n p centre=2094 B_n*p=1260
+   ok   (26): every one-sided threshold >= (v+Delta+2j+z_k) h 
+   ok   2*sum of one-sided tail counts = falsifier t2+t3+t4 0
+   ok   [v>=10] C_eta(1,v) <= e^{-v/2}(1+v+v e^{2/v}) <= e^{-v/2}(1+9v/4) < 1/6 C in IV[0.120736189182892, 0.122858844978137]
+   ok   [v>=10] all thresholds >= (x+1) h 
+   ok   [v>=10] (25) with D=1 for every (assignment, threshold) 
+   ok   [v>=10] 2^n RHS(9) <= (1+e^-2)^n p <= B_n p tails2=0 p=210
+   ok   [n>=3] (27): Q(T)+Q(T+1/2) <= 2p 0+0 vs 2*210
+   ok   [n>=3] j=0 first two tails <= Q(T), Q(T+1/2) 
+   ok   [n>=3] true C_eta(D,v) <= table constant D=3/2 C in IV[0.420795267977842, 0.432119666043399] table 31/8
+   ok   [n>=3] remaining thresholds >= (x+1) h 
+   ok   [n>=3] (25) for every remaining (assignment, threshold) 
+   ok   [n>=3] (28) bracket <= B_n bracket in IV[5.89020386177914, 5.89020386177914] B_n=6
+   ok   [n>=3] 2^n RHS(9) <= bracket * p 
+   ok   [n>=3] remaining tails <= C{...} p 
+   ok   END: 2^n RHS(9) <= B_n p <= 2^n centre and falsifier slack >= 0 
+   ok   (24): v p_x >= E[1_{Y>0} Y (f(Y)-f(-Y))] = F'(0) 
+   ok   Q_Y(x+1) <= v p_x/(x+1) 
+   ok   F(0) <= (1+v) p_x 
+   ok   (23) at t=0 
+   ok   (23) at t=3/4 
+   ok   (23) at t=3/2 
+   ok   integrated (23): F(D) e^{-vD^2/2} <= F(0) + v p_x J  (D=3/2) 
+   ok   Q_Y(T) <= e^{-DT} F(D) for all used T >= x+1 (D=3/2) 
+   ok   (23) at t=0 
+   ok   (23) at t=1/2 
+   ok   (23) at t=1 
+   ok   integrated (23): F(D) e^{-vD^2/2} <= F(0) + v p_x J  (D=1) 
+   ok   Q_Y(T) <= e^{-DT} F(D) for all used T >= x+1 (D=1) 
+   -> ok  n=3 v>=10:True  p=210/1024  2^n*centre=2094  2^n*RHS(9)=0  (counts over 2^|small|)
+n=6 with small part  w=[60, 55, 14, 13, 13, 12, 12, 11, 3, 3, 2, 2, 1, 1]
+   ok   split agrees with falsifier (n, v>=10) 
+   ok   centre count = sum over assignments of window counts = falsifier centre 
+   ok   number of balanced assignments = B_n 20
+   ok   every balanced |Z| <= (Delta+eta) h 
+   ok   2^n centre >= B_n p centre=1048 B_n*p=900
+   ok   (26): every one-sided threshold >= (v+Delta+2j+z_k) h 
+   ok   2*sum of one-sided tail counts = falsifier t2+t3+t4 0
+   ok   [n>=3] (27): Q(T)+Q(T+1/2) <= 2p 0+0 vs 2*45
+   ok   [n>=3] j=0 first two tails <= Q(T), Q(T+1/2) 
+   ok   [n>=3] true C_eta(D,v) <= table constant D=2 C in IV[3.18490576953191, 3.22938100237834] table 9
+   ok   [n>=3] remaining thresholds >= (x+1) h 
+   ok   [n>=3] (25) for every remaining (assignment, threshold) 
+   ok   [n>=3] (28) bracket <= B_n bracket in IV[6.83287365522133, 6.83287365522133] B_n=20
+   ok   [n>=3] 2^n RHS(9) <= bracket * p 
+   ok   [n>=3] remaining tails <= C{...} p 
+   ok   END: 2^n RHS(9) <= B_n p <= 2^n centre and falsifier slack >= 0 
+   ok   (24): v p_x >= E[1_{Y>0} Y (f(Y)-f(-Y))] = F'(0) 
+   ok   Q_Y(x+1) <= v p_x/(x+1) 
+   ok   F(0) <= (1+v) p_x 
+   ok   (23) at t=0 
+   ok   (23) at t=1 
+   ok   (23) at t=2 
+   ok   integrated (23): F(D) e^{-vD^2/2} <= F(0) + v p_x J  (D=2) 
+   ok   Q_Y(T) <= e^{-DT} F(D) for all used T >= x+1 (D=2) 
+   -> ok  n=6 v>=10:False  p=45/64  2^n*centre=1048  2^n*RHS(9)=0  (counts over 2^|small|)
+RESULT failures=0

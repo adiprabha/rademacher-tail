@@ -61,6 +61,8 @@ def cos_pt(x):
     """Enclosure of cos(x) for an exact rational x, |x| <= 40."""
     x = abs(F(x))
     assert x <= 40
+    if x == 0:
+        return F(1), F(1)
     x0 = dn(x)                      # 0 <= x - x0 <= ULP, |cos x - cos x0| <= ULP
     X = x0.numerator * (P // x0.denominator)   # integer, x0 = X / P
     ylo = (X * X) // P              # floor(x0^2 P)

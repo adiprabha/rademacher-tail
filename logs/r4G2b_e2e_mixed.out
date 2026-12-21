@@ -1,0 +1,10 @@
+  fixture [1, 1, 1] -> n=1
+  fixture [15, 15, 5, 2] -> n=2
+  fixture [1, 1, 1, 1] -> n=2
+  fixture [2, 2, 1, 1, 1, 1] -> n=3
+  fixture [3, 3, 2, 1, 1] -> n=3
+  fixture [5, 5, 3, 3, 1, 1, 1, 1] -> n=2
+e2e: 20000 admissible vectors fully checked (28911 generated); classification counts {'n=3': 5994, 'n=2': 10205, 'n=1': 9795, 'n=0': 1362, 'v>10': 246}
+  details: {'(9) tight (slack 0)': 3239, 'H2 region (v>10)': 246, 'atom of R exactly at the closed endpoint h': 167, 'atom of R exactly on a strict cutoff': 44, 'n1 EH=0': 2603, 'n1 row instances': 9854, 'n2 large regime': 7413, 'n2 row instances': 7414, 'n2 small regime': 2375, 'n2 v+x^2=1 exactly': 5, 'n2 v=0': 425}
+  distinct n=1 rows exercised: 76 of 84; distinct n=2 rows exercised: 16 of 16
+  all chain inequalities held (0 failures)

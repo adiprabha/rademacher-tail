@@ -1,0 +1,12 @@
+6.1 cells: 304 script tighter than text in 0 cells; max excess 0.0 (None, None, None) ; max script looseness 6.897e-08
+6.1: script setup() equals own setup on all 113 leaves; 452 (x_i, alias) pairs: x_i >= cos(omega t_i), alias >= true value
+  c=31/100 rows own=211 script=211
+  c=8/25 rows own=246 script=246
+  c=33/100 rows own=252 script=252
+  c=17/50 rows own=281 script=281
+  c=347/1000 rows own=281 script=281
+6.2 cells: 20336 script tighter than text in 0 cells; max excess 0.0 (None, None, None) ; max script looseness 2.871e-01
+6.2 rows only in own list: 0  rows only in script list (extra rows, harmless): 0
+6.2: script setup() equals own setup on all 120 leaves; 480 (x_i, alias) pairs checked
+delta in [0.138701662410, 0.138701662410]; 1/delta^2 = 51.9800 (so |I| <= 51); 15*omega*347/1000 = 3.92977 < 3pi/2 = 4.71239
+script delta (lower) = 0.138701662406

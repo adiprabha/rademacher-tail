@@ -1,10 +1,54 @@
 # Audit R4-G2a: external_round4.md Sections 4 (n = 1) and 5 (n = 2)
 
-Auditor: R4-G2a (reviewer; did not write the document). Model: claude-fable-5-2.
-Started 2026-12-21T20:33:35Z. HINTS.md NOT opened (task rule), no other audit_r4_* memo opened, no src/r4G* file of another auditor opened.
+Auditor: R4-G2a (reviewer; did not write the document). Model: claude-fable-5-2. 2026-12-21, 20:33Z-21:10Z (memo complete 21:09Z; deadline 23:45Z).
+Audited: memos/external_round4.md (sha256 d9c7b6da...bcf6b9) lines 205-413; src/ext_round4/one.py (sha256 ec02d1e0...f8f6ab), two.py (sha256 d77f7b46...dc1a8c).
+HINTS.md NOT opened (task rule). No other audit_r4_* memo and no other auditor's src/r4G* file opened. Nothing came from stored memory (none exists).
+Section 3 (blind proofs) was written and closed (20:45Z) BEFORE the document or the scripts were opened; it is kept verbatim, with one erratum marked as such.
 
-STATUS OF THIS FILE: written incrementally. Sections 1, 2, 4-7 are filled in at the end; Section 3 (blind proofs) was
-written BEFORE opening memos/external_round4.md or src/ext_round4/*.py.
+## 1. Verdict for group G2
+
+**No disputed step.** `first_disputed_step`: null.
+Every statement G2.1-G2.10 was rederived; the code of one.py and two.py checks exactly the inequalities the text states (no UNSAFE mismatch);
+my own verifiers, written from the text, reproduce both counts (84 rows / 1,034,734 and 16 rows / 28,800) and agree with the external
+verifiers on 59 + 70 + 1,270 single-number mutations apart from one benign structural case (Section 4).
+
+Precise claim supported (status proposal in Section 7), for real unit vectors with h > 0, in the notation of packet section 0:
+ (N1) n = 1 and 0 <= v <= 10  =>  (9).   Self-contained: uses neither H2 nor any induction nor Keller-Klein.
+ (N2) n = 2 and 0 <= v <= 10  =>  (9).   The branch 0 < v + x^2 <= 1 uses EITHER Keller-Klein Thm 1.2 OR TARGET for a vector with two fewer coefficients.
+ With H2 (v >= 10) this gives (9) for n = 1, 2 and all v >= 0. (H1 in scaled form, "(9) <=> four two-sided tails sum <= 1 <=> TARGET", is a two-line
+ conditioning on e_1, e_2 which I rederived; the repo's C-0013 was not re-audited.)
+
+Provisos, not disputes:
+ * Induction route of G2.7 is well-founded only if H2/Theorem 3, Section 3 and Section 6 never invoke TARGET for vectors with >= k coefficients.
+   That is outside G2 (G1/G3 and the T3 audits). The Keller-Klein route needs no induction, so (N2) does not depend on this.
+ * Presentational gaps in the text, all harmless and all enforced or irrelevant in the code: (i) the count #{q <= i} in D_i needs integer
+   thresholds - true because N in {8,16,32,64} is even, not said in the text; (ii) V > 0 is needed (g has 1/V), not said in Section 4;
+   (iii) E >= 4 is required but never used; (iv) l. 335 "at least three are >= 5" (five are); (v) U denotes Var(R)/h^2 in Sections 2/4 but
+   Var(R)/h^2 - L in Section 5.
+
+Worst examples. (9) is attained with equality inside both cases (three equal weights: n = 1, v = 0; (15,15,5,2): n = 2, v = 0; and every vector
+whose winning patterns are exactly (+,+,+,*), found at random in run B7), always with zero tail mass and zero central mass. With positive tail
+mass the reduced claims have margin on everything scanned: min central/tails = 3/2 (n = 1: Y = three steps 3/4, l -> 0+, v = 27/16) and
+min P_x / E N_w = 3 (n = 2: steps 1, 3/4, 3/4, 3/4, x = 0). The certificates themselves are tight: one.py's tightest corner test has relative
+slack 2.4e-6 (row 43), two.py has two exact ties (rows 0, 1) and 617 of 1,270 single-entry +-1 perturbations are rejected.
+Falsification tests run: Section 5. Next step: Section 6, last line.
+
+## 2. Per-statement table
+
+| id | statement (short) | status | note |
+|---|---|---|---|
+| G2.1 | (9) <=> Pr(l<=Y<=l+2) >= sum of six one-sided tails | PROVED-BLIND | |
+| G2.2 | dominations A, B, C; "+c" thresholds exceed by 2c >= 2; safe direction; all admissible (a,b,c,v) | PROVED-BLIND | exact identities; 121,703 random admissible parameter sets incl. c -> 1+, d = 0, v = 0, b = c: no violation, A and B attained |
+| G2.3 | translated certificate principle | PROVED-BLIND | needs g >= 0, V >= 0, hypothesis 2 for all real s; empty sum OK |
+| G2.4 | rectangles, extra sign, J <= H(z) resp. J <= 2E[H(z)|X] pointwise, closed/open endpoints as written | PROVED-BLIND | 3,909 random rectangles x all break points +-1e-9: no violation |
+| G2.5 | integer conditions => both hypotheses at all real points | PROVED-BLIND | side conditions: integer thresholds, V > 0, exterior cells in the corner tests, G_M >= 0 - all enforced by one.py |
+| G2.6 | conditioning identity for n = 2; v = 0 | PROVED-BLIND | |
+| G2.7 | P_x >= 1/2; induction; twelve cutoffs s_j >= sqrt(jv); E#{cutoffs < Y} <= 1/2 | PROVED-BLIND (KK route, cutoffs, own TARGET route); document's TARGET route W + s e' VERIFIED-AFTER-READING | induction well-founded, auxiliary vector has k - 2 coefficients in every sub-case; proviso above; KK Thm 1.2 wording confirmed at the source |
+| G2.8 | identities, t_2 - L >= L - 1, U >= x + w, absorption with atoms at L-1, L+1 | PROVED-BLIND | 99,948 random symmetric laws with atoms at L-1, L+1, tau: no violation |
+| G2.9 | tuple S(w): twelve cutoffs, matching, each lower bound | PROVED-BLIND | bijection listed in Section 3; no hypothesis beyond d >= 0, x >= 0, c_2 >= 1, v + x^2 >= 1; 200,000 random parameter sets: every entry holds, every entry is approached (slack ~1e-12) |
+| G2.10 | (S2) => E H_l(Y-x) >= x E g(Y-x) >= 0; cell bound A_i; rays; constant 12; corner constant | VERIFIED-AFTER-READING | my blind proof missed that pairs in the same right ray need A_M >= 0 (10 g(10) >= 12); the document has it (l. 394, 403) and two.py checks it. Everything else PROVED-BLIND |
+
+Packet transcription slips (sections 0, G2): none. (Packet G2.5 abbreviates the corner sets; packet G2.7 does not name the auxiliary sum.)
 
 ---------------------------------------------------------------------------------------------------------------
 
@@ -135,6 +179,7 @@ u J^2 (gamma(tau) - gamma(sigma)) <= 4 (tau - sigma)(A_i + A_j): matches. Affine
 points because the separation 2J is an integer; pairs i <= j <= i + 2J, corners a in {i,i+1}, b in {j,j+1}, 0 < b - a <= 2J; exterior cells
 contribute the single corner -J resp. M (monotonicity in sigma resp. tau follows from G nondecreasing and the test itself).
 "10 g(10) >= 12" (A_M >= 0) is NOT needed by this derivation; only the corner tests are.
+[ERRATUM marker inserted 21:05Z; the error was found and recorded at 20:49Z in Section 3b (bullet "G2.10"): the last sentence is wrong. Blind text above left unchanged.]
 
 (Blind numerical attacks: Section 5, runs B1-B6. Stage 1 closed at the time recorded there.)
 
@@ -148,3 +193,137 @@ random rational n = 1 / n = 2 vectors with <= 9 small steps: 0 violations, four-
 tolerate equality).
 
 ---------------------------------------------------------------------------------------------------------------
+
+## 3b. Stage 2 notes (document lines 1-90 and 205-413 read 20:45Z-20:49Z, after Stage 1 was closed)
+
+Source confirmed: Keller, Klein, "Proof of Tomaszewski's Conjecture on Randomly Signed Sums", arXiv:2006.16834v4 (3 Aug 2021),
+https://arxiv.org/pdf/2006.16834v4 , page 2, Theorem 1.2, eq. (1): "Let X = sum_{i=1}^n a_i x_i, where sum a_i^2 = 1 and {x_i} are independent
+and uniformly distributed in {-1,1}. Then Pr[|X| <= 1] >= 1/2." Read 2026-12-21T20:47Z (PDF pages 1-2 only). Wording matches the use at line 333.
+
+Differences between my blind derivation and the document:
+ * G2.7, TARGET route. Document (l. 321-331) uses the auxiliary sum W + s e' with s = sqrt(v + x^2) (norm sqrt2 s, threshold 2s), giving
+   Pr(W > s) <= 1/4. My blind route used W + 1*e' (threshold sqrt(2(1+s^2)) <= 2). Both are correct; the document's is cleaner. Coefficient count:
+   original = 4 + m, auxiliary = 2 + m ("two fewer", l. 321) -- agrees. s > 0 is why "0 < v + x^2" is assumed.
+ * G2.7, induction, set up precisely for the document's auxiliary vector. T(k): "Pr(sum_{i<=k} a_i e_i > sqrt2 |a|) <= 1/8 for every real vector
+   of length k" (zero vector: strict tail 0). Strong induction on k. A length-k vector with n = 2 has k = 4 + m (m >= 0 small coefficients, zeros
+   allowed); the auxiliary vector (x, s, small coefficients) has length 2 + m = k - 2 and norm sqrt2 s > 0, so T(k-2) gives Pr(W + s e' > 2s) <= 1/8.
+   Sub-cases: x = 0 (a zero entry, or drop it: k - 3); Y with one step (m = 1: length 3 < 5); m = 0, v = 0, 0 < x <= 1 (auxiliary (x,x), length 2 < 4;
+   also trivial directly). In counting NONZERO coefficients the auxiliary count is 1 + [x>0] + m' <= k' - 2 as well. The branch is entered only from
+   n = 2; H1 is a per-vector equivalence; n = 1 and the certificate branch of n = 2 use no induction. Circularity with Theorem 3: the registry line
+   of C-0062 lists only C-0013 as dependency and states Theorem 3 for all real vectors unconditionally; I did not read its proof (proviso, Section 1).
+ * G2.7, cutoffs. Document claims "at least three are >= 5"; I get five (> 5). Either suffices.
+ * G2.10. **My blind derivation was incomplete at one point**: I wrote that "10 g(10) >= 12" (A_M >= 0) is not needed. It IS needed:
+   (S2) must also hold for two points in the same exterior ray t >= 10, where the secant slope is 0 and the right side is bounded below only by
+   A_M/(JB). The document covers this at l. 403 ("both lower bounds are nonnegative") using l. 394 ("10 g(10) >= 12"). For interior cells the
+   same-cell requirement A_i >= 0 follows from the corner test (a,b) = (i,i+1) because G is nondecreasing. So the correct list of side conditions
+   for (S2) is: G_{-J} = 0, G nondecreasing, A_M >= 0, plus the corner tests. Stage 3 checks that two.py enforces A_M >= 0 (it does, twice).
+   Analogue for n = 1: same-cell pairs need g >= 0 on both exterior cells, i.e. G_M >= 0 and G_{-L-1} = 0 (both enforced).
+ * Everything else (G2.1-G2.6, G2.8, G2.9 incl. the matching "increments 0, 2c_2, 2c_1, 2L") coincides with the blind derivation.
+Packet transcription slips in sections 0 / G2: none found (packet G2.5 abbreviates the corner sets p in {i,i+1}, q in {j,j+1}, 0 < q-p <= 2R).
+
+---------------------------------------------------------------------------------------------------------------
+
+## 4. Code versus text (Stage 3; one.py and two.py read in full after Stage 2)
+
+one.py (text l. 248-290). "same" = identical inequality/convention.
+
+| item | text | code (line) | verdict |
+|---|---|---|---|
+| mesh N | "each N divides 64" | N in (8,16,32,64) (22) | code stronger (safe); also makes N/2 and hence every threshold an integer, which D_i needs |
+| rectangles | closed, a_0/N <= v <= b_0/N, r/N <= w <= R/N | 0 <= a < b <= 10N, 0 <= r < R <= N (22-23) | code stronger (safe) |
+| coverage of [0,10]x[0,1] | every elementary 1/64 square | set of (i,j), i in [ah,bh), j in [rh,Rh), h = 64/N; |set| = 640*64 required (25, 55) | same. Really every square: the range checks confine indices to [0,640)x[0,64), so the count forces all 40,960; each closed square lies in a closed rectangle, so boundaries are covered. Own check by coordinate compression of the exact edges (22 x 13 cells): covered |
+| T_0 | A_0, B_0, C_0 and +2N | 33-36 (N//2 exact) | same |
+| doubled list, r > 0 | q - R and q + 2r - R, with multiplicity | 38 (12 entries) | same |
+| L, M | L = 0 or R; M = EN | 27-28 | same |
+| V | b_0 N - r^2 | 26; V > 0 required (29) | same; V > 0: text silent, code stronger (needed) |
+| F table | integers, nonnegative nondecreasing, F_{-L} = 0, indices -L..M | 29-31 | same (nonnegativity follows from F_{-L} = 0 and monotonicity) |
+| E >= 4 | required | 23 | same (not used by the proof) |
+| D_i | two indicators minus #{q <= i} | 42-43 | same; equals the exact infimum of the text's J on the cell in all 9,630 cells |
+| G_i, G_{-L-1} = 0, G_M = M F_M - NS|T| | l. 279-282 | 40, 44, 45 (|T| = len(thresholds) = 6 or 12) | same |
+| all G_i >= 0 | "each G_i is checked nonnegative" | 46, includes both exterior indices | same |
+| corner tests | cells i <= j <= i+2R; p in {i,i+1}, q in {j,j+1} within [-L,M]; 0 < q-p <= 2R | 47-53: i in [-L-1,M], j in [max(i,-L), min(i+2R,M)] | same (the skipped cell pair (-L-1,-L-1) has no corner pair with q > p) |
+| count | 1,034,734 | returned | same; reproduced by my enumeration (by corner pair, then by cells) |
+
+two.py (text l. 370-411).
+
+| item | text | code (line) | verdict |
+|---|---|---|---|
+| coverage 1 <= w <= 10 | "16 rows covering" | exact chain l == last < u from 8 to 80 (25, 29-31, 56) | code stronger (safe): it also rejects a harmless over-reach (mutation "row 15 u -> 81": ext REJECT, own ACCEPT) |
+| S(l/8) | tuple l. 355-359 | cuts = 8 S(l/8) (34-35) | same, entry by entry |
+| extension of G | repeat last numerator; constant on both rays | clamp (37-38) | same |
+| g = 0 at -1 | l. 394 | G[0] == 0 required (32) | same - checked |
+| 10 g(10) >= 12 | l. 394, used l. 403 | 10*G[-1] >= 12*B required (32); also forced by the test (i,j,a,b) = (M,M,M,M+1) | same - CHECKED, not assumed. Tightest rows: 12.02 (row 11), 12.14 (row 15) |
+| monotone | nonnegative nondecreasing | G == sorted(G) (32) | same |
+| A_i | l. 399-400, count "J s < i+1" | lower(i): t*J < 8*(i+1) (40-45) | same (exact; no integrality needed) |
+| A_{-J-1} = 0 | set to 0 | generic formula, = 0 because G[0] = 0 and all cuts > 0 | same value |
+| A_M | M G_M - 12JB | h = -12 at i == M | same |
+| corner tests | a in {i,i+1}, b in {j,j+1}, 0 < b-a <= 2J, G extended constantly | 47-55, corners NOT clipped | same as the text; contains redundant corners a = -J-1, b = M+1; skips the cell pair (-J-1,-J-1) (one trivial 0 <= 0 per row) |
+| count | 28,800 | returned | same; my count 28,800 (28,816 if the trivial pair is included) |
+| J, B positive; integer table | silent | J > 0, B > 0 (29); no type check | code stronger / text silent (literals are ints; my verifier checks types) |
+
+UNSAFE mismatches: **none**.
+
+## 5. Runs (all in logs/runs.jsonl with command, seed, wall time, output sha256; exact int/Fraction arithmetic throughout)
+
+| # | UTC | command | result | log (sha256 prefix) |
+|---|---|---|---|---|
+| B1 | 20:41 | `python3 -m src.r4G2a_blind dom 41 200000` | 121,703 admissible, 0 violations | logs/r4G2a_blind_dom.out (61a5e5658c73) |
+| B2 | 20:42 | `... tuple 42 200000` | 200,000, 0 violations | r4G2a_blind_tuple.out (95234136b157) |
+| B3 | 20:43 | `... small 43 200000` | 158,914, 0 violations | r4G2a_blind_small.out (68fa1d212d02) |
+| B4 | 20:43 | `... window 44 4000` | 3,909, 0 violations | r4G2a_blind_window.out (0ead1fb8dc9d) |
+| B5 | 20:43 | `... absorb 45 100000` | 99,948, 0 violations | r4G2a_blind_absorb.out (3d3514279ed2) |
+| B6 | 20:43 | `... cells 46 2000` | 2,000 random rows, 0 violations | r4G2a_blind_cells.out (b667fae1b32c) |
+| B7 | 20:44 | `... e2e1 47 20000` | (9) exact on 12,275 n = 1 vectors, max four-tail sum = 1 | r4G2a_blind_e2e1.out (421d6627f6d1) |
+| B8 | 20:44 | `... e2e2 48 20000` | (9) exact on 18,653 n = 2 vectors, max = 1 | r4G2a_blind_e2e2.out (78d91a17050a) |
+| V1 | 20:50 | `python3 -m src.r4G2a_ver1 verify` | ACCEPT, 84 rows, 1,034,734 | r4G2a_ver1_verify.out (e2f3cddf90bc) |
+| V2 | 20:50 | `... ver1 cont 51 400` | 33,600 + 33,600 real points/pairs, both hypotheses hold | r4G2a_ver1_cont.out (da97264ea35f) |
+| V3 | 20:50, 21:01 | `... ver1 e2e 52 12`, `e2e 55 60` | 1,008 + 5,040 sign sums: E J >= lambda E f, E J <= (1 or 2) E H | r4G2a_ver1_e2e.out (e2b8641e0921), _s55 (e955db25964e) |
+| V4 | 20:51 | `python3 -m src.r4G2a_ver2 verify` | ACCEPT, 16 rows, 28,800 | r4G2a_ver2_verify.out (26a65e7e863a) |
+| V5 | 20:51 | `... ver2 cont 53 3000` | 48,000 cell-bound points, 48,000 (S2) pairs with the true Phi | r4G2a_ver2_cont.out (0809c4bb0622) |
+| V6 | 20:51, 21:01 | `... ver2 e2e 54 150`, `e2e 56 600` | 2,400 + 9,600 sums: E H_l(Y-x) >= x E g(Y-x) >= 0 | r4G2a_ver2_e2e.out (f4a9977d9dd5), _s56 (cc6cb54a1dca) |
+| V8 | 21:06 | `python3 -m src.r4G2a_ver1 half` | EXHAUSTIVE on the half-integer grid, real f, g, J (non-corner points, both rays): 27,376 hypothesis-1 points, 1,603,648 hypothesis-2 pairs, 0 violations | r4G2a_ver1_half.out (9dea3d3f355e) |
+| V9 | 21:06 | `python3 -m src.r4G2a_ver2 half` | EXHAUSTIVE on mesh 1/(4J), true Phi, y in [-3,13]: 4,624 cell-bound points, 183,808 (S2) pairs, 0 violations | r4G2a_ver2_half.out (6636db909125) |
+| V7 | 20:57 | `python3 -c ...` (slack listing, in runs.jsonl) | ties in rows 0, 1; A_M margins | r4G2a_ver2_slack.out (be81cb36ad47) |
+| M1 | 20:55 | `python3 -m src.r4G2a_mut n2 61 60` | 70 mutations: 69 agree (53 rejected by both), 1 benign disagreement; exhaustive +-1 on all 635 G entries: 1,270 mutations, 0 disagreements, 617 rejected by both | r4G2a_mut_n2.out (9b0a65e7400e) |
+| M2 | 20:58 | `python3 -m src.r4G2a_mut n1 62 30` | 59 mutations: 59 agree, 41 rejected by both; acceptance thresholds identical (row 0 F[10]: 1,861,011; row 43 F[14]: 6,567) | r4G2a_mut_n1.out (c620fd47a964) |
+| S1 | 20:59, 21:02 | `python3 -m src.r4G2a_scan n1 72 400`, `n1 73 4000` | reduced claim E H(Y-l) >= 0 for all l > 0 on 2,266 + 5,866 lattice sums: 0 violations, min central/tails 3/2 | r4G2a_scan_n1.out (9d4b64dcfb93), _s73 (4ea6b953b38b) |
+| S2 | 20:59, 21:02 | `... scan n2 72 400`, `n2 73 4000` | reduced claim E N_w(Y-x) <= P_x for all admissible x: 0 violations, min ratio 3 | r4G2a_scan_n2.out (c85457bef8dd), _s73 (0830f8056e7b) |
+| F | 21:02 | `python3 -m pytest tests -q` | 40 passed, 2 skipped | (stdout only) |
+
+Mutation test, required form: perturbing ONE number is rejected by BOTH verifiers e.g. for one.py row 43 F[15] += 6565 and row 67 F[8] += 9,217,975,
+and for two.py row 10 G[40] += 1; both verifiers accept row 67 F[8] += 9,217,974, i.e. they switch at the same integer.
+The external verifiers were called in-process on copies; baseline returns (84, 1034734) and 28800.
+
+## 6. What I did NOT check
+
+* H1 as registered (C-0013), H2 / Theorem 3 (C-0062), document Sections 2-3 (n = 0, zero.cpp), Sections 6-7 and the circularity of Section 6. Document
+  lines 91-204 and 414-755 were not read. The well-foundedness of the induction route in G2.7 depends on those parts (proviso in Section 1).
+* The proof of Keller-Klein; only the wording of Theorem 1.2 was read (arXiv v4, pp. 1-2). Journal publication status not verified.
+* verify.py was not run as a subprocess; conditional.py, conditional_extension.py, global_bound.py, zero.cpp not opened.
+* How the tables were found (LP search) - irrelevant to correctness.
+* No proof assistant. The rederivation is by one reviewer; random exact tests and scans are evidence, not proof. CPython integer arithmetic is trusted.
+* Whether the 84 / 16 rows are economical, or whether the bounds A, B, C, S(w) are optimal.
+Uncovered regions for G2: none inside n in {1,2}, 0 <= v <= 10 (nothing to add to logs/uncovered.md).
+Next step: have the second G2 auditor's counts compared with V1/V4, and let the G1/G3 and T3 audits settle the proviso on the induction route; if the
+director prefers not to carry that proviso, cite Keller-Klein for the branch 0 < v + x^2 <= 1 and record the dependency in the claim.
+
+Protocol notes / deviations.
+1. Importing src.ext_round4.one / two wrote the git-ignored bytecode files one.cpython-313.pyc (20:50:25Z) and two.cpython-313.pyc (20:51:32Z) into the
+   pre-existing src/ext_round4/__pycache__/. No source file was touched (sha256 above, unchanged at 20:56Z). Later runs set PYTHONDONTWRITEBYTECODE=1.
+2. Read beyond the listed scope: src/ext_round4/verify.py and verification.txt (driver and its log; nothing mathematical).
+3. Two diagnostics were not passed through runlog: a `python3 -c` listing the size of the random family in r4G2a_scan (20:59Z, feeds no claim) and
+   read-only listings of runs.jsonl / claims.jsonl. The first scan run (seed 71) is in runs.jsonl but its output file was overwritten by the seed-72
+   rerun after I added the ratio statistic.
+4. The arXiv PDF was saved by the fetch tool outside the repo (tool-results directory); pages 1-2 read.
+5. Stage order: Stage 1 was closed at 20:45Z before anything else was opened. The document (l. 1-90, 205-413) was read at 20:45Z; one.py and
+   two.py were opened at 20:46Z in the same step as the arXiv fetch, i.e. BEFORE the Stage 2 comparison notes were written (20:49Z). So Stage 2
+   and Stage 3 reading overlapped; the blind stage is unaffected.
+6. At 21:07Z a `ps` listing (to confirm that none of my processes was left running) displayed the command lines of other auditors' running jobs,
+   including run descriptions of R4-G2b. No memo, log or source file of another auditor was opened; my verdict and this memo were complete before that.
+7. Budget: no subagent calls made by this auditor. No git add/commit/push. claims/claims.jsonl, src/ext_round4/*.py, memos/external_* not edited.
+
+## 7. Draft claims.jsonl records (NOT written to claims/claims.jsonl)
+
+{"id": "C-00xx (director to assign)", "statement": "Section 4 of memos/external_round4.md: for every real unit vector with h = sqrt2 - a_1 - a_2 > 0, exactly one residual coefficient a_i > h (i >= 3) and v = h^-2 sum_{i>=3, a_i<=h} a_i^2 in [0,10], inequality (9) holds (closed central interval, strict tails); equivalently Pr(sum a_i e_i > sqrt2) <= 1/8 for these vectors.", "assumptions": "none (H2 is not used for v <= 10; the equivalence with TARGET is the scaled form of C-0013)", "boundaries": "n = 1, 0 <= v <= 10, all real coefficients incl. c -> 1+, d = 0, v = 0, atoms at every endpoint; v > 10 is NOT covered here (needs C-0062)", "status": "CHECKED (proposed by reviewer; glue rederived blind, certificate re-verified by independent code)", "author": "external round 4 (memos/external_round4.md lines 205-290; src/ext_round4/one.py)", "reviewer": "auditor R4-G2a (memos/audit_r4_G2a.md)", "dependencies": ["C-0013"], "first_disputed_step": null, "provenance": "python3 -m src.r4G2a_ver1 verify -> 84 rows, 1,034,734 comparisons, output sha256 e2f3cddf90bc...; mutation agreement logs/r4G2a_mut_n1.out sha256 c620fd47a964...", "next_test": "second independent verifier count; scan of the reduced claim E H(Y-l) >= 0 on non-lattice sums", "created": "2026-12-21", "updated": "2026-12-21"}
+
+{"id": "C-00xx (director to assign)", "statement": "Section 5 of memos/external_round4.md: for every real unit vector with h > 0, exactly two residual coefficients > h and v in [0,10], inequality (9) holds; equivalently Pr(sum a_i e_i > sqrt2) <= 1/8 for these vectors.", "assumptions": "For the branch 0 < v + x^2 <= 1 (x = (a_3 - a_4)/h): Keller-Klein Theorem 1.2 (arXiv:2006.16834v4 p.2: Pr(|X| <= 1) >= 1/2 for unit-variance sign sums), OR TARGET for all vectors with two fewer coefficients (strong induction; then the claim is part of the full theorem and inherits C-0062 and the n = 0 case). No assumption for v = 0 and for v + x^2 >= 1.", "boundaries": "n = 2, 0 <= v <= 10; v > 10 NOT covered here (needs C-0062); endpoint atoms at L-1, L+1, x-1, x+1 covered", "status": "CHECKED relative to the stated external theorem (proposed by reviewer); CONDITIONAL if the induction route is the one recorded", "author": "external round 4 (memos/external_round4.md lines 292-413; src/ext_round4/two.py)", "reviewer": "auditor R4-G2a (memos/audit_r4_G2a.md)", "dependencies": ["C-0013"], "first_disputed_step": null, "provenance": "python3 -m src.r4G2a_ver2 verify -> 16 rows, 28,800 comparisons, output sha256 26a65e7e863a...; https://arxiv.org/pdf/2006.16834v4 page 2 Theorem 1.2 read 2026-12-21T20:47Z; mutation agreement logs/r4G2a_mut_n2.out sha256 9b0a65e7400e...", "next_test": "second independent verifier count; confirm with G1/G3 that no other section invokes TARGET for vectors with >= k coefficients (induction route)", "created": "2026-12-21", "updated": "2026-12-21"}

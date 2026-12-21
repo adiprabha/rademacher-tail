@@ -7,10 +7,63 @@ Audited objects (sha256, taken 20:40Z 2026-12-21):
 - memos/packet_round4.md bdbca7fa…bb6b6 (director's statement packet)
 HINTS.md not opened (HINTS_STATUS.md says released: true, but the task forbids it). No network used.
 
-SECTIONS 1, 2, 4-7 ARE WRITTEN AFTER STAGE 3 (below Stage 1). STAGE 1 WAS WRITTEN FIRST.
+Timeline (date -u): start 20:33Z; Stage 1 text 20:36-20:42Z, Stage 1 run finished 20:43Z; Stage 2 (document lines 1-90, 148-156, 415-552) 20:44-20:47Z;
+Stage 3 20:47-21:10Z. Section 3 (blind proofs) was written first and is left as written; sections 0-2 and 3b-7 were written after Stage 3.
+
+## 0. One page
+
+Definitions. a_1 >= a_2 >= a_3 >= ... >= 0 finitely many, sum a_i^2 = 1, h = sqrt2 - a_1 - a_2, R = sum_{i>=3} a_i e_i, sigma^2 = Var R > 0,
+Z = R/sigma = sum u_i e_i, c_* = a_3/sigma, s = h/sigma, r = (a_1 - a_2)/h, z = 1/s + s(1-r)^2/2, y = 1/s + s(1+r)^2/2, w = 2/s + s r^2.
+Precise claim audited (G3). For every such vector:
+  G3.1  c_* <= 3/10 and s >= 3/10              =>  Pr(|Z|>=s) + Pr(|Z|>=z) + Pr(|Z|>=y) + Pr(|Z|>=w) <= 1   (closed tails; implies (9));
+  G3.2  3/10 < c_* <= 347/1000 and s >= 7/20   =>  the same.
+  G3.3  the proof of G3.1/G3.2 uses neither Sections 3-5, nor Theorem 3, nor TARGET; every box accepted by the conditional branch of zero.cpp
+        (line 190) consists of n = 0 vectors with sigma > 0, c_* <= 17/50, sqrt(2/7) <= s <= 2.
+Proof status. Every analytic step (a)-(h) rederived (section 3, 3b); no missing implication found; first_disputed_step: none.
+All 113 + 120 finite certificates re-verified with own code (Sturm instead of Bernstein, 1e-40 enclosures instead of 1e-9): CHECKED by this auditor,
+subject to the director's reconciliation with the second G3 auditor.
+Sources read (all local, no network): memos/packet_round4.md sections 0 and G3 (2026-12-21); memos/external_round4.md lines 1-90, 120-131, 140-156, 415-552
+(sha256 d9c7b6da…, dated 21 December 2026; statements at lines 419, 427-435, 437-451, 453-476, 480-552); src/ext_round4/conditional.py and
+conditional_extension.py in full; src/ext_round4/zero.cpp lines 1-52 and 140-226; verify.py and verification.txt. No URL was fetched.
+Worst example. Tightest certified region by own bound: 6.1 s in [4783/5120, 15/16], r in [0, 1/128], c = 3/10: 1 - 3.952e-06 (script's overall maximum 1 - 3.941e-06);
+6.2 s in [2249/2560, 4531/5120], r in [0, 1/64], c = 347/1000, row (k = 11, D in [sqrt 11 - 1/1000, sqrt 11]): 1 - 4.749e-06 (script's overall maximum 1 - 4.724e-06).
+Largest true value met in the exact falsification scan: closed four-tail sum 7795/8192 = 0.9515 (16 equal residual steps, s = 1, r = 0).
+Sharpness of an ingredient: the lower bound of (d) is attained (equal steps with 1/c^2 integer), so its rounding direction is tested exactly.
+Falsification tests run (all passed): explicit vectors against the scripts' enclosures (two seeds, 3582 vectors, 85520 (vector,row,frequency) comparisons, rigorous);
+exact closed four-tail sums on 63338 (law, s, r) triples; mutation of all 233 certificates (script's Bernstein test agrees with Sturm on 1864 mutants).
+Next step. Director: reconcile with the other G3 auditor; G1 must confirm that in zero.cpp `a.r[0]` is the largest residual step and `P.cap` bounds every
+unpeeled step (I checked `bounds()` and the push loop of `cover()` only as far as the interface needs).
+
+## 1. Verdict
+
+**No disputed step in group G3.**  first_disputed_step: none.
+- G3.1 and G3.2: the analytic glue is correct, and both scripts check the inequalities the text states (never a weaker one).
+- G3.3 (i) no circularity; (ii) the zero.cpp invocation lies inside the proven domain for every d >= 0 (finite d-boxes, the ray, and the
+  d -> 2-d transformed vectors, which are genuine ordered vectors); (iii) the remark is correct in its context (it needs c_* <= 347/1000), is false
+  as an unconditional statement, and is used nowhere.
+- UNSAFE code/text mismatches: none.  Non-blocking remarks: R1-R7 at the end of section 4.
+- Packet slip: G3.1 in the packet says "with no other restriction on the two leaders"; the document (line 419) says "no restriction on the two
+  leaders beyond the ordering".  The ordering a_1 >= a_2 >= a_3 IS used (z >= s, c_* <= (z-s)/2, the +3/5 terms).  No other slip found in G3.
+
+## 2. Per-item table
+
+| item | result | where | note |
+|---|---|---|---|
+| (a) thresholds, s >= 2 | PROVED-BLIND | doc 419-427 | s >= 2 needs z >= s, i.e. a_2 >= 0 (true; the text gives no reason at 427) |
+| (b) box bounds, line r >= 1, +3/5 | PROVED-BLIND | doc 427-435, 493; setup() | every argument of every max valid; line valid for all s in the box |
+| (c) c_* <= (z-s)/2, rectangle bound, rounding up, 1/5 | PROVED-BLIND | doc 435, 493 | safe by class inclusion; not applied on the line (code uses 3/10 resp. 347/1000 there) |
+| (d) low frequencies | PROVED-BLIND | doc 437-443 | lower bound attained; code evaluates it with m from the same rounded c |
+| (e) high frequencies, sign, parity enclosure | PROVED-BLIND | doc 445-451 | k = 0 is in the even maximum; infeasible k only widen |
+| (f) polynomial test, alias, cap 4 | PROVED-BLIND | doc 453-470 | bounds closed tails; final test may be <= 1 (code: < 1) |
+| (g) Bernstein, pi/cos/exp enclosures | PROVED-BLIND (method), VERIFIED-AFTER-READING (code) | doc 474-476, 550 | every rounding direction correct (table in section 4) |
+| (h) 6.2 rows | pieces PROVED-BLIND (identity, step interval, Taylor enclosure, signs, both U bounds, coverage argument); row list and fallbacks VERIFIED-AFTER-READING | doc 495-544 | k <= 51 in fact |
+| G3.3 (i) circularity | VERIFIED-AFTER-READING | doc 415-552, both scripts | external facts listed in 3b |
+| G3.3 (ii) interface | VERIFIED-AFTER-READING (proved in 3b) | zero.cpp 33-49, 176-190; doc 124, 150-156 | c_* <= 17/50, s in [sqrt(2/7), 2], sigma > 0 |
+| G3.3 (iii) remark | VERIFIED-AFTER-READING | doc 486-490, 552 | correct given c_* <= 347/1000; unused |
+| NOT-CHECKED | - | - | see section 6 |
 
 ---------------------------------------------------------------------------------------------------
-## 3. Blind proofs (Stage 1; written 20:35Z-21:00Z from packet sections 0 and G3 only, before opening the document or scripts)
+## 3. Blind proofs (Stage 1; written 20:36Z-20:42Z from packet sections 0 and G3 only, before opening the document or scripts; only this time stamp was corrected afterwards)
 
 Notation as in the packet: sigma^2 = Var R > 0, Z = R/sigma = sum u_i e_i, sum u_i^2 = 1, 0 <= u_i <= c_*,
 s = h/sigma, d = (a_1-a_2)/sigma, r = d/s, phi(t) = E cos(tZ) = prod cos(t u_i).
@@ -141,3 +194,157 @@ inequalities that are proved above; every comparison is rigorous, outward-rounde
 - (h): 414 near-equal configurations (k = 1..16) in their width-1/1000 slice, 5751 single-lobe (config, j) checks: 0 violations of the step
   intervals, the sign, or the two-sided Taylor enclosure; identity for V holds (0 failures); 399 (config, j) pairs were not single-lobe (skipped).
 (Stage-1 text above was actually written 20:36Z-20:42Z; Stage 2 started 20:44Z.)
+
+---------------------------------------------------------------------------------------------------
+## 3b. Stage 2 comparison and Stage 3 proofs (written after reading; 20:44Z-21:10Z)
+
+Stage 2. The document's arguments for (a)-(g) are the ones found blind (same concavity argument, same distance bound, same alias argument,
+same Bernstein formula).  For (h) the document's two U-bounds are exactly the two derived blind (sqrt q - 35/1000 for q = k, sqrt(q(1-delta^2)) for
+q < k).  New after reading, each rederived here:
+
+(h1) First row (k = 0, k > 16, or D <= sqrt k - 35/1000), high frequency, q = |J_t|:  U(q) = min(qc, V(q)), V(q) = sqrt q for q > 16 and
+     max(sqrt q - 35/1000, sqrt(q(1-delta^2))) for q <= 16.  Proof that sum_J u_i <= U(q): always <= q c.  If q < k some i in I\J has u_i^2 > delta^2, so
+     sum_J u_i^2 < 1 - delta^2 and Cauchy-Schwarz gives sqrt(q(1-delta^2)) (<= sqrt q).  If q = k: J = I, sum_J u_i = D; then D = 0 (k = 0), or
+     D <= sqrt k (k > 16), or D <= sqrt k - 35/1000 (row hypothesis).  The q < k part never uses the row hypothesis ("valid for any D").
+(h2) Slices.  If 1 <= k <= 16 and D > sqrt k - 35/1000 then, since D <= sqrt k and D <= k c_* <= k c, D lies in
+     [sqrt k - (f+1)/1000, sqrt k - f/1000] ∩ (-inf, kc] for some 0 <= f < 35.  The code's S = root(k) - 10^-9 - (f+1)/1000 is <= the exact left end and
+     T = min(kc, root(k) - f/1000) >= the exact right end (root rounds up by at most 10^-9), so the code's slices are supersets.  Every vector is in a row.
+(h3) Single lobe.  S/k >= (sqrt k - 36/1000)/k >= 0.2477 > delta for k <= 16 and T/k <= c, so [S/k, T/k] is inside [m_0, m_1]: the mu-interval lies in
+     the same lobe as the step interval, |cos(t mu)| is unimodal there with maximum at the lobe centre (0 or pi), and min/max over the mu-interval are
+     the far endpoint / the near endpoint or 1 if pi is inside.  The code's far distance max(|t m_0 - pi1|, |t m_1 - pi0|) is >= max_i |x - pi| on the
+     interval (case split on which side of pi each endpoint lies), its near distance max(0, tS/k - pi1, pi0 - tT/k) is <= the true one.  b uses
+     delta_hi = pi1/(30 omega) for the non-I steps and delta_lo = pi0/(30 omega) in m_0: both in the safe direction.  At j = 15 with G >= delta the
+     code's b is <= 0 and the fallback is used, as it must be.
+(h4) Fallbacks.  t c < pi/2: phi <= cos(tD/k)^k exp(-t^2(1 - D^2/k)/2) (upper Taylor bound, single lobe automatic), whose log has D-derivative
+     -t tan(tD/k) + t^2 D/k <= 0, so D = S maximises; lower bound = class bound (d).  Otherwise: enclosure of the first row (its q < k entries are
+     valid for any D, its other entries only widen) together with q = k, U = T (sum_J u_i = D <= T), placed in the even or odd maximum by parity of k.
+(h5) `E`/`ex`/`expneg` return 1 when their argument is <= 0.  Safe at every call site: the alias exponent and t^2/2 are positive by construction,
+     and every other use is an upper bound for a quantity (|phi| or exp(-t^2 V/2), V >= 0) that is <= 1 anyway.
+
+G3.3 (i) Circularity.  External facts used by the text of Section 6 and by the two scripts (exhaustive list):
+  normalisation sum a_i^2 = 1 and the ordering a_1 >= a_2 >= a_3 >= 0 (thresholds, z >= s, c_* <= (z-s)/2);  Chebyshev (s >= 2);
+  E cos(tZ) = prod cos(t u_i);  cosh y <= exp(y^2/2) (alias terms);  tan y >= y, monotonicity of tan(y)/y, (log|cos|)'' = -sec^2, Cauchy-Schwarz;
+  T_j(cos x) = cos(jx);  Bernstein basis nonnegativity and de Casteljau;  alternating-series remainders;  pi/4 = atan(1/2) + atan(1/3);  1 - y <= e^-y.
+  None is an n <= 2 result, Theorem 3, Reduction H1 or TARGET.  Section 6 proves the four-tail form of (9) directly.  The scripts import only
+  fractions, math, functools; they share no code or data with one.py, two.py, zero.cpp, global_bound.py; verify.py runs them as separate processes.
+  The certificate is invoked in exactly one place outside Section 6: zero.cpp line 190 (grep; one.py and two.py contain no reference).
+
+G3.3 (ii) Interface (zero.cpp line 190: `if(a.v.u<=896 && 10000LL*sq(c)<=1156LL*a.v.l*W) { fourier++; return; }`, W = 256, c = `m ? a.r[0].u : P.cap`).
+  Units 1/W.  Boxes: v in [a.v.l, a.v.u]/W inside [1/4, 10] (main(): i = 64..2559), v = Var(R)/h^2 (n = 0: the residual is the small part, U = v).
+  c/W is an upper bound for the largest residual step in h-units: with peeled steps it is the upper end of the first (largest) peeled interval and
+  `bounds()` caps the unpeeled steps by every peeled upper end; with no peeled step it is P.cap = min(W, bound on b, ceil sqrt(v_hi W^2)), each of which
+  bounds every step (steps <= h since n = 0; steps <= a_2; step^2 <= variance).  Hence for every vector in an accepted box
+    c_*^2 = (a_3/h)^2 / v <= (c/W)^2 / (a.v.l/W) <= 1156/10000,  c_* <= 17/50 < 347/1000;   s = 1/sqrt v >= sqrt(2/7) = 0.5345 > 7/20 (v <= 896/256 = 7/2);
+    sigma^2 = v h^2 >= h^2/4 > 0 (v >= 1/4, h > 0);  s <= 2.
+  The test does not involve d, and Section 6 covers every r = d >= 0 (rectangles r in [0,1], line r >= 1) for every ordered pair of leaders.  Finite d-boxes
+  and the ray hold genuine vectors.  A d -> 2-d transformed vector (a' = b + 2 - d, same b, same residual, 1 <= d <= 2) satisfies the normalisation
+  identity 1 + 2b = v + (d'-1)^2/2, has a' >= b >= r_1, the same v, the same steps in h-units, hence the same sigma/h, c_*, s: it is a genuine ordered
+  unit vector (after scaling) inside the domain of G3.1/G3.2, and its thresholds are <= those of the original.  So every accepted configuration is covered.
+  Assumed from G1 (not audited here): the semantics of the box (that `a.r` lists the largest residual steps in decreasing order and that the v-range
+  contains the true v).
+
+G3.3 (iii) v h^2 = sigma^2 - (sum of the n large squares) >= sigma^2 (1 - n c_*^2), so v >= (1 - n c_*^2)/s^2 for every vector.  With n <= 2,
+  c_* <= 347/1000, s < 7/20: v > 0.759182/0.1225 = 6.197 > 6.  Without c_* <= 347/1000 the statement "s < 7/20 and n <= 2 imply v > 6" is FALSE:
+  (0.63, 0.63, sqrt 0.2062) has h = 0.15421, a_3 = 0.45409 > h, n = 1, v = 0, s = 0.3396.  In the document the hypothesis is implicit (the sentence
+  follows "covers all c_* <= 347/1000").  The remark is not used in any proof step (zero.cpp forces s >= sqrt(2/7) by v <= 7/2; no other caller).
+
+## 4. Code versus text
+
+Both scripts were read in full (conditional.py 369 lines; conditional_extension.py lines 1-191 and 439-451 line by line, the 246 data lines 192-438
+checked by regular expression: 126 `None`, 120 lists of 16 integers).
+
+| # | inequality / convention | text (doc line) | code | verdict |
+|---|---|---|---|---|
+| 1 | start regions | 3/10 <= s <= 2, 0 <= r <= 1, plus line r = 1 for r >= 1 (427); 7/20 in 6.2 | `todo=[(3/10,2,0,1,False),(3/10,2,1,1,True)]`; 35/100 in 6.2 | same |
+| 2 | bisection, closed boxes, coverage | "bisected along one coordinate, keeping both halves" (474) | closed halves [l,m],[m,u]; split s iff 2(u-l) >= q-p; own walk: leaves tile the start regions exactly (measure identity), 113 + 7 skipped / 120 + 8 skipped | same; split rule and stack order: text silent (cannot affect soundness) |
+| 3 | list consumption | one entry per nonempty visited region; list fully consumed (474) | `C=certs[i]` only after setup() is not None; `i!=len(certs)` raises | same |
+| 4 | threshold lower bounds | l, z_0, y_0, w_0 (430-432); +3/5 in 6.2 (493) | setup() lines 97-99 / 164-166 | same (own setup equals script setup on all 233 leaves) |
+| 5 | cap at 4 | 453 | `t=min(t,4)` in cut(), used for x_i AND alias | same |
+| 6 | c bound, skip, rounding | min(bound, 3/10), skip if <= 0, round up to 1/1000, raise to 1/5, line 3/10 (435); 6.2: skip if <= 3/10, round up into {310,...,347}/1000, line 347/1000 (493) | setup() | same |
+| 7 | low-frequency branch | t c < pi/2 (437) | `2*t*c<=pi0` (pi0 < pi) | code stronger (safe): a frequency with pi0/2 < tc < pi/2 would get the high-frequency rule |
+| 8 | low-frequency lower bound | cos(tc)^m cos(t sqrt(1-mc^2)), m = floor(1/c^2) | degree-22 lower cos at tc (6.2: argument rounded up to 1e-9), degree-6 lower bound of cos(sqrt z) in z = t^2(1-mc^2), floor | same, rounded down (safe); degree-6 bound valid since z <= pi^2/4 |
+| 9 | low-frequency upper bound | exp(-t^2/2) | expneg / ex: exponent rounded down, reciprocal of degree-39 partial sum, ceil | same, rounded up |
+| 10 | high-frequency exponent | t^2 + k pi^2 - 2 pi t min(kc, sqrt k) (448) | `t*t+k*pi0**2-2*t*pi1*u`, u = min(ck, (isqrt(k H^2)+1)/H) | same, rounded toward the larger bound (safe) |
+| 11 | even/odd maximisation | odd and even k separately, k <= 44, 45 harmless (451) | odd k in 1..45 -> lo = -ceil(max); even k in 0..44 -> hi = ceil(max); k = 0 included | same |
+| 12 | use of enclosure | (implicit) | `z*(a if z<0 else b)`: C_j < 0 uses lo_j, C_j >= 0 uses hi_j | correct enclosure use |
+| 13 | 6.2 first row | 501-510, q up to 52 | off(): q in 0..52, U as in the text, delta^2 from below, roots from above | same |
+| 14 | 6.2 slices | 512: f = 0..34, intersect with (-inf, kc] | S = root(k) - 1e-9 - (f+1)/1000, T = min(kc, root(k) - f/1000), skip if S > T | code slightly wider (safe) |
+| 15 | 6.2 single-lobe test | 526-534 | local(): lobes decided with pi0 / pi1, b from both intervals, V_max in the lower and V_min in the upper bound, extremum at pi | same, outward |
+| 16 | 6.2 fallback, high frequency | first row's rule for q < k and q = k with U = T (536) | first row over ALL q <= 52, plus q = k with U = T | code wider (safe) |
+| 17 | 6.2 fallback, low frequency | 536-542 | `normal(t,c)[0]`, `coshigh(t*S/k)**k*ex(...)` | same |
+| 18 | row combination | max over rows after summing the 16 terms (544) | `max(sum(...) for row in rows)` | same |
+| 19 | alias terms | 2 sum exp(-(2pi/omega - t_i)^2/2) (463) | `ceil(H*2*expneg((2*pi0/w-t)**2/2))` per threshold, pi from below | same, rounded up |
+| 20 | x_i | cos(omega t_i) rounded up, degree 24, grid 1e-6 (453) | `ceil(Q*cosbd(w*t,True))` | same (checked: x_i >= cos(omega t_i) on all 932 values) |
+| 21 | Bernstein intervals | between successive values of 1, x_1..x_4, -1; integer j subtracted (474) | `bernstein([P[0]-j*H]+P[1:], b, a)` for j = 0..4, skipped when a == b; raises unless cuts are ordered and inside (-1,1) | same |
+| 22 | Bernstein coefficients, subdivision | sum_i p_i C(j,i)/C(15,i); pairwise averaging (474) | coeff[k][i] = C(k,i) M / C(15,i); sums with shifts (scaled averages); depth <= 14; a negative endpoint coefficient rejects | same |
+| 23 | pi | width 1e-10 from atan(1/2) + atan(1/3) (476) | pi0 < S_24 < S_25 < pi1 checked at import | same |
+| 24 | final comparison | "< 1" (469, 547) | `if val>=H*H: return False` | same (strict; <= 1 would suffice) |
+| 25 | region counts, largest bound | 113, 999996059169648829/1e18; 120, 999995276479364489/1e18 | replayed: identical | same |
+
+UNSAFE entries: none.  Numerical confirmation of the table: in all 304 (6.1) + 20336 (6.2) cells (c, row, j) the script's interval contains the
+interval computed from the text formulas at 1e-40 precision (logs/r4G3a_cells.out): the code is never tighter than the text.
+
+Non-blocking remarks.
+R1 (doc 427) "all four thresholds are at least s" needs z - s = 2 a_2/sigma >= 0; the reason appears only at 435/493.
+R2 (doc 495) "at most 52": in fact |I| <= 51 (1/delta^2 = 51.98).  Safe.
+R3 (doc 486-490, 552) strict inequality needs c_* <= 347/1000; unused remark (G3.3 (iii)).
+R4 (doc 476) the "degree 6" polynomial is a bound for cos(sqrt z) in the variable z; valid here because z <= (pi/2)^2.
+R5 (code) expneg/ex/E return 1 for nonpositive arguments; safe at every call site (3b (h5)) but it is a convention the text states only for 6.2 (550).
+R6 (code) coslow/coshigh raise outside [0,3]; all calls stay inside (the replay does not raise).
+R7 (text) traversal order of the tree is not specified; it only determines which polynomial is tried on which region.
+
+## 5. Runs (all logged in logs/runs.jsonl; python 3.13.18; own code src/r4G3a_*.py; rigorous = outward-rounded exact rationals)
+
+| utc | command | seed | wall s | output (sha256 prefix) | result |
+|---|---|---|---|---|---|
+| 20:37:39 | python3 -m src.r4G3a_iv | 20261221 | 0.4 | logs/r4G3a_iv_selftest.out (4e2559827bb1debf) | library self-test vs floats (sanity) OK |
+| 20:42:44 | python3 -m src.r4G3a_blind 20261221 500 | 20261221 | 211.8 | logs/r4G3a_blind_s20261221.out (4c898801d883466a) | Stage 1: 0 violations (details in section 3) |
+| 20:51:37 | python3 -m src.r4G3a_verify 61 | - | 4.5 | logs/r4G3a_verify61.out (06df3e11659ef12e) | ALL 113 regions: Sturm P >= step, bound <= 1; max 1 - 3.952e-06 |
+| 20:52:03 | python3 -m src.r4G3a_verify 62 | - | 20.0 | logs/r4G3a_verify62.out (b14c5973f48ca835) | ALL 120 regions, 211-281 rows each; max 1 - 4.749e-06 |
+| 20:54:21 | python3 -m src.r4G3a_cells | - | 33.0 | logs/r4G3a_cells.out (b776678ff96e5deb) | 20640 cells: script never tighter than text; setup/x_i/alias agree on 233 leaves |
+| 20:56:31 | python3 -m src.r4G3a_sturmtest | 7 | 1.7 | logs/r4G3a_sturm_selftest.out (69b86c3a5c3966cd) | Sturm routine: dips, touching roots, 200 random degree-15 cases OK |
+| 20:58:25 | python3 -m src.r4G3a_attack 20261221 1500 | 20261221 | 237.2 | logs/r4G3a_attack_s20261221.out (8484ece425d22340) | 2310 vectors, 55008 comparisons, 0 violations, 0 inconclusive, every vector has a row |
+| 21:00:05 | python3 -m src.r4G3a_fals | - | 13.9 | logs/r4G3a_fals.out (5396f5e3dd07c5b9) | EXACT-FINITE: 63338 triples, max closed four-tail sum 7795/8192 |
+| 21:00:12 | python3 -I -m src.ext_round4.conditional (and _extension) | - | 0.0 | logs/r4G3a_replay6{1,2}.out, overwritten | FAILED INVOCATIONS (exit 1: -I removes cwd from sys.path); my error, repeated below |
+| 21:00:21 | python3 -m src.ext_round4.conditional | - | 1.1 | logs/r4G3a_replay61.out (1f1be6cec907df8b) | "Certified boxes 113", 999996059169648829/1e18 |
+| 21:00:28 | python3 -m src.ext_round4.conditional_extension | - | 6.2 | logs/r4G3a_replay62.out (ea6ef28fdaa7ea2d) | "Certified boxes 120", 999995276479364489/1e18 |
+| 21:01:56 | python3 -m src.r4G3a_mutate | - | 43.0 | logs/r4G3a_mutate.out (7c6f2e2f60def1f1) | 1864 mutants: script Bernstein test == own Sturm test (1120 accept, 744 reject, 0 disagreement); bound test rejects 430 of 699 raised-C_0 mutants |
+| 21:05:09 | python3 -m src.r4G3a_attack 424242 800 | 424242 | 129.8 | logs/r4G3a_attack_s424242.out (94715b7868b1a510) | 1272 vectors, 30512 comparisons, 0 violations, 0 inconclusive, every vector has a row |
+
+Status labels: the analytic statements are proofs (section 3, 3b); verify61/verify62/cells/mutate are EXACT-FINITE re-verifications of all regions;
+blind/attack are NUMERICAL sampling with rigorous comparisons; fals is EXACT-FINITE on a grid.  Uncovered regions: none inside G3's stated domain
+(the tree tiles it); sampling runs do not claim coverage.
+
+## 6. Not checked
+
+- Sections 2-5 and 7 of the document; one.py, two.py, global_bound.py (only grepped for references to the conditional certificate).
+- zero.cpp beyond `bounds()` (lines 33-49), `cover()` and `main()` (176-225); `prove`, `scores`, `candidate`, `verify` not analysed; zero.cpp not compiled or run.
+  The box semantics used in G3.3 (ii) (decreasing peeled steps, v-range contains the true v) is G1's subject.
+- H1 (Reduction (9), C-0013) and Theorem 3 (C-0062): not needed by Section 6, not re-audited.
+- Vectors with infinitely many nonzero coefficients (outside the packet's setting); sigma = 0 (outside G3; trivial).
+- My interval library is validated only by float self-tests and by agreement with the scripts' independently coded enclosures in 20640 cells;
+  no proof-assistant formalisation.  Python 3.13.18 only.
+- The Stage 3 verifier was written after I had read the scripts, so it is independent in code and method (Sturm, 1e-40 enclosures, own row builder)
+  but not blind; the Stage 1 code was written blind.
+- How the certificate vectors were found (floating-point LP) is irrelevant to soundness and was not examined.
+
+### Protocol deviations
+1. Two logged invocations with `python3 -I -m ...` failed (exit 1, no module `src` in isolated mode) before the correct replays; their output files were overwritten by the replays.
+2. Beyond the lines listed for Stage 2/3 I read document lines 120-131 and 140-148 (the d -> 2-d paragraph and the n = 0 box description) and zero.cpp
+   lines 1-52 and 140-226 (constants, `bounds()`, tail of `candidate`, `prove`, `cover`, `main`): needed to prove G3.3 (ii); nothing else of Sections 3-5.
+3. The Stage 3 verifier takes the tree traversal order from the scripts (the text is silent) and parses the CERTS data out of the scripts; the cells,
+   attack and mutation runs import the external modules read-only (this may have refreshed the git-ignored src/ext_round4/__pycache__/*.pyc; the
+   sources are unchanged, sha256 rechecked at 21:00Z).
+4. src/r4G3a_iv.py was patched once (cos(0) returned exactly) after the blind, verify61, verify62 and cells runs; both versions are sound enclosures;
+   each run's src_sha256 is in logs/runs.jsonl.
+5. The Sturm unit test was first executed once from the scratchpad without logging, then re-run logged (table above).
+6. Notes on coverage are kept in this memo, not in logs/uncovered.md (not among my files): sampling runs (blind, attack) and the grid of the exact
+   four-tail scan make no coverage claim; the certificate re-verification covers all 233 regions.
+7. HINTS.md not opened; no other audit_r4_* memo or r4G* file of another auditor opened (file names of a parallel G3 auditor were visible in `git status`).
+   No network. No git add/commit/push. claims/claims.jsonl untouched.
+
+## 7. Draft claims.jsonl records (for the director; not written to claims/claims.jsonl)
+
+{"id": "C-R4-G3", "statement": "For every finite real vector a_1 >= a_2 >= a_3 >= ... >= 0 with sum a_i^2 = 1 and sigma^2 = Var(sum_{i>=3} a_i e_i) > 0, put Z = R/sigma, c_* = a_3/sigma, s = h/sigma, r = (a_1-a_2)/h, z = 1/s + s(1-r)^2/2, y = 1/s + s(1+r)^2/2, w = 2/s + s r^2. If (c_* <= 3/10 and s >= 3/10) or (3/10 < c_* <= 347/1000 and s >= 7/20) then Pr(|Z| >= s) + Pr(|Z| >= z) + Pr(|Z| >= y) + Pr(|Z| >= w) <= 1 (closed tails), hence inequality (9) holds for the vector.", "assumptions": "iid uniform signs; finitely many coefficients; ordering a_1 >= a_2 >= a_3 (used: z >= s, c_* <= (z-s)/2); sigma > 0. No use of C-0013, C-0062, Sections 3-5 of memos/external_round4.md or TARGET.", "boundaries": "All r >= 0 (rectangles 0 <= r <= 1 and the line r >= 1), all s >= 3/10 resp. 7/20 (s >= 2 by Chebyshev), endpoints c_* = 3/10, 347/1000, s = 3/10, 7/20 included, atoms allowed. Not covered: c_* > 347/1000; s < 7/20 when c_* > 3/10; s < 3/10; sigma = 0.", "status": "CHECKED", "author": "external round 4 (memos/external_round4.md lines 415-552; src/ext_round4/conditional.py, conditional_extension.py)", "reviewer": "auditor R4-G3a (memos/audit_r4_G3a.md): ingredients (a)-(g) rederived blind from memos/packet_round4.md, (h) rederived in pieces blind and completed after reading; all 113 + 120 certificates re-verified with own code (Sturm test, 1e-40 enclosures); no disputed step. Pending the director's reconciliation with the second G3 auditor.", "dependencies": [], "first_disputed_step": null, "provenance": "python3 -m src.r4G3a_verify 61 (logs/r4G3a_verify61.out, sha256 06df3e11659ef12e...); python3 -m src.r4G3a_verify 62 (logs/r4G3a_verify62.out, b14c5973f48ca835...); python3 -m src.r4G3a_cells (logs/r4G3a_cells.out, b776678ff96e5deb...); replays logs/r4G3a_replay61.out, logs/r4G3a_replay62.out; all in logs/runs.jsonl 2026-12-21", "next_test": "formalise the 233 certificates with an independent interval package (e.g. Arb) on another machine; extend the exact four-tail scan to residuals with 25-40 unequal steps near the tightest regions (s ~ 0.88-0.94, r ~ 0)", "created": "2026-12-21", "updated": "2026-12-21"}
+
+{"id": "C-R4-G3-IF", "statement": "Every box on which src/ext_round4/zero.cpp (sha256 fd4f3f05...) takes the conditional branch (line 190: a.v.u <= 896 and 10000 c^2 <= 1156 a.v.l W, W = 256) contains only n = 0 vectors with sigma^2 = v h^2 >= h^2/4 > 0, c_* <= 17/50 and sqrt(2/7) <= s <= 2, for finite d-boxes, the ray d >= 2 and d -> 2-d transformed vectors; hence (9) holds on these boxes by C-R4-G3.", "assumptions": "Box semantics of zero.cpp as described in Section 3.2 of the document (a.r lists the largest residual steps in decreasing order, P.cap bounds every unpeeled step, the v-range contains v); this semantics is audited by group G1, not here.", "boundaries": "Only the conditional branch; nothing about the other branches of zero.cpp.", "status": "CHECKED", "author": "external round 4 (document lines 124, 150-156)", "reviewer": "auditor R4-G3a (memos/audit_r4_G3a.md section 3b)", "dependencies": ["C-R4-G3"], "first_disputed_step": null, "provenance": "src/ext_round4/zero.cpp lines 33-49 and 176-190 read 2026-12-21; proof in memos/audit_r4_G3a.md section 3b", "next_test": "instrument a copy of zero.cpp to print (v range, c) for the 3087 conditional boxes and recheck c_*^2 <= 1156/10000 and v <= 7/2 in exact arithmetic", "created": "2026-12-21", "updated": "2026-12-21"}

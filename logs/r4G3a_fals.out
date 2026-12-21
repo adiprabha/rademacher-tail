@@ -1,0 +1,4 @@
+skip (c_* too large) 4 6 14 3 0.3651483716701107
+admissible (law, s, r) triples evaluated exactly: 63338
+max closed four-tail sum found: 7795/8192 = 0.951538 at ('N=16 equal steps', '1', '0', 0.25)
+RESULT no counterexample (max <= 1)

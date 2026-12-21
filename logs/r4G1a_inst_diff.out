@@ -1,0 +1,91 @@
+20a21,29
+> // ---- R4-G1a instrumentation (output only; no change of control flow) ----
+> #include <cstdio>
+> FILE* dumpf=nullptr;
+> I next_id=0;
+> int cJ=0,cN=0,cM=0,cz=0; I cB=0,ct=0; int ckind=0;   // last accepted certificate (1 quadratic, 2 linear)
+> Row cF{}, cH{};
+> I lin_by_m[9]={}, quad_by_m[9]={};
+> int SAMPLE_L=41, SAMPLE_Q=1;
+> // -------------------------------------------------------------------------
+150c159,161
+<     return verify(N,M,B,H,F);
+---
+>     bool okv=verify(N,M,B,H,F);
+>     if(okv) cF=F;
+>     return okv;
+169c180
+<             if(ok) { moment++; return true; }
+---
+>             if(ok) { moment++; ckind=1; cJ=J; cN=N; cM=M; cB=B; ct=t; cH=H; return true; }
+172c183
+<             if(candidate(N,M,B,H,z)) { linear++; return true; }
+---
+>             if(candidate(N,M,B,H,z)) { linear++; ckind=2; cJ=J; cN=N; cM=M; cB=B; cz=z; cH=H; return true; }
+176c187,202
+< void cover(Box a) {
+---
+> void dumpcert(I id,const Box& a,int cap) {
+>     int m=int(a.r.size());
+>     if(ckind==1) {
+>         fprintf(dumpf,"Q %lld %d %d %d %d %lld %lld\n",id,cap,cJ,cN,cM,cB,ct);
+>         quad_by_m[m]++;
+>     } else {
+>         fprintf(dumpf,"L %lld %d %d %d %d %lld %d\n",id,cap,cJ,cN,cM,cB,cz);
+>         bool s = (lin_by_m[m]<40) || (linear%SAMPLE_L==0);
+>         lin_by_m[m]++;
+>         if(s) {
+>             fprintf(dumpf,"F %lld",id); for(int i=0;i<=cN;i++) fprintf(dumpf," %lld",cF[i]); fprintf(dumpf,"\n");
+>             fprintf(dumpf,"H %lld",id); for(int i=0;i<=cN;i++) fprintf(dumpf," %lld",cH[i]); fprintf(dumpf,"\n");
+>         }
+>     }
+> }
+> void cover(Box a,I parent=-1) {
+177a204
+>     I id=next_id++;
+180a208,210
+>     fprintf(dumpf,"N %lld %lld %d %d %d %d %d",id,parent,m,a.v.l,a.v.u,a.d.l,a.d.u);
+>     for(auto r:a.r) fprintf(dumpf," %d %d",r.l,r.u);
+>     fprintf(dumpf,"\n");
+185c215
+<         if(a.r[i].l>a.r[i].u) { pruned++; return; }
+---
+>         if(a.r[i].l>a.r[i].u) { pruned++; fprintf(dumpf,"P %lld 1\n",id); return; }
+188c218,219
+<     if(!P.cap) { pruned++; return; }
+---
+>     if(!P.cap) { pruned++; fprintf(dumpf,"P %lld 2\n",id); return; }
+>     fprintf(dumpf,"X %lld %d %d %d %d %d %d\n",id,P.cap,P.V,P.T[0],P.T[1],P.T[2],P.T[3]);
+190,191c221,222
+<     if(a.v.u<=896 && 10000LL*sq(c)<=1156LL*a.v.l*W) { fourier++; return; }
+<     if(prove(a,P,P.cap)) return;
+---
+>     if(a.v.u<=896 && 10000LL*sq(c)<=1156LL*a.v.l*W) { fourier++; fprintf(dumpf,"C %lld %d\n",id,c); return; }
+>     if(prove(a,P,P.cap)) { dumpcert(id,a,P.cap); fprintf(dumpf,"A %lld\n",id); return; }
+200,201c231,233
+<         q->u=t; cover(a);
+<         q->u=u; q->l=t; cover(a);
+---
+>         fprintf(dumpf,"B %lld %d %d\n",id,(q==&a.v)?-2:(q==&a.d)?-1:int(q-&a.r[0]),t);
+>         q->u=t; cover(a,id);
+>         q->u=u; q->l=t; cover(a,id);
+206c238
+<         if(prove(a,P,c)) { t=c; break; }
+---
+>         if(prove(a,P,c)) { t=c; dumpcert(id,a,c); break; }
+207a240
+>     fprintf(dumpf,"S %lld %d %d\n",id,t,P.cap);
+212c245
+<         cover(b);
+---
+>         cover(b,id);
+216c249,251
+< int main() {
+---
+> int main(int argc,char** argv) {
+>     dumpf=fopen(argc>1?argv[1]:"/dev/null","w");
+>     if(argc>2) SAMPLE_L=atoi(argv[2]);
+224a260,262
+>     cout<<"quadratic by m"; for(auto n:quad_by_m) cout<<" "<<n;
+>     cout<<"\nlinear by m"; for(auto n:lin_by_m) cout<<" "<<n; cout<<"\n";
+>     fclose(dumpf);

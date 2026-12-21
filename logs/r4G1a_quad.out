@@ -1,0 +1,6 @@
+quadratic certificates re-verified with own scorer: 78939; by m (total, tested): m=0:6/6, m=1:1219/1219, m=2:2143/2143, m=3:4488/4488, m=4:10510/10510, m=5:11351/11351, m=6:19587/19587, m=7:8196/8196, m=8:21439/21439
+QUAD OK
+
+real	0m56.871s
+user	0m26.459s
+sys	0m0.257s

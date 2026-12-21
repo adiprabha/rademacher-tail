@@ -1,0 +1,6 @@
+piecewise-linear certificates re-verified (own scorer == dumped H row, own corner tests): 2353, 23031900 corner comparisons; by m (total, tested): m=0:2289/95, m=1:3608/129, m=2:14743/415, m=3:10158/280, m=4:13177/345, m=5:12025/357, m=6:9010/241, m=7:8504/246, m=8:8689/245
+LIN OK
+
+real	0m34.662s
+user	0m17.082s
+sys	0m0.204s

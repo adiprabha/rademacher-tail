@@ -1,0 +1,8 @@
+n=0 OK. Boxes visited 70884, pruned 377, conditional 2867, quadratic 24174, piecewise linear 34719, corners 374447391
+Visits by depth 2652 6703 16886 14646 1063 2788 4966 1526 19654
+quadratic by m 6 1219 2143 13349 238 756 2913 106 3444
+linear by m 2289 3608 14743 1297 825 2031 2036 1365 6525
+
+real	0m7.037s
+user	0m5.387s
+sys	0m0.008s

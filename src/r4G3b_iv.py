@@ -70,17 +70,21 @@ def cos_iv(ylo, yhi=None):
     return max(dn(lo), F(-1)), min(up(hi), F(1))
 
 
+_NEXP = 40
+_EXP_REM = F(2, factorial(_NEXP + 1))
+
+
 def _exp_small(x):
-    """enclosure of exp(x) for 0 <= x <= 1 rational"""
+    """enclosure of exp(x) for 0 <= x <= 1, x on the 2^-B grid (integer Horner, exact partial sum)"""
     assert 0 <= x <= 1
-    N = 40
-    s = F(0)
-    term = F(1)
-    for n in range(N + 1):
-        s += term
-        term = term * x / (n + 1)
-    # remainder <= term_{N+1} * 1/(1 - x/(N+2)) <= 2 term_{N+1}
-    return dn(s), up(s + 2 * term)
+    assert ONE % x.denominator == 0
+    Y = x.numerator * (ONE // x.denominator)
+    num, den = 1, 1
+    for n in range(_NEXP - 1, -1, -1):
+        num, den = den * ONE * (n + 1) + Y * num, den * ONE * (n + 1)
+    lo = F((num << B) // den, ONE)
+    # partial sum S_N <= e^x <= S_N + 2 x^(N+1)/(N+1)!
+    return lo, up(lo + F(1, ONE) + _EXP_REM)
 
 
 def exp_iv(x):
@@ -92,8 +96,8 @@ def exp_iv(x):
     r = 0
     while (xh / (1 << r)) > 1:
         r += 1
-    lo, _ = _exp_small(xl / (1 << r))
-    _, hi = _exp_small(xh / (1 << r))
+    lo, _ = _exp_small(dn(xl / (1 << r)))
+    _, hi = _exp_small(min(up(xh / (1 << r)), F(1)))
     for _ in range(r):
         lo, hi = dn(lo * lo), up(hi * hi)
     if neg:
@@ -139,19 +143,11 @@ def ipow(a, m):
         if hi <= 0 and (m & 1):
             return -rh, -rl
         return rl, rh
-    # straddles zero
+    # straddles zero: |x| <= mx, so x^m in [-mx^m, mx^m] (crude but rigorous; [0, mx^m] for even m)
     mx = max(-lo, hi)
-    top = F(1)
-    for _ in range(m):
-        top = up(top * mx)
+    top = ipow((mx, mx), m)[1]
     if m & 1:
-        l = F(1)
-        for _ in range(m):
-            l = up(l * (-lo))
-        h = F(1)
-        for _ in range(m):
-            h = up(h * hi)
-        return -l, h
+        return -top, top
     return F(0), top
 
 

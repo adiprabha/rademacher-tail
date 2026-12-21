@@ -1,0 +1,29 @@
+== T6 end-to-end exact chain, seed 16 trials 6000 den 12
+  FAIL(26)                         count=0 []
+  FAIL(27)                         count=0 []
+  FAIL(2^n centre >= B_n p)        count=0 []
+  FAIL(T>=x+1, n>=3)               count=0 []
+  FAIL(T>x+1, v>=10)               count=0 []
+  FAIL(assembled bound, float)     count=0 []
+  FAIL(bracket<=B_n, float)        count=0 []
+  FAIL(p=0 but tails>0)            count=0 []
+  FAIL(x<=Delta+eta)               count=0 []
+  VIOL_THEOREM                     count=0 []
+  VIOL_nohyp                       count=0 []
+  admissible                       6000
+  cases                            6000
+  equality 0=0                     185
+  equality positive                0
+  has weight == h                  3838
+  hyp:v<10,n>=3                    4007
+  hyp:v>=10,n=0                    587
+  hyp:v>=10,n=1                    586
+  hyp:v>=10,n=2                    578
+  hyp:v>=10,n>=3                   242
+  max (27) ratio                   1/2 (~0.500000)
+  max 2^n tails/(B_n p)            1/9 (~0.111111) ('v<10,n>=3', (9, 3, 8), (13, 15, 13), '1')
+  max bracket/B_n (n>=3)           (0.9724823276849471, 3, 3.5)
+  max bracket/B_n (v>=10)          (0.568401539623084, 0, 10.0)
+  max tails/centre                 1/10 (~0.100000) ('v<10,n>=3', (9, 3, 8), (13, 15, 13), '1')
+  nohyp                            0
+  v==10                            258

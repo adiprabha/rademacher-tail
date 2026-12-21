@@ -1,0 +1,37 @@
+R4-G3b blind attack; seed 20261221 nrandom 300
+EXACT  63/20 < 3pi/2                                                                    True
+EXACT  63/20 > pi (factor may pass the bottom of the lobe)                              True
+EXACT  15*(7/10)*(3/10) == 63/20                                                        True
+EXACT  sec 6.1: 44 < (2t/pi)^2 < 45, so k <= 44                                         True
+EXACT  sec 6.2: t c = 157191/40000 < 3pi/2                                              True
+EXACT  sec 6.2: 51 < 1/delta^2 = (2t/pi)^2 < 52, so k <= 51 (packet says <= 52: true, not tight) True
+EXACT  cap 4: 4*7/10 < pi and 4*151/200 < pi                                            True
+EXACT  8*(347/1000) < sqrt8 - 35/1000  (no slices needed for k <= 8)                    True
+EXACT  9*(347/1000) > sqrt9 - 35/1000  (slices needed from k = 9)                       True
+  ... 100 admissible configurations done, violations so far 0
+  ... 200 admissible configurations done, violations so far 0
+  ... 300 admissible configurations done, violations so far 0
+  ... 400 admissible configurations done, violations so far 0
+  ... 500 admissible configurations done, violations so far 0
+  ... 600 admissible configurations done, violations so far 0
+  ... 700 admissible configurations done, violations so far 0
+  ... 800 admissible configurations done, violations so far 0
+  ... 900 admissible configurations done, violations so far 0
+  ... 1000 admissible configurations done, violations so far 0
+  ... 1100 admissible configurations done, violations so far 0
+configurations generated 1196 admissible (c_* <= 347/1000) 1110
+  h_k_max          51
+  h_lo_margin      1.262e-29
+  h_rows           590
+  h_taylor_lo      3904
+  h_taylor_up      3922
+  h_up_margin      2.524e-29
+  high             36780
+  high_margin      2.398e-28
+  low              42516
+  low_min_margin   -2.579e-21
+  low_up_margin    0.000e+00
+  sign             36780
+VIOLATIONS: 0
+constants all true: True
+RESULT: no violation of packet statements (d),(e),(h-enclosure)

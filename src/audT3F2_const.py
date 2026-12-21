@@ -163,6 +163,43 @@ def main():
     # B_{n+2}/B_n = 2(2r+1)/(r+1) >= 2 with r = ceil(n/2)
     check("F6 B_{n+2}/B_n = 2(2r+1)/(r+1) for r=1..300", all(Fr(comb(2 * r + 2, r + 1), comb(2 * r, r)) == Fr(2 * (2 * r + 1), r + 1) for r in range(1, 301)))
 
+    print("\n== G. Independent route to the D=2 row (NOT the document's method): interval sweep in v")
+    # On [v1,v2] (v2-v1 = 1/40): I_eta decreasing in v, so C_eta(2,v) = 1+v+v I_eta(v) <= 1 + v2 (1 + I_eta(v1)),
+    # with I_eta(v1) bounded above by a 24-panel chord/trapezoid bound (excess v l^2/8, l = 1/12).
+    for eta in (0, 1):
+        worst = Fr(0)
+        wv = None
+        npan = 24
+        ell = Fr(2, npan)
+        for k in range(140):
+            v1, v2 = Fr(k, 40), Fr(k + 1, 40)
+            g = [E_hi((1 + eta) * (j * ell) - v1 * (j * ell) ** 2 / 2) for j in range(npan + 1)]
+            Iup = E_hi(v1 * ell * ell / 8) * ell / 2 * (g[0] + 2 * sum(g[1:npan]) + g[npan])
+            val = 1 + v2 * (1 + Iup)
+            if val > worst:
+                worst, wv = val, v2
+        check("G  sup_{0<=v<=7/2} C_%d(2,v) <= %s by interval sweep (140 cells)" % (eta, row1[eta]), worst <= row1[eta],
+              "rigorous sup bound ~%.4f (cell ending v=%s)" % (float(worst), wv))
+    # Same for the D=3/2 row on [7/2, 12] (beyond 12 the analytic envelope of section D is far below the constants)
+    row2 = {0: Fr(3), 1: Fr(31, 8)}
+    for eta in (0, 1):
+        worst = Fr(0)
+        wv = None
+        npan = 18
+        ell = Fr(3, 2) / npan
+        for k in range(140, 480):
+            v1, v2 = Fr(k, 40), Fr(k + 1, 40)
+            g = [E_hi((1 + eta) * (j * ell) - v1 * (j * ell) ** 2 / 2) for j in range(npan + 1)]
+            Iup = E_hi(v1 * ell * ell / 8) * ell / 2 * (g[0] + 2 * sum(g[1:npan]) + g[npan])
+            # e^{-3v/8} decreasing: use v1 there; (1+v+v I) increasing-in-v part: use v2 with I at v1
+            val = E_hi(-Fr(3, 8) * v1) * (1 + v2 * (1 + Iup))
+            if val > worst:
+                worst, wv = val, v2
+        env12 = E_hi(-Fr(3, 8) * 12) * (1 + 12 + Fr(3, 2) * 12 * E_hi(Fr((1 + eta) ** 2, 24)))
+        check("G  sup_{7/2<=v<=12} C_%d(3/2,v) <= %s by interval sweep; envelope at v=12 below it" % (eta, row2[eta]),
+              worst <= row2[eta] and env12 <= row2[eta],
+              "rigorous sup bound ~%.4f (cell ending v=%s); envelope(12)~%.4f" % (float(worst), wv, float(env12)))
+
     print("\n== H. The document's own exponential enclosure (lines 2398-2408), tested against mine")
     ok = True
     for num in range(0, 161):                      # t = 0, 1/20, ..., 8

@@ -79,6 +79,12 @@ F4 2G_n - G_{n+2} = c0 + c1(2-r^2) r^n > 0 for all n>=0 (coefficient > 0, value 
 F5 direct: G_n < B_n for n=5..400                          OK   
 F6 B_{n+2}/B_n = 2(2r+1)/(r+1) for r=1..300                OK   
 
+== G. Independent route to the D=2 row (NOT the document's method): interval sweep in v
+G  sup_{0<=v<=7/2} C_0(2,v) <= 9 by interval sweep (140 cells) OK   rigorous sup bound ~8.3325 (cell ending v=7/2)
+G  sup_{0<=v<=7/2} C_1(2,v) <= 61/5 by interval sweep (140 cells) OK   rigorous sup bound ~11.6666 (cell ending v=7/2)
+G  sup_{7/2<=v<=12} C_0(3/2,v) <= 3 by interval sweep; envelope at v=12 below it OK   rigorous sup bound ~2.2349 (cell ending v=141/40); envelope(12)~0.3529
+G  sup_{7/2<=v<=12} C_1(3/2,v) <= 31/8 by interval sweep; envelope at v=12 below it OK   rigorous sup bound ~3.0591 (cell ending v=141/40); envelope(12)~0.3806
+
 == H. The document's own exponential enclosure (lines 2398-2408), tested against mine
 H  doc enclosure S20 <= e^t <= S20 + t^21/(21!(1-t/22)) consistent on t=0..8 step 1/20 OK   
 

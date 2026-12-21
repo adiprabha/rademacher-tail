@@ -1,0 +1,33 @@
+NUMERICAL (float) exploration; not a proof.
+
+1. True sup of C_eta(D,v) on the two table rows vs the document's constants
+   sup_{0<=v<=3.5} C_0(2,v)   ~ 8.3021 at v=3.500   (document: 9.0000)
+   sup_{0<=v<=3.5} C_1(2,v)   ~ 11.5893 at v=3.500   (document: 12.2000)
+   sup_{v>=3.5}    C_0(3/2,v) ~ 2.2186 at v=3.500   (document: 3.0000)
+   sup_{v>=3.5}    C_1(3/2,v) ~ 3.0356 at v=3.500   (document: 3.8750)
+   C_0(1,10) ~ 0.10903, C_1(1,10) ~ 0.12179   (document: < 1/6 = 0.16667 via e^{-5}(1+90/4) = 0.15834)
+
+2. Case n >= 3: bracket of (28) with the TRUE C, divided by B_n (document's D: 2 for v<=3.5, 3/2 beyond)
+   n= 3  sup_v bracket/B_n ~ 0.9725 at v=3.50   (B_n=6)
+   n= 4  sup_v bracket/B_n ~ 0.9527 at v=3.50   (B_n=6)
+   n= 5  sup_v bracket/B_n ~ 0.3507 at v=3.50   (B_n=20)
+   n= 6  sup_v bracket/B_n ~ 0.3307 at v=3.50   (B_n=20)
+   n= 7  sup_v bracket/B_n ~ 0.1185 at v=3.50   (B_n=70)
+   n= 8  sup_v bracket/B_n ~ 0.1078 at v=3.50   (B_n=70)
+   n= 9  sup_v bracket/B_n ~ 0.0382 at v=3.50   (B_n=252)
+   n=10  sup_v bracket/B_n ~ 0.0338 at v=3.50   (B_n=252)
+   n=2 cannot be reached by this route: the term 4 from (27) alone exceeds B_2 = 2; n=1: B_1 = 2 < 4.
+
+3. Case 'v >= v0' for n = 0,1,2: least v0 (step 0.01) such that the first-case bound <= B_n for all v in [v0, 60]
+   n=0  D=1 (document)               least v0 ~ 8.67
+   n=0  best D in {0.5,0.6,..,3.0}   least v0 ~ 8.67
+   n=1  D=1 (document)               least v0 ~ 6.97
+   n=1  best D in {0.5,0.6,..,3.0}   least v0 ~ 6.95
+   n=2  D=1 (document)               least v0 ~ 6.59
+   n=2  best D in {0.5,0.6,..,3.0}   least v0 ~ 6.5
+   n=3  D=1 (document)               least v0 ~ 4.42
+   n=3  best D in {0.5,0.6,..,3.0}   least v0 ~ 4.31
+   n=4  D=1 (document)               least v0 ~ 4.13
+   n=4  best D in {0.5,0.6,..,3.0}   least v0 ~ 3.83
+   (v >= eta+1 is also needed so that every threshold in (26) is >= x+1.)
+   At v = 10, D = 1:  first-case bound / B_n = n=0: 0.5684, n=1: 0.2730, n=2: 0.2448, n=3: 0.0984, n=4: 0.0981, n=5: 0.0371, n=6: 0.0376

@@ -1,0 +1,9 @@
+r4G2a_ver1 verify
+rows 84 corner comparisons 1034734
+coverage: elementary cells 22 x 13 all inside some closed rectangle
+D_i equals the exact inf of J on the cell in 9630 of 9630 cells (never exceeds it)
+corner tests with zero slack: 0
+tightest (relative) test: row 43 slack 5239231 at (i,j,p,q)=(13, 14, 14, 15) rel 2.430e-06
+N values [8, 16, 32, 64] E values [6, 8, 10, 12, 16, 20] r=0 rows 15 r>0 rows 69
+min V 47 max R/N 1 rows with a0==b0 or r==R: 0
+RESULT ACCEPT rows=84 comparisons=1034734 (document: 84 rows, 1,034,734)

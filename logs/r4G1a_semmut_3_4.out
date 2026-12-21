@@ -1,0 +1,3 @@
+MUTATED CAPS IN CHECKER: {3: 4, 4: 9, 6: 42, 8: 112}
+semantic test: 13817 certified boxes (all m, both kinds; ray and finite d), 53212 exact true configurations inside them, y on the half-mesh k/(2J) up to beyond the window: D*H_true(y) <= H_i on every closed cell; boxes where the bound is attained (excess 0): 13482
+SEM OK

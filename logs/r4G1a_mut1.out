@@ -1,0 +1,6 @@
+terminate called after throwing an instance of 'std::runtime_error'
+  what():  certificate failure
+
+real	0m0.111s
+user	0m0.096s
+sys	0m0.015s

@@ -1,0 +1,41 @@
+R4-G3b code-vs-text; part all seed 20261221 nrandom 300
+== Part A: region trees ==
+ sec 61 : certified rect 102 certified line 11 skipped rect 7 skipped line 0 | area 17/10 target 17/10 | overlaps 0 | line contiguous True | TILING True
+   setup() of the script == my blind formulas on all leaves: True
+   skipped leaves infeasible (c_* <= (z-s)/2 <= 0 everywhere; none on the r>=1 line): True
+   admissible samples 3169 violations of threshold/c bounds 0 | c values used: ['1/5', '11/40', '119/500'] ... 19 distinct, min 1/5 max 3/10
+   t_max*c_max = 63/20 < 3pi/2: True ; omega*4 < pi: True
+ sec 62 : certified rect 112 certified line 8 skipped rect 8 skipped line 0 | area 33/20 target 33/20 | overlaps 0 | line contiguous True | TILING True
+   setup() of the script == my blind formulas on all leaves: True
+   skipped leaves infeasible (c_* <= (z-s)/2 <= 3/10 everywhere; none on the r>=1 line): True
+   admissible samples 3237 violations of threshold/c bounds 0 | c values used: ['17/50', '31/100', '33/100'] ... 5 distinct, min 31/100 max 347/1000
+   t_max*c_max = 157191/40000 < 3pi/2: True ; omega*4 < pi: True
+PART A: OK
+== Part B: enclosure formulas, rounding directions ==
+ sec 6.1: 19 c-values x 16 freq: (formula - script_lo) in [-3.282e-28, 6.897e-08], (script_hi - formula) in [-2.524e-29, 3.121e-08]
+   script enclosure contains the text formula value everywhere: True
+ sec 6.2 row 1: (formula - script_lo) in [-1.388e-28, 4.805e-08], (script_hi - formula) in [-2.524e-29, 7.584e-09]
+   script row-1 enclosure contains the text formula value everywhere: True
+ sec 61 cut(): 344 distinct thresholds; x_i < cos(omega t_i) in 0 cases; alias below true value in 0 cases; max alias 8.404e-06
+ sec 62 cut(): 381 distinct thresholds; x_i < cos(omega t_i) in 0 cases; alias below true value in 0 cases; max alias 1.756e-04
+PART B: OK
+== Part C: polynomial majorant and certificate values ==
+ sec 61: 113 leaves; Bernstein failures (own exact test) 0; max subdivision nodes 33; exact grid points with P - j < 0: 0; min slack on grid 1.657e-04
+   script max value 999996059169648829/1000000000000000000 ; all < 1: True
+   certificate value recomputed from the text formulas <= script value on every leaf: True (largest script-mine 2.329e-08)
+ sec 62: 120 leaves; Bernstein failures (own exact test) 0; max subdivision nodes 23; exact grid points with P - j < 0: 0; min slack on grid 2.055e-04
+   script max value 999995276479364489/1000000000000000000 ; all < 1: True
+PART C: OK
+== Part E: rigorous phi of explicit configurations vs the scripts' enclosures ==
+  ... 200 configurations, violations 0
+  ... 400 configurations, violations 0
+  ... 600 configurations, violations 0
+  ... 800 configurations, violations 0
+  ... 1000 configurations, violations 0
+  ... 1200 configurations, violations 0
+  ... 1400 configurations, violations 0
+ configurations tested 1540 | sec 6.1 (config,c) pairs 2383 | sec 6.2 (config,c) pairs 7077 | row-1 hits 4786 slice-row hits 2432 distinct (c,row) hit 624
+ min margin 6.1 -2.579e-21 ; min margin 6.2 -2.579e-21 ; ambiguous (within interval width) 9601 ; skipped (delta-ambiguous) 0 ; no covering row 0
+ VIOLATIONS: 0
+PART E: OK
+SUMMARY {'A': True, 'B': True, 'C': True, 'E': True}

@@ -1,0 +1,5 @@
+src.ext_round4.conditional leaves 113 | accept/accept 570 reject/reject 334 script rejects but Sturm says positive (conservative) 0 script accepts but Sturm finds violation (UNSOUND) 0
+src.ext_round4.conditional raising C_0 by 1e-5, 1e-3, 1e-2: script rejected 202 of 339 mutated certificates (bound test is live)
+src.ext_round4.conditional_extension leaves 120 | accept/accept 550 reject/reject 410 script rejects but Sturm says positive (conservative) 0 script accepts but Sturm finds violation (UNSOUND) 0
+src.ext_round4.conditional_extension raising C_0 by 1e-5, 1e-3, 1e-2: script rejected 228 of 360 mutated certificates (bound test is live)
+RESULT no unsound acceptance

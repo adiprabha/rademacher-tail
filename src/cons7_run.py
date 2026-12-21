@@ -4,7 +4,9 @@ EQHIT examples, any OVER1/8) in pure Python with exact Fractions.
     python3 -m src.cons7_run G SEED NACC LMAX
 G: 0 uniform, 1 heads+scaled residual, 2 few-valued residual, 3 steps near h, 4 equality-case
 perturbations, 5 (K,K-d,c^m) families, 6 multiscale/repeated blocks, 7 small integers <= 12,
-9 v-targeted (h normalised), 8 adversarial annealed hill-climb (NACC = evaluations).
+9 v-targeted (h normalised), 8 adversarial annealed hill-climb (NACC = evaluations),
+10 adversarial hill-climb restricted to central interval nonempty (Pr(|R|<=h)>0).
+Optional 5th arg: hill-climb chain length (default 400).
 """
 import bisect
 import re
@@ -37,13 +39,14 @@ def py_count(w):
 
 def main():
     G, seed, nacc, lmax = sys.argv[1:5]
+    extra_args = sys.argv[5:6]  # optional hill-climb chain length (G=8,10)
     build()
-    p = subprocess.Popen([BIN, "run", G, seed, nacc, lmax], stdout=subprocess.PIPE, text=True)
+    p = subprocess.Popen([BIN, "run", G, seed, nacc, lmax] + extra_args, stdout=subprocess.PIPE, text=True)
     short = []
     for line in p.stdout:
         sys.stdout.write(line)
         m = re.search(r"\[([0-9,]+)\]", line)
-        if m and (line.startswith(("TOP", "OVER", "EQHIT")) or line.startswith("n=")):
+        if m and (line.startswith(("TOP", "OVER", "EQHIT", "CN")) or line.startswith("n=")):
             short.append((line.split()[0], [int(x) for x in m.group(1).split(",")]))
     sys.stdout.flush()
     if p.wait() != 0:

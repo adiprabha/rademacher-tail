@@ -100,3 +100,25 @@ mix_ident 9746f2d6, mix_k1 edc0d057, mix_unitest 0ca4d27f, mix_mustar_U_{0,1_64,
 3. Per-vector mode U on (15,15,15,1^k) for k ∈ [222, 434] (unimodal residual inside the G3 gap): **not run**.
 
 **Rule slips.** Several exploratory runs were not logged: an early mix_unitest, a k₁ check, the first mustar sweep (including ν = ½, which gave μ* = 1 at x ≈ 4.2), and the float one-step scan, the last later redone and logged as mix_onestep. Two background jobs overlapped briefly (mustar and sleep/cat only). No commits were made and claims/ was not edited.
+
+## Peel-off induction (duality worker)
+
+Full memo, with proofs and the run table: memos/mixture_peel.md. Code: src/peel_*.py.
+
+- **No counterexample.** Exact scans of (K1,K2,c1,c2,1^k) (12,343,870 vectors; c<=10, K2<=40, K1<=K2+40, k<=160) and (K1,K2,c1,c2,c3,1^k) (1,032,486 vectors; c<=7, K2<=20, K1<=K2+12, k<=60). Max Pr is 1/8, never above. EXACT-FINITE.
+- **Peeled form.** R = sum c_j e_j + U is a mixture of the 2^r translates U+sigma.c. TARGET <=> sum over sigma and the 4 shifts of T(l) <= 2^(r-1), where T(l) = Pr(U >= l) and l = isqrt(2N)+1-s-sigma.c.
+  - Negative thresholds occur only at t_1, for sigma.c > h, when sum c <= 2K2 (so always when r <= 2).
+  - Reflection: Pr(U>h-y) + Pr(U>h+y) = 1 - Pr(y-h <= U <= y+h).
+- **Lemma D (PROPOSED).** For U lattice log-concave: T(l) <= T(x) T(l-y0+p)/T(p) for l >= x, where y0 is the least grid point >= x. The external (7) is the special case l = x+v. LC, not unimodality, is the property used.
+- **Exact fake laws.** For the unimodal + variance LP: lam*delta_0 + (1-lam)*U_k.
+  - (5,5,3,1^16): 55/102 > 1/2.
+  - (8,8,8,1^20): 157/308.
+  - (12,12,4,2,1^28), r=2: 149/290.
+  - These laws are not LC. An LC random search on the same cases stayed <= 0.451 (NUMERICAL).
+- **Two-block structure.** Apply D once, to the true U, for each negative pattern. The remaining constraints are linear: (D_j) sum_B T(l-y0+p) - T(p) <= 0, and the free block (F) <= 2^(r-1) - #neg. These are LPs over unimodal laws plus variance.
+  - The exact two-block certificate never failed (EXACT-FINITE) for r=1 (c=3 with U=B_k; c=3,4,5 with U=(2,2,2,1^k)) or for r=2 (10 pairs (c1,c2), U=B_k).
+  - The LP version (direct LP <= 1/2, or two-block LP) fails on only 7 vectors, all with Var U <= 18. The worst is (3,3,3,1^12): D0 excess 1/7.
+- **PEEL(r) conjecture.** For U lattice LC with max weight <= c_r, the exact two-block certificate holds. r=0 is external (B) on LC residuals; r=1 is the structure of (A).
+- **Open step.** Lower bounds on the partial sums of the translated levels that are uniform in K1,K2 (the analogue of external table (2) and identity (3), with y = c1 +- c2), plus a finite check for Var U <= K0.
+- **(3,1,1).** Trivial: n=5, covered by C-0026/P4; only t_1 survives. With K2 >= 3, equality holds iff h < 1.
+- **Classification.** (c,1^k) is lattice-unimodal iff it is LC iff k >= c^2-3 (3<=c<=9, k<=300). (1,2,2) is unimodal but not LC.

@@ -7,3 +7,19 @@ family cs=(3,), U=[2, 2, 2]+1^k (LC only), K2<=12, K1<=K2+6, k<=40, support boun
    BOTH direct and two-block(lp) fail, by k: {2: 1, 6: 1} last: ((4, 4, (3,), 6), Fraction(415, 1024), Fraction(50, 91), {'neg': 1, 'cap_free': Fraction(0, 1), 'D0': (Fraction(1, 24), Fraction(0, 1)), 'F': (Fraction(0, 1), Fraction(0, 1))})
    last two-block(lp) failure: ((4, 4, (3,), 6), Fraction(415, 1024), {'neg': 1, 'cap_free': Fraction(0, 1), 'D0': (Fraction(1, 24), Fraction(0, 1)), 'F': (Fraction(0, 1), Fraction(0, 1))})
    tight (1/2 - 4Pr <= 1/64, k>0): count 3 first 12: [((12, 12, (3,), 2), Fraction(1, 2), Fraction(1, 2), True), ((13, 12, (3,), 2), Fraction(1, 2), Fraction(1, 2), True), ((14, 12, (3,), 2), Fraction(1, 2), Fraction(1, 2), True)]
+family cs=(4,), U=[2, 2, 2]+1^k (LC only), K2<=12, K1<=K2+6, k<=40, support bound M=sum(U)+0
+   {'n': 2457, 'direct_fail': 1126, 'tb_exact_fail': 0, 'tb_lp_fail': 0, 'eq': 0, 'kmax_direct_fail': 40, 'kmax_tb_lp_fail': None, 'both_fail': 0, 'kmax_both_fail': None}
+   largest LP-minus-true gap among direct-LP failures: (Fraction(53031431, 272629760), ((6, 6, (4,), 18), Fraction(1499065, 4194304), Fraction(287, 520), ((0, Fraction(89, 104)), (24, Fraction(15, 104)))))
+   first two-block(exact) failure: None
+   first two-block(lp) failure: None
+   two-block(lp) failures by k: {}
+   BOTH direct and two-block(lp) fail, by k: {} last: None
+   tight (1/2 - 4Pr <= 1/64, k>0): count 0 first 12: []
+family cs=(5,), U=[2, 2, 2]+1^k (LC only), K2<=12, K1<=K2+6, k<=40, support bound M=sum(U)+0
+   {'n': 2184, 'direct_fail': 1312, 'tb_exact_fail': 0, 'tb_lp_fail': 0, 'eq': 0, 'kmax_direct_fail': 40, 'kmax_tb_lp_fail': None, 'both_fail': 0, 'kmax_both_fail': None}
+   largest LP-minus-true gap among direct-LP failures: (Fraction(3642350391, 17028874240), ((7, 7, (5,), 22), Fraction(5467455, 16777216), Fraction(4383, 8120), ((0, Fraction(123, 140)), (28, Fraction(17, 140)))))
+   first two-block(exact) failure: None
+   first two-block(lp) failure: None
+   two-block(lp) failures by k: {}
+   BOTH direct and two-block(lp) fail, by k: {} last: None
+   tight (1/2 - 4Pr <= 1/64, k>0): count 0 first 12: []

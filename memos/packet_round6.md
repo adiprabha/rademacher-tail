@@ -72,3 +72,19 @@ Notation. For x ∈ R^N and a sign vector ε: φ_ε(x) = x·ε − √2‖x‖; 
 Notation of Part 2. **Theorem X.** Let a₁ ≥ … ≥ a_N > 0 be a unit vector with h > 0, n ∈ {1, 2} (exactly one or two residual coefficients strictly above h) and v < 10. If T₂ + T₃ + T₄ > 0, then c₀ > T₂ + T₃ + T₄. (Consequently, in this region: c₀ > 0 ⇒ c₀ > ΣT, and tail = 1/8 ⇔ c₀ = 0.)
 
 Allowed inputs. (I1) Sections 4 and 5 of memos/external_round4.md (lines 205–414): every statement and inequality proved there, as audited in memos/audit_r4_G2a.md and memos/audit_r4_G2b.md, and the tables in src/ext_round4/one.py (84 rows) and src/ext_round4/two.py (16 rows) with their verifiers. Those sections prove c₀ ≥ ΣT in this region; the task is strictness. (I2) The theorem C-FINAL for any vector. (I3) Any property of the tables that you verify yourself on all rows with your own code. Not needed, but allowed: Parts 2–3 of this packet.
+
+---
+
+# Part 5 (added 23:55Z): statement for reviewer EASM (assembly of the equality theorem). Statements only.
+
+Notation of Part 2 (sorted unit vector with N nonzero coordinates; h, d, R, n, v, c₀, ΣT; "small" means aᵢ ≤ h, so a₃ = h counts as n = 0).
+
+**Theorem E.** For every real vector a ≠ 0: Pr(Σ aᵢεᵢ > √2‖a‖) = 1/8 if and only if, after replacing the coordinates by their absolute values, dropping zeros, sorting and normalising, c₀ = Pr(|R| ≤ h) = 0. Equivalent forms to be proved as well: (E-i) every sign pattern in the tail has + on the two largest coordinates (after the sign normalisation); (E-ii) no signed sum of the residual coordinates lies in [−h, h]; and in that case Σ_{i≥3} aᵢ < √2 − (a₁ − a₂), the tail set is exactly {ε₁ = ε₂ = +, R > 0}, and no sign pattern lies on the boundary Σ aᵢεᵢ = √2‖a‖.
+
+Components (each reviewed separately; use them as given):
+- (K-a) A3, A4 of Part 2: c₀ = 0 ⇒ tail = 1/8 for h > 0; the cases N ≤ 3 and h = 0.
+- (K-b) A6: if h > 0 and (n ≥ 3 or v ≥ 10) then ΣT ≤ κ·c₀ with κ < 1.
+- (K-c) A7, A8: n = 0, N ≥ 3 ⇒ c₀ > 0; n = 0, N ≥ 3, v ≤ 1/4 ⇒ tail < 1/8.
+- (K-d) (M): n = 0 and 1/4 ≤ v ≤ 10 ⇒ Pr(|R| > h) + ΣT ≤ 1 − 3·10⁻⁶.
+- (K-e) Theorem X of Part 4: h > 0, n ∈ {1,2}, v < 10 and ΣT > 0 ⇒ c₀ > ΣT.
+- The identity C-0013: 8·tail = 1 − c₀ + ΣT; the theorem C-FINAL; O1 and C2 of Parts 2–3.

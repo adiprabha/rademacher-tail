@@ -352,9 +352,68 @@ def point_fake(x=Fr(2), mu=Fr(13, 16), e=Fr(1, 1000)):
     print(f"   NUMERICAL max_p E|Y|^p/E|G|^p (R') = {g2[0]:.6f} at p = {g2[1]}")
 
 
+def point_fake_ent(x=Fr(2), mu=Fr(13, 16), e=Fr(1, 1000)):
+    """Fake at (2, 13/16) surviving V, F+-, M6, M8, ENT (Haagerup p->2+), Hoeffding at atoms,
+    T1, T2, Lemma R' (exact), (i), (ii).  Float LP proposes masses on atoms k/16 + e; V fixed
+    exactly with the two main atoms; every check exact (ENT via rational log brackets)."""
+    from scipy.optimize import linprog
+    from src.lp3_entropy import log_br, C_HI
+    q = x - mu * mu
+    A = max(1 + 2 * mu, x); B = max(1 + 2 * mu, x + HALF); C = max(1 + 4 * mu, 2 * x)
+    g = lambda r: (r > A) + (r > B) + (r > C) - (r <= 1)
+    at = sorted({1 - mu + e, 1 + mu + e} | {Fr(k, 16) + e for k in range(0, 72)})
+    G = [Fr(g(s + mu) + g(abs(s - mu)), 2) for s in at]
+    ph = lambda s: 0.0 if s == 0 else float(s * s) * math.log(float(s * s))
+    L4 = 3 * q * q - 2 * mu * mu * q
+    Aub, bub = [], []
+    Aub.append([-float(s ** 4) for s in at]); bub.append(-float(L4) * 1.001)
+    Aub.append([float(s ** 4) for s in at]); bub.append(float(3 * q * q) * 0.999)
+    Aub.append([float(s ** 6) for s in at]); bub.append(float(15 * q ** 3) * 0.999)
+    Aub.append([float(s ** 8) for s in at]); bub.append(float(105 * q ** 4) * 0.999)
+    Aub.append([ph(s) for s in at]); bub.append(float(q) * math.log(float(q)) + float(C_HI) * float(q) - 2e-3)
+    for s in at:
+        if s > 0:
+            Aub.append([1.0 if t >= s else 0.0 for t in at]); bub.append(2 * math.exp(-float(s * s) / (2 * float(q))) * 0.99)
+    Aub.append([-1.0 if t * t <= q else 0.0 for t in at]); bub.append(-0.51)          # T2
+    Aub.append([-0.5 * (((t + mu) ** 2 <= x) + ((t - mu) ** 2 <= x)) for t in at]); bub.append(-0.51)  # T1
+    r = linprog([-float(v) for v in G], A_ub=Aub, b_ub=bub, A_eq=[[1.0] * len(at), [float(s * s) for s in at]],
+                b_eq=[1.0, float(q)], bounds=[(0, None)] * len(at), method="highs")
+    assert r.status == 0
+    p = {s: Fr(v).limit_denominator(10 ** 6) for s, v in zip(at, r.x) if v > 1e-7}
+    s0, s1 = 1 - mu + e, 1 + mu + e
+    p.setdefault(s0, Fr(0)); p.setdefault(s1, Fr(0))
+    rest = [s for s in p if s not in (s0, s1)]
+    S0 = sum(p[s] for s in rest); S2 = sum(p[s] * s * s for s in rest)
+    p[s1] = (q - S2 - (1 - S0) * s0 * s0) / (s1 * s1 - s0 * s0); p[s0] = 1 - S0 - p[s1]
+    S = {s: v for s, v in p.items() if v != 0}
+    assert all(v > 0 for v in S.values()) and sum(S.values()) == 1 and var(S) == q
+    Eg = sum(v * Fr(g(s + mu) + g(abs(s - mu)), 2) for s, v in S.items())
+    print(f"== POINT FAKE (ENT-surviving) at ({x}, {mu}): law of |R'| = {{{', '.join(f'{s}: {v}' for s, v in sorted(S.items()))}}}")
+    print(f"   E g(|R|) = {Eg} = {float(Eg):.6f}")
+    E4 = mom(S, 2)
+    print(f"   F+-: {L4 <= E4 <= 3*q*q};  M6: {mom(S,3) <= 15*q**3};  M8: {mom(S,4) <= 105*q**4};  M10: {mom(S,5) <= 945*q**5}")
+    ent_hi = sum(v * s * s * log_br(s * s)[1] for s, v in S.items() if s > 0)
+    ent_rhs = q * log_br(q)[0] + (C_HI - Fr(1, 10 ** 12)) * q  # c_lo-ish: C_HI - 1e-12 < c
+    print(f"   ENT: E[s^2 log s^2] <= {float(ent_hi):.8f} < q log q + c q >= {float(ent_rhs):.8f}: {ent_hi < ent_rhs}")
+    R = peel_law(S, mu)
+    T2 = sum(v for s, v in S.items() if s * s <= q); T1 = sum(v for w, v in R.items() if w * w <= x)
+    print(f"   T1 = {float(T1):.6f} >= 1/2: {T1 >= HALF}; T2 = {float(T2):.6f} >= 1/2: {T2 >= HALF}")
+    for nm, law in (("R'", S), ("R", R)):
+        h = hoeffding_min_ratio(law)
+        w = lemmaR_max(law, mu)
+        L, r1, r2, J = kk_check(law)
+        print(f"   {nm}: Hoeffding min ratio >= {float(h[0]):.5f}: {'SAT' if h[0] >= 1 else 'VIOLATES'}; Lemma R' max far-near = {w[0]}"
+              f" ({'SAT' if w[0] <= 0 else 'VIOLATES'}); (i) sum {float(bd_sum_form(law)):.5f} <= 1/2: {bd_sum_form(law) <= HALF};"
+              f" (ii) R1 = J: {r1 == J}, LHS >= R1, R2: {L >= r1 and L >= r2}")
+    g2 = float_gauss_ratio(S, [2 + k / 100 for k in range(3801)])
+    print(f"   NUMERICAL max_p E|Y|^p/E|G|^p (R') = {g2[0]:.6f} at p = {g2[1]}")
+
+
 if __name__ == "__main__":
     import sys as _s
     if len(_s.argv) > 1 and _s.argv[1] == "point":
         point_fake()
+    elif len(_s.argv) > 1 and _s.argv[1] == "pointent":
+        point_fake_ent()
     else:
         main()

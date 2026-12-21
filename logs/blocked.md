@@ -15,3 +15,4 @@
 | 2026-12-21 17:32Z | referee (Phase 5 T0 retry) | https://doi.org/10.1002/rsa.70024 -> onlinelibrary.wiley.com | HTTP 403 (Cloudflare "Just a moment") | journal Conj 6.1 p.21 still not opened by us; one retry only |
 | 2026-12-21 17:32Z | referee (Phase 5 T0 retry) | https://github.com/LawrenceHollom/rademacher-prod | HTTP 403 (repo access not enabled for session) | one retry only; README content rests on external review |
 | 2026-12-21 17:40Z | referee (Phase 5 T0) | https://www.sciencedirect.com/science/article/pii/S0001870822003759 (K2, Adv. Math. 407) | proxy connect_rejected 403 (host not allowed) | K2 constant C<=0.5583 not verified in K2 itself; no workaround |
+| 2026-12-21 17:47Z | duality (Phase 5 T2) | https://doi.org/10.4064/sm-70-3-231-283 (Haagerup 1981, Studia Math. 70) -> www.impan.pl | host does not resolve (not allowed) | ENT row stays CONDITIONAL on an unread source; not retried |

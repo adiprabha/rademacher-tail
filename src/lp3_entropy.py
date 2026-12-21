@@ -63,5 +63,88 @@ def main():
         print([c["x0"], c["x1"], c["mu0"], c["mu1"]], out, flush=True)
 
 
-if __name__ == "__main__":
+if __name__ == "__main__" and not (len(sys.argv) > 1 and sys.argv[1] == "cert"):
     main()
+
+
+# ---------------- exact (rational-bracket) version: python3 -m src.lp3_entropy cert ----------------
+def _log_r(r, terms=60):
+    """bracket of log r for rational r in [1, 2]: 2 atanh(z), z = (r-1)/(r+1) <= 1/3."""
+    z = (r - 1) / (r + 1)
+    s, zk = Fr(0), z
+    for k in range(terms):
+        s += zk / (2 * k + 1)
+        zk *= z * z
+    rem = zk / (2 * terms + 1) / (1 - z * z)  # tail <= z^(2T+1)/((2T+1)(1-z^2))
+    return 2 * s, 2 * (s + rem)
+
+
+LN2 = _log_r(Fr(2))
+GAMMA_LO = Fr(5772156649015328, 10 ** 16)   # Euler gamma = 0.57721566490153286...
+C_HI = 2 - GAMMA_LO - LN2[0]                 # >= 2 - gamma - log 2
+
+
+def log_br(y):
+    y = Fr(y)
+    assert y > 0
+    k = 0
+    while y >= 2:
+        y /= 2; k += 1
+    while y < 1:
+        y *= 2; k -= 1
+    lo, hi = _log_r(y)
+    return (lo + k * LN2[0], hi + k * LN2[1]) if k >= 0 else (lo + k * LN2[1], hi + k * LN2[0])
+
+
+def phi_lo(s):
+    if s == 0:
+        return Fr(0)
+    lo, hi = log_br(s * s)
+    return s * s * lo
+
+
+def phi_min_exact(lo, hi):
+    """rational lower bound of min_{s in [lo,hi]} s^2 log s^2 (hi None = oo)."""
+    c = [phi_lo(lo)] + ([phi_lo(hi)] if hi is not None else [])
+    if (hi is None or hi > Fr(3, 5)) and lo < Fr(61, 100):
+        c.append(Fr(-36788, 100000))  # -1/e >= -0.36788
+    return min(c)
+
+
+def ent_row_exact(L, vlo, vhi):
+    M = L.mesh
+    dense = {}
+    for j in range(M.nat - 1):
+        lo, hi = M.bounds(j)
+        v = phi_min_exact(lo, hi)
+        if v:
+            dense[j] = v
+    tN = M.t[M.N]
+    rhs = max((q * log_br(q)[1] + C_HI * q) if q > 0 else Fr(0) for q in (vlo, vhi))
+    return Row("ENT", rhs, dense=dense, b2=log_br(tN * tN)[0])
+
+
+def cert_main(cells_arg):
+    from src.lp3_coupled import run_lp
+    cells = json.load(open("logs/lp2_cells.json"))
+    cells = cells if isinstance(cells, list) else cells["cells"]
+    want = [tuple(s.split(",")) for s in cells_arg]
+    certs, out = [], []
+    for c in cells:
+        key = (c["x0"], c["x1"], c["mu0"], c["mu1"])
+        if c["status"] != "fail" or (want and key not in want):
+            continue
+        x0, x1, m0, m1 = map(Fr, key)
+        d, smax = params(x1)
+        L = LP2(x0, x1, m0, m1, d, smax, "VFHW")
+        ex = coupled_rows(L, L.cell.vhi, "M") + [ent_row_exact(L, L.cell.vlo, L.cell.vhi)]
+        v, cert = run_lp(L, ex, certs, f"LP2 VFHW+M+ENT {list(key)}")
+        rec = {"cell": list(key), "val": v, "cert": cert}
+        out.append(rec)
+        print(json.dumps(rec), flush=True)
+    json.dump({"cells": out, "certs": certs, "C_HI": str(C_HI)}, open("logs/lp3_entropy_certs.json", "w"))
+    print("certified:", sum(r["cert"] is not None for r in out), "of", len(out))
+
+
+if __name__ == "__main__" and len(sys.argv) > 1 and sys.argv[1] == "cert":
+    cert_main(sys.argv[2:])

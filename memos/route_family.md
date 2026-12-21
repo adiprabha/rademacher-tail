@@ -28,8 +28,9 @@ genuinely Gaussian; no elementary argument was attempted there. Mattner–Schulz
 
 **Worst examples.** No violation in any range. Equality set (h<1, k odd) is strictly larger than "C-0008 plus (1,1,1)":
 e.g. (2,1,1), (3,1,1), (3,2,1³), (60,50,1^59) are all exactly 1/8 (mechanism: event = {ε1=ε2=+, B>0}).
-Closest non-equality values: (K,K,1^{4K}) with h<2, Pr = 1/8 − P(B=0)/8 → 1/8 (e.g. (60,60,1^240) 0.118569;
-see run table for K1 <= 400). Max over region II in scans: 0.104777 at (60,60,1^863).
+Closest non-equality values: (K,K,1^{4K}) (1 <= h < 2, k even), Pr = 1/8 − P(B=0)/8 + (tails < 3e^{−x2²/2k}/4) → 1/8
+as K → ∞: (60,60,1^240) 0.118569, (400,400,1^1600) 0.122507. So (118,116,1^376) at 0.11986 is not a meaningful
+"closest miss": the supremum of non-equality values in the family is 1/8, not attained, slack ~ 1/(8√(4πK)). Max over region II in scans: 0.104777 at (60,60,1^863).
 
 **Falsification test.** Any triple with S > 2^{k−1} in fam_scan; any equality outside the formula; any U-point
 with K2 <= 39 outside the box. **Next step.** Remove the C-0035 dependency on region II with a certified Gaussian
@@ -83,7 +84,9 @@ condition is scale invariant; k = 0 is in I), Lemma 4 (U, K2 >= 40), box (U, K2 
 |---|---|---|
 | fam_box | box K2<=39, K1<=K2+39, k<=540; crossover grids; constants; spots | ALL OK; 843,960 triples, 0 viol., 6,440 eq., 0 mismatches |
 | fam_scan quad 60 | 1<=K2<=K1<=60, 0<=k<=4K1² (13,397,430 triples) | 0 viol.; 14,346 eq., 0 mismatches; max U 0.118569 (60,60,1^240); max II 0.104777 (60,60,1^863); max I non-eq 0.115914 (60,60,1^120) |
-| fam_scan lin 400 | 1<=K2<=K1<=400, 0<=k<=13K1+60 | LIN400 |
+| fam_scan lin 400 | 1<=K2<=K1<=400, 0<=k<=13K1+60 (283,266,400 triples; covers all of U for K1<=400) | 0 viol.; 1,673,236 eq., 0 mismatches; max U 0.122507 (400,400,1^1600); max I non-eq 0.121475 (400,400,1^800); max II 0.116758 (400,380,1^5259) — at the k-cap, so II is truncated there |
+
+Output sha256 (logs/runs.jsonl): fam_box d5a00a4f8eead768…, quad 60 e70ce187fbf0afcf…, lin 400 14dc0e43b0401b9c… (prefixes). Wall 11 s, 102 s, 496 s.
 
 Spot: (118,116,1^376) Pr = 0.119860, in U with K2 >= 40 (Lemma 4 margin: x2²/(2k) ≈ 72.6 vs ln(6√(2k)) ≈ 5.1).
 Code: src/fam_core.py, src/fam_box.py, src/fam_scan.py. Hints were released (HINTS_STATUS.md) and HINTS.md was read.

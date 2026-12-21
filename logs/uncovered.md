@@ -57,3 +57,4 @@ Status as of Phase 0 (2026-12-21). Nothing below is evidence for or against the 
 - Family (K,K,K,1^k): uncovered k in [~1.9K, k0(K)] with k0 = 434, 456, 495, 550, 696, 1072 for K = 15, 20, 25, 30, 40, 60 (logs/gauss3_ranges.out); near-tight uncovered members at the lower end, e.g. (60^3,1^114) exact slack 0.00093.
 - Tested families only: F1 (K,K,K,1^k) K <= 40 (+ K = 60, 80 sampled), F2 (K,L,M,1^k) sampled, F3 (K,L,M,2^p,1^q) sampled; generic many-distinct-weight tails not tested. G+ (route_gplus) was not included in the prior-coverage union.
 - k-step form G_k: per-vector only; no region certificate for k >= 4.
+- Prop 4.2 route (memos/route_prop42.md, analysis worker, Phase 5 Task 1): covers a_1 <= 3089/12500 = 0.24712 (CONDITIONAL on Keller-Klein Prop 4.2). Uncovered by this route: every unit vector with a_1 > 3089/12500. Not improvable much at x = sqrt2 with this inequality: float optimum over (T,q) is a_1 ~ 0.247126 (T ~ 12.846, q ~ 0.2018).

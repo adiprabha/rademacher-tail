@@ -95,3 +95,11 @@ Status as of Phase 0 (2026-12-21). Nothing below is evidence for or against the 
 - JOB 1 (certificate domain): random+climb only, 6.78M exact in-domain evaluations at L=11..60 (residual sum <= 2e5); exhaustive only for (L,max weight) = (11,16),(12,13),(13,12),(14,10),(15,9),(16,8),(18,6),(20,5). NOT covered: L > 60, larger/generic weights, any exhaustive box beyond these.
 - JOB 2 (nonempty centre): L=23..30 covered only by 2 seeded lineages (plus 2 extra seeds at L=23,26), ~13.4k evals per L per lineage; unseeded starts never reached the 1/8-2^-L plateau. Exhaustive nonempty-centre boxes only L=4..16 with small max weights (see memo). NOT covered: L > 30, other lineages.
 - JOB 3: random samples only around the four sharp bases (x1000, +-1..300, <=5 appended weights <= 1000); no exhaustive local box, no appended weights > 1000, no scale beyond 1000.
+
+## director, round 5 close and round 6 start (2026-12-21 23:07Z)
+- C-FINAL covers every real vector; nothing is uncovered for the target itself. Not covered by any check: a human reading; a formalisation; a cover of n = 0 that avoids the §6 black box.
+- Checker hole (C-0068): a missing F row is skipped by both round-4 leaf checkers. Covered for the real dumps by a direct count (82,203 of 82,203 present); the checkers themselves are not patched.
+- n = 1, 2 tables: 9 single-value mutants accepted by both reviewers' verifiers, validity undecided.
+- Equality criterion (C-0057): uncovered are E2′ (n = 0, 1/4 < v < 10) and E3′ (n ∈ {1,2}, v < 10, nonempty centre); within the stopping-lemma approach, the set G of C-0079. Exact searches cover N ≤ 8 with small entries in the region a₃ ≥ h and random vectors up to length 16 only.
+- Inclusive form (C-0081): the exceptional set (√2a in the hull of the boundary patterns) is not characterised; whether every exceptional vector exceeds 1/8 is unknown.
+- Competing preprint: its three "Region" hypotheses, its code and its Lean files were not checked or run; thresholds √3 and 2 are outside this repo's results.

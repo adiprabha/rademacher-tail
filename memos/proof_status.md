@@ -79,3 +79,23 @@ Nothing load-bearing rests only on running the author's code. Author-generated *
 1. Lemma-level blind proofs of the items verified only after reading (Theorem 3's (27) and large-weight part; §6.2's sharpened bound).
 2. Cross-validation or audit of the auditors' verification code; an independently generated n = 0 cover.
 3. A human reading of Theorem 3 and Sections 2–6; formalisation of the finite certificates and of the glue.
+
+## Update after round 5 (2026-12-21 23:07Z)
+
+Round 5 attacked the items listed above under "nobody has checked" and "would raise confidence". No reviewer disputed any step; C-FINAL's status is unchanged.
+
+| dependency | what round 5 added | what it did not add |
+|---|---|---|
+| K2 Theorem 3 (C-0062) | Two independent reviewers (L1, L2) proved every lemma of the chain (T1–T10 of memos/packet_round5.md, including (27), the F(0) elimination and the large-weight part) and the scaled theorem blind from lemma statements; each supplied the passage from the original units and the case v ≥ 10, n ≤ 2, which my packet omitted. ~188,000 exact checks, 0 violations. (23) needs t ≥ 0 (L2's counterexample for t < 0; the proof uses t ≥ 0 only). 61/5 has zero slack in the author's method (true supremum ≤ 11.811). | The decomposition into lemmas was written by the director after reading the proof. |
+| K6 Section 6 (C-0067) | S1–S3 of §6.2 proved blind by L1 and L2 (S2 as stated covers the q < k branch only). XV: the two round-4 reviewers obtain identical 233 regions independently; 92 invalid mutants, 0 survivors. | The two reviewers' slice tables differ by ≤ 1e-9 at ω = 151/200 (each proves the bound against its own). |
+| K3 n = 0 (C-0068) | XV: both reviewers checked the same tree (byte-identical after conversion), cross-runs pass, a third exhaustiveness checker written from the text passes all 175,834 nodes; 882 invalid mutants. **Independent cover** (C-0069, CHECKED): generated from the text of §2–3 alone (560,392 nodes, 0 unresolved), accepted by the worker's checker and by a third checker written by its auditor (CVA); 123 mutants, 0 survivors; caps shown to be necessary (negative control). | **Known hole:** both round-4 leaf checkers skip a piecewise-linear certificate whose F row is missing; the real dumps have all 82,203 rows (XV's direct count). Checkers not patched. Both covers still use K6 on their black-box leaves (3,087 and 6,215). |
+| K4, K5 (C-0065, C-0066) | XV: both verifiers implement the text's corner inequality; 43 of 52 table mutants rejected by both. | 9 single-value mutants accepted by both, validity undecided; no cross-run. |
+| Assembly | RB proved the second route's assembly blind (11,271 exact vectors through the case split). | — |
+
+**Second route (C-0072, CHECKED with C-0071's label note).** Induction on the number N of nonzero coordinates: N ≤ 3 direct; a₁+a₂+a₃ ≥ √2 by the stopping lemma (C-0071; C. Nichols's preprint v2.2 §2, case k = 2 — a third party's lemma, verified here); otherwise n = 0, where v ≥ 10 is the n = 0 case of K2 and v ≤ 10 is K3 (or C-0069). It does not use K4, K5 or the n ≥ 3 half of K2. Label note: the only complete proof of the lemma written before reading came from a packet that named the method; a hint-free blind attempt failed (stopped early twice) and then verified the proof line by line.
+
+**Falsification (C-0070).** 6.98M further exact evaluations, maximum 29/256 in domain; with a nonempty centre the maximum is exactly 1/8 − 2⁻ᴸ for every length tried (exhaustive boxes L = 4..11, climbs to L = 30).
+
+**Still not done.** Any human reading; any formalisation; a cover that avoids the §6 black box; patching the two checkers; deciding the 9 table mutants; §7/global_bound.py (not used). Every reviewer is a model run in one session on one day.
+
+**Competing preprint (memos/referee_competing.md).** Nichols, v2.2, repo commit 04380feb (2026-12-21 07:45:52Z) claims the same bound and two further thresholds, with all analysis in three "Region" hypotheses not audited by us. No exact result of ours contradicts it. Nothing of it is committed here and none of its code was run; one lemma of it (C-0071) is used, with attribution, in the second route only.

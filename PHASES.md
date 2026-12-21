@@ -11,5 +11,5 @@ Each later session starts with: "Read RESTART.md, PHASES.md and CLAUDE.md, then 
 - Phase 0: done (2026-12-21).
 - Phase 1: done (2026-12-21).
 - Phase 2: done (2026-12-21). Outcome PATH-C. See logs/decisions.md, logs/worst_S.md.
-- Phase 3: done (2026-12-21) except the n = 12 all-real run, still running under its 2 h limit at checkpoint time (logs/allreal_n12.out).
-- Phase 4: in progress — criteria (a) and (b) met (logs/decisions.md).
+- Phase 3: done (2026-12-21). The n = 12 all-real run timed out at 2 h (about 680 of 4,138 subtrees, 0 open); n = 12 uncovered.
+- Phase 4: done (2026-12-21), 12 of 12 subagent calls. Frozen: Theorem P+ (C-0037), packet memos/packet_C-0037.md. Next: Phase 5 (see RESTART.md).

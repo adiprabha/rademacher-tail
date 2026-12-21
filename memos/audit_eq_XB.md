@@ -103,3 +103,44 @@ Table facts: logs/r6XB_tables.out (ALL TABLE PROPERTIES HOLD: True).
 **Not covered / stuck.** Nothing stuck. Not covered by my argument: n = 2, x = 0, v = 10 exactly (outside Theorem X).
 
 **Stage 1 frozen.** `date -u`: Mon Dec 21 23:49:56 UTC 2026. sha256 of this memo up to and including the line above ("Not covered / stuck"): `d392351ce138e16098546a2572c804007d85afb0c6980a6083522912c55fc6f8` (hash of the file content before this paragraph; also in logs/r6XB_freeze.txt).
+
+## Stage 2 (after the freeze): memos/equality_E3_escalation.md checked line by line
+
+Read after the freeze: memos/equality_E3_escalation.md (86 lines). Its code src/r6X_e3.py and logs were not opened or re-run.
+
+**Verdicts for the memo's proof. n = 1: VERIFIED. n = 2: VERIFIED.** No step is wrong; no repair is needed. Two attributions and one wording are noted below.
+
+n = 1 (memo section 2).
+- Step 1 (c₀ = Pr(0 ≤ z ≤ 2), ΣT over six true thresholds, least τ₁ ≥ A, c₀ − ΣT = E H*(z) ≥ E H(z)): correct as written (= my (C1), (0′)).
+- Step 2 (row, κ, E H ≥ κ E J, E J ≥ λ E f, λ ≥ ℓ > 0 in both row kinds): correct as written (= (C2), (C3)).
+- Step 3 (top atom): z_max > τ₁ ≥ A ≥ A₀/N; y_max = z_max − L/N for both row kinds (r > 0: (σ − w) − λ = σ − ℓ − R/N); N·y_max > A₀ − L ≥ i₀ + 1, so f(y_max) ≥ F_{i₀+1}/S > 0: correct as written. The index comparison with the table is exactly TF-A. Same argument as my (C4) (my P1b is TF-A in the form F_{A₀−L} > 0).
+
+n = 2 (memo section 3).
+- Step 1: correct.
+- Step 2 (strict counting): correct. m ≥ 1 ⇒ Y > s_m ≥ √(mv) ⇒ m < Y₊²/v; Pr(m ≥ 1) > 0 ⇔ ΣT > 0. **E Y₊²/v = 1/2 is exact** (Y symmetric, Y² = Y₊² + Y₋²). **P_x ≥ 1/2 is available**: C-FINAL for the vector (small entries, x, s), s² = v + x² ∈ (0, 1], whose norm is √2·s and threshold 2s, gives Pr(W > s) ≤ 1/4, hence Pr(|W| ≤ 1) ≥ Pr(|W| ≤ s) ≥ 1/2 and P_x = Pr(|W| ≤ 1); this replaces the induction of lines 321–331 and is allowed input (I2). My Stage-1 route differs only in where strictness is taken (Pr(Y > 0) > 0 instead of Pr(m ≥ 1) > 0).
+- Step 3(a) (P_x > 0): correct. U − x − v and U − x − 1 identities hold; t₂ − L > x + 1; the one-flip-at-a-time chain lands in (x − 1, x + 1] because the decrements are ≤ 2 and −Y_max < x − 1.
+- Step 3(b) (identity and factor): correct. The exact form of (S2) (lines 375–376) is (u/8)·(g(z) − g(y))/(z − y) ≤ (k(z) + k(y))/2 with k = t·g + H_l, for all 0 < z − y ≤ 2; summing with weights b_i² gives E[Y g(Y−x)] ≤ (8v/u)·K, and E H_l = K − E[Y g] + x·E g ≥ (1 − 8v/u)K + x·E g. Keeping the factor is legitimate: (S2) for the row does not involve v; v enters only through Σ b_i² = v. When v < 1 one has w = 1, the row is (8, 11), and 8v/u < 8/11. The row with l ≤ 8w < u exists for w ∈ [1, 10) (TF-B(iii)).
+  Attribution: "k ≥ 0 everywhere" is not a statement of Section 5; it is TF-B(ii) together with the cell-bound argument of lines 396–403 (A_i/(JB) ≤ k on cell i; k = 0 left of −1; k ≥ 10g(10) − 12 ≥ 0 right of 10). It is true: verified directly on all 736 cells, and it is also implied by check_n2 (the diagonal corner test a = i, b = i+1 reads uJ²(G_{i+1} − G_i) ≤ 8A_i with G nondecreasing).
+- Step 3(c): correct. For w ≥ 1 the least entry of 𝒮(l/8) is l/8 + 1/2 ≥ 3/2, so H_l = 1 on [−1, 1] and k(t) = 1 + t·g(t) ≥ 1 − g(0) there (t ≥ 0: t·g ≥ 0; t < 0: t·g(t) ≥ −g(t) ≥ −g(0)); elsewhere k ≥ 0. Hence K ≥ (1 − g(0))P_x, max g(0) = 7/25.
+- Conclusion D ≥ (1 − 8v/u)(1 − g(0))P_x > 0: correct.
+
+The memo's strict link for case 3 (K > 0 through P_x > 0) differs from mine (E[Y g(Y−x)] > 0 through non-constancy of g on the support, needing g(1) > 0). Both are valid; they are two independent proofs of the same case.
+
+Table facts (own code src/r6XB_stage2.py, own formulas, tables loaded from one.py / two.py; logs/r6XB_s2_tables.out):
+- TF-A on all 84 rows: i₀ + L < A₀, zero set of F an initial segment, F_M > 0: TRUE; min(A₀ − L − i₀) = 13 (matches); 69 rows with r > 0 have i₀ ≤ −1; 15 rows with r = 0 have i₀ ≤ 1 (matches memo section 4).
+- TF-B on all 16 rows: (i) max g(0) = 7/25, g(−1) = 0; (ii) A_i ≥ 0 on all 736 cells; (iii) tiling 8..80; (iv) cuts = 8·𝒮(l/8): TRUE.
+
+Memo chain as written, exact (logs/r6XB_s2_chain_s411.out, r6XB_s2_exh_6_12.out, r6XB_s2_exh_7_9.out): 1,500 random n = 2 instances (case 2: 235, 83 with ΣT > 0; case 3: 1,214, 748 with ΣT > 0, 324 of them x = 0; 16/16 rows) and all 4,880 + 1,528 exhaustive n = 2 vectors: every inequality of memo section 3 holds (k ≥ 0 at atoms, k ≥ 1 − g(0) on the window, E[Yg] ≤ (8v/u)K, E H_l ≥ (1 − 8v/u)K + x E g, K ≥ (1 − g(0))P_x, P_x ≥ 2^(−k), D > P_L in case 2). 0 failures. The memo's n = 1 step 3 is identical to my (C4) and was tested in Stage 1.
+
+Side claims.
+- "N ≥ 4 is not needed": right. n = 2 forces N ≥ 4; n = 1 with N = 3 has no small entries, so ΣT = 0 and the hypothesis is empty.
+- "For n = 1 the proof also covers v = 10": right. The n = 1 argument uses only that some closed table rectangle contains (v, w), and the rectangles cover v ≤ 10; v < 10 is never used.
+- n = 2 at v = 10: for x = 0 neither proof applies (the memo says so). For x > 0 my Stage-1 chain still gives strictness at v = 10 through x·E g(Y−x) > 0 (not needed for Theorem X).
+- Stronger than proved / loose wording: (1) memo section 4, "(1,1,1) and (15,15,5,2) have v = 0, hence ΣT = 0 = c₀": v = 0 gives only ΣT = 0; c₀ = 0 is a separate fact for these two vectors (exact counts in logs/r6XB_s2_spot.out; e.g. (15,15,5,5) has v = 0, ΣT = 0 and c₀ = 1/2). (2) memo section 7 gives the n = 2 margin (1 − 8v/u)(1 − g(0))P_x as if general; it is the case-3 margin only. (3) "Section 5 gives … k ≥ 0 everywhere": see the attribution above. None of these affects Theorem X.
+- Not verified: the memo's own test counts (section 6), its code, the auxiliary remark "G_i ≥ 0 forces F_i > 0 wherever D_i ≤ −1", and the unused "Lemma P".
+
+**Sources read.** Repository files only (no network): CLAUDE.md, TARGET.md, memos/packet_round6.md, memos/external_round4.md lines 1–130 and 205–414, src/ext_round4/one.py and two.py, memos/audit_r4_G2b.md by grep only (the matching lines 128–134, 188, 216, 231, 239 were displayed, truncated; correction to the Stage-1 header, which lists only 128–134 and 188; memos/audit_r4_G2a.md was not opened), and after the freeze memos/equality_E3_escalation.md. All on 2026-12-21. HINTS.md not opened.
+
+**Next step.** If reviewer XA's blind verdict agrees, C-0084 meets the CHECKED rule (two rederivations from the statement). It stays conditional on Sections 4–5 as audited, on C-FINAL, and on the table facts P2a, P2b, P1a, P1b / TF-A, TF-B. Conjecture E would then rest on E2′ (n = 0, 1/4 < v < 10).
+
+**Deviations.** (1) The memo exceeds one page (full chain of inequalities and Stage 2 requested). (2) src/r6XB_fals.py (generator options) and src/r6XB_chain.py (modes `rows`, `exh`) were extended before the freeze after the first runs; the first runs (seeds 201, 202, 311, 312) remain in logs/runs.jsonl and all headline counts are from runs with the final code (seeds 203, 204, 313, 314, 41, exh). (3) Nothing was committed or pushed by me; nothing was added to claims/claims.jsonl. (4) No network. One core. Freeze 23:49:56Z; Stage 2 finished 23:54Z (`date -u`).

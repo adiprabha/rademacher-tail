@@ -79,3 +79,93 @@ uniform (→ 0 as v → 1/4); at v = 1/4 exactly Chebyshev gives only ≤ 1, so 
 Checker design fixed here (before reading r6CV code): Q accepted iff a t ≥ 0 exists (decided exactly from K_i, no witness
 needed; the stored t is additionally tested and counted); L accepted iff the stored F passes with Δ = D or with Δ = D·ED;
 K accepted iff interface holds and EN·10^18 ≤ 3940830351171·ED.
+
+**Stage 1 frozen**: `date -u` = Mon Dec 21 23:38:05 UTC 2026; sha256 of this memo up to the line above =
+ebb81b23d1beb96da5906ecac9f718a1ebd74e6b26db9aebe60cf2b99983e47a. (Before the freeze I had seen of the round-6 material only
+the registry statement; the certificate line format was looked at immediately after.) Everything below was written later.
+
+## Stage 2 (all runs in logs/runs.jsonl, 2026-12-21T23:34Z–23:53Z; g++ 13.3 -O2, Python 3.13.18, one core, nice)
+
+Inputs: e3A.txt sha256 df943add…3edd91, e3B.txt 79f4a6ea…ebe1b (read-only); round-5 certA 686d0eac…, certB f24f7c37….
+Own files: src/r6CVB_check.cpp (f44d09d8…; derived from src/r5CVA_check.cpp a438c56e…, every kept line re-derived: tightening,
+τ, U, cap, cell indices i ≥ ⌊JQ/2W²⌋ / i ≤ −⌊JQ/2W²⌋−1, group predicates, corner/cell admissibility, sweep coverage, root grid,
+reachability), src/r6CVB_trace.py (d8806e82…), src/r6CVB_mutate.py (c834329f…), src/r6CVB_scan.py (d294d449…).
+
+**(a) Own checker, budget exactly as in Stage 1** (K_i = ED·H_i + EN·C; Q: stored t under scale t or t/ED, plus witness-free
+existence of t; L: stored F with Δ = D or D·ED; K: interface and EN·10^18 ≤ 3940830351171·ED and v̲ ≥ 1/4).
+* e3A+e3B, ε = 3/10^6 (logs/r6CVB_check_e3_eps3.out): **ACCEPT, 561,018 nodes: P 439, K 6,222, Q 373,566, L 109,043, X 49,333,
+  S 22,415, U 0; 0 failures; roots 2,652 = 156×17 (v ∈ [1/4,10] in 156 closed intervals × d ∈ 16 closed intervals of [0,1] + ray
+  d ≥ 2); unreached nodes 0**; 314,170,679 distinct corner pairs. Counts identical to the worker's report. All Q witnesses are in
+  scale t/ED and all L witnesses in scale Δ = D·ED (D = 1); a t ≥ 0 exists for all 373,566 Q leaves (witness-free test).
+* Sanity 1, ε = 0 on round-5 certA+certB: ACCEPT 560,392 nodes (as audited in round 5).
+* Sanity 2, ε = 3/10^6 on the ROUND-5 certificates: REJECT, 448,695 leaf failures = all 373,181 Q (stored t is tight for budget 1;
+  for 3,054 of them NO t ≥ 0 exists at 1 − ε: boxes with max H_i = 0 on a cell with 2i² ≤ B) + 75,514 of 108,887 L. K 0, structure 0.
+* Sanity 3, ε = 1/10^5 on e3A+e3B: REJECT: all 6,222 K (margin) + 370,434 Q + 109,043 L.
+* Sanity 4, ε = 0/10^6 on e3A+e3B (same witness scale): ACCEPT all (valid at 1 − ε ⇒ valid at 1).
+* K-margin boundary on sub-certificate A15 (root row k = 15; 725 K leaves): ε = 394083/10^11 < ε_K: 0 K failures (worker's checker
+  passes the K leaves, then stops at an L for scale); ε = 394084/10^11 > ε_K: 725/725 K rejected, worker's: "eps exceeds black-box margin".
+* Negative control (caps disabled, ε = 3/10^6): 8,320 leaves rejected (7,902 Q, 418 L): caps are load-bearing, checker not vacuous.
+
+**(b) Worker's round-6 section and src/r6CV_check.cpp (88672d97…), read after (a).** H^ε_i = min(ED·ĉ_i, 4C·ED) − (ED−EN)C
+= ED·min(ĉ_i − C, 3C) + EN·C = my K_i; exterior (3ED+EN)C = my K_N; Q: H^ε_i·td ≤ tn(2i²−B) (t absorbs ED); L: G_i = iF_i − D·H^ε_i
+(Δ = D·ED) and B(F_y−F_x) ≤ (y−x)(g_i+g_j); K: EN·10^18 ≤ ED·(10^18 − 999996059169648829). **All agree with Stage 1; first disputed
+step: none.** Worker's checker compiled by me from source, full e3A+e3B, ε = 3/10^6: ACCEPT, identical counts (1,236,115,671
+cell-pair corner tests). Node-level disagreements between the two checkers: none. Notes (not soundness): (i) the worker's v < 1/4
+argument (b > 0 ⇒ (d−1)² > 3/2 ⇒ d > 2.22, t_3,t_4 > 5.18, S4 < 2.075·v < 0.519) is correct and stronger than my Stage-1 remark;
+rederived. (ii) Its checker has no reachability/cycle test (mine: 0 unreached) and on a U leaf prints an "ACCEPT …" line before
+"COVER INCOMPLETE" (exit code 3) — rely on the exit code. (iii) It forces M ≥ 1 (stronger).
+
+**(c) Traces** (Fractions; logs/r6CVB_trace_s20261221.out, r6CVB_trace_s31337.out): **5,600 exact configurations, 0 failures**
+(2,000 random; 3,600 near-extremal in 12 families: near (1^N) N = 5..14 incl. (1^11), near (2,1^k) k = 4..10 incl. (2,1^7), 12–60
+equal small steps, r_1 = 1 exactly, v = 1/4 exactly (ray), v = 10 exactly, d ∈ {0,1,2} exactly, mesh ties, two-value K region,
+weights ≈ 1/2, v = 7/2, 8–12 equal weights). Boundary hits: a₃ = h 1,173; d = 0 680; d = 1 309; d = 2 447; v = 1/4 301; v = 10 303;
+reflected (1<d<2) 628; ray 2,329. Leaves: Q 3,010, L 1,946, K 644; peel depth 6/7/8: 140/114/114. Per configuration: S4 by
+enumeration ≤ 1 − ε (original and reflected), reflection does not decrease S4, raw-box containment to a leaf (never P, never
+"no child"), derived τ/U/cap/tightened bounds at the point; K: c_* ≤ 347/1000, 7/20 ≤ s ≤ 2, b ≥ r_1, ε ≤ ε_K; Q/L: H(y) ≤ H_i on
+the support (both cells at boundaries), the identity C·(S4 − 1) = E H(X) exactly, E H(X) + εC ≤ 0, Q inequality pointwise,
+L: G_ε ≥ 0 and (S) at every actual pair. Largest S4 seen: 15/16 (near (2,1^7)).
+Exact integer scan (irrational h by squaring; logs/r6CVB_scan.out): N = 3..8 entries ≤ 10, N = 9..13 entries ≤ 5, N = 14..22
+entries ≤ 3: 52,713 sorted vectors, 26,275 in the domain of (M), 249 with a₃ = h exactly: **0 violations**; max S4 = 15/16 at
+(10,9^7) [also (2,1^7)], 29/32 at (1^11).
+
+**(d) Mutants** (logs/r6CVB_mutate_s7151.out, seed 7151; sub-certificates A15 = row k = 15 of e3A, B60 = row k = 60 of e3B, both
+accepted unmodified by both checkers; worker's checker = copy ee7fc5c9… whose only change disables the root-count die):
+**135 invalid mutants in 23 classes — survivors: 0 (mine), 0 (worker's).** Classes: Q t=0, t·10^7, td=0, t<0; L F_N=0, adjacent
+swap, F→10^15, truncated, L→K, L→U; Q→P; leaf v narrowed; last r lower end raised; cap lowered; leaf dropped; orphan; reparent;
+split child narrowed; X first child dropped; duplicate id; **Q witness valid at budget 1 but not at 1 − ε (12; t = largest
+multiplier admissible at ε = 0, invalidity at ε verified in exact Python)**; K with v̄ > 7/2; K with step bound raised.
+**K leaf with ε above its margin**: the (certificate, ε) pairs of (a): ε = 394084/10^11, 4/10^6, 1/10^5 on A15 and 1/10^5 on the
+full certificate — rejected by both checkers at the K leaves. Plus 3 full-grid root mutants (logs/r6CVB_rootmut.out: last root
+block dropped; root k=60 j=0 v̲ 1024→1025; root k=61 j=3 d̲ 48→49): rejected by both (unmodified worker source).
+
+**(e) Consequence.** (M) [this audit] + the worker's v < 1/4 bound give: every n = 0 vector with v ≤ 10 has S4 ≤ 1 − 3·10⁻⁶,
+i.e. tail ≤ (1 − 3·10⁻⁶)/8. With A7 (C-0076: n = 0, N ≥ 3 ⇒ c₀ > 0) and A6 (C-0075: h > 0, v ≥ 10 ⇒ ΣT ≤ κc₀, κ < 1):
+8·tail = 1 − c₀ + ΣT ≤ 1 − (1−κ)c₀ < 1 for v ≥ 10; A8 (C-0076) gives tail < 1/8 for v ≤ 1/4 independently. The three ranges
+v ≤ 1/4, 1/4 ≤ v ≤ 10, v ≥ 10 overlap at closed endpoints, a₃ = h is n = 0 in all three (cover closed at r_1 = 1), h > 0 for N ≥ 3 (A4).
+**Hence no vector with n = 0 and N ≥ 3 attains 1/8, including a₃ = h, v = 1/4, v = 10** — given A6/A7 (registry CHECKED, not
+re-derived here) and the section-6 certificates. No uniform margin for v > 10 (A9), none claimed.
+
+## One page
+
+* **Precise claim.** (M): sorted unit vector, n = 0, 1/4 ≤ v ≤ 10 ⇒ Pr(|R|>h)+T₂+T₃+T₄ ≤ 1 − 3/10^6. Status: **CHECKED** by this
+  reviewer (independent rederivation of the budget lemma + own checker accepting all 561,018 nodes), CONDITIONAL on the two
+  section-6 statements (CHECKED by G3a/G3b; maxima re-run here, proofs not re-derived here). first_disputed_step: null.
+* **Proof.** Stage 1 (1)–(4) + accepted certificate (root grid, coverage, leaves) + ε = 3/10^6 ≤ ε_K = 3940830351171/10^18.
+* **Sources** (all local, read 2026-12-21; no network): memos/external_round4.md §§1–3 (lines 1–204), §6 (415–552);
+  memos/audit_cover_n0.md; src/r5CVA_check.cpp; memos/audit_r4_G3a.md, audit_r4_G3b.md (verdict/maxima lines by grep);
+  memos/packet_round6.md (A4, A6–A9); memos/audit_eq_A.md (A6–A8 lines); memos/cover_n0.md "Round 6" and src/r6CV_check.cpp (Stage 2b only).
+* **Worst example.** Exact S4 = 15/16 at (2,1^7) and (10,9^7); 29/32 at (1^11): the true margin is ≈ 1/16; ε is limited only by
+  the black box (ε_K ≈ 3.94·10⁻⁶), whose tightest region is s ∈ [4783/5120, 15/16], r ∈ [0,1/128] (G3a).
+* **Falsification test.** An n = 0 vector, 1/4 ≤ v ≤ 10, with S4 > 1 − 3·10⁻⁶ (for N ≤ 21: tail = 1/8 exactly); or an exact
+  configuration lying in no leaf / in a P leaf / violating H(y) ≤ H_i. 5,600 traces + 26,275 scanned vectors: none.
+* **Not checked.** Section-6 proofs and enclosures (statement, script maxima and reviewers' verdicts only); A6/A7/A8 and Theorem 3;
+  no sanitizer build (products in __int128, ED ≤ 10^12 enforced); my checker shares its structure with CVA's (common-mode risk
+  mitigated by the worker's direct-count checker agreeing on every node and by exact point traces); mutants on two root rows
+  + 3 full-grid; (S) verified at actual pairs only in traces; ε > 3·10⁻⁶ not examined (worker's exploration is NUMERICAL).
+* **Deviations.** Q/L accept the stored witness under either of two scales (both instances of the lemma; fixed in Stage 1 before
+  seeing the worker's convention). Mutation script patched once (reason strings) and re-run with the same seed. Worker's
+  checker run as an unmodified compile for full-grid runs and as a root-count-patched copy for sub-certificates. HINTS.md not
+  opened (HINTS_STATUS.md says released: true; the launching task said not to). No commit, no push, no existing file modified
+  except appends to logs/runs.jsonl (runlog) and logs/uncovered.md.
+* **Next step.** Director: set C-0083 to CHECKED (reviewer CVB, dependencies: section-6 claims, C-0013); if a larger ε is wanted,
+  it needs a tighter black box or a cover without it (worker's rows k = 4..37 open at ε ≥ 1/1000).

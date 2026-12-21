@@ -1,0 +1,3 @@
+memo chain n=2 mode=['chain', '1500', '411'] instances=1500 fails=0
+stats: {'case2': 235, 'case2_pos': 83, 'case3': 1214, 'case3_pos': 748, 'case3_pos_x0': 324, 'rows': [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]}
+RESULT: PASS

@@ -1,0 +1,4 @@
+TF-A: all 84 rows: True; min(A0 - L - i0) = 13; rows r>0: 69, max i0 = -1; rows r=0: 15, max i0 = 1
+TF-B: (i) max g(0) = 7/25, g(-1)=0; (ii) A_i >= 0 on 736 cells; (iii) tiling 8..80; (iv) cuts = 8*S(l/8), min S >= 3/2: all True
+check_n2: 28800 check_n1: (84, 1034734)
+RESULT: PASS

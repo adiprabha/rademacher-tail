@@ -1,0 +1,12 @@
+root count 2651
+root boxes 2651
+eps=3/1000000 REJECT nodes=561017 K=6222 L=109042 P=439 Q=373566 S=22415 X=49333 corner_tests=314166703 failures=3 failed_by_kind: | Q: witness_scaleA=0 witness_scaleB=373566 exists_t=373566 | L: scaleD=0 scaleD*ED=10904
+REJECT: missing roots
+FAIL id=1000000000 kind=X line=2: bad root box
+root boxes 2651
+eps=3/1000000 REJECT nodes=561018 K=6222 L=109043 P=439 Q=373566 S=22415 X=49333 corner_tests=314170679 failures=2 failed_by_kind: X=1 | Q: witness_scaleA=0 witness_scaleB=373566 exists_t=373566 | L: scaleD=0 scaleD*ED=1
+REJECT: root box mismatch
+FAIL id=1000003130 kind=X line=3152: bad root box
+root boxes 2651
+eps=3/1000000 REJECT nodes=561018 K=6222 L=109043 P=439 Q=373566 S=22415 X=49333 corner_tests=314170679 failures=2 failed_by_kind: X=1 | Q: witness_scaleA=0 witness_scaleB=373566 exists_t=373566 | L: scaleD=0 scaleD*ED=1
+REJECT: root box mismatch

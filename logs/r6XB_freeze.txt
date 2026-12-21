@@ -1,0 +1,3 @@
+Stage 1 frozen (reviewer XB)
+date -u: Mon Dec 21 23:49:56 UTC 2026
+sha256(memos/audit_eq_XB.md, Stage-1 content before the freeze paragraph): d392351ce138e16098546a2572c804007d85afb0c6980a6083522912c55fc6f8

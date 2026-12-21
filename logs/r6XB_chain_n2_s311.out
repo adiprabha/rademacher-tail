@@ -1,0 +1,4 @@
+chain n=2 instances=1503 seed=311 fails=0
+stats: {'sumT>0': 842, 'v=0': 36, 'branchA': 274, 'branchA_sumT>0': 86, 'branchB': 1193, 'branchB_sumT>0': 756, 'branchB_x=0_sumT>0': 372, 'x=0,sumT>0': 417, 'boundary v+x^2=1': 0, 'S2_pairs': 48742, 'rows2': 16, 'rows1': 0, 'rows1_r0': 0, 'rows1_rpos': 0, 'rows1_sumT>0': 0}
+n=2 rows hit: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+RESULT: PASS

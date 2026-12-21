@@ -1,0 +1,2 @@
+n=2 seed=20261222 vectors=3500 (tries 4977) SigmaT>0: 956  ties a3=a4: 1450  minimal centre c0=2^(3-N): 366  c0=0: 48  violations: 0  equalities with c0>0: 0
+lengths: [(4, 164), (5, 452), (6, 314), (7, 396), (8, 283), (9, 209), (10, 168), (11, 138), (12, 1376)]

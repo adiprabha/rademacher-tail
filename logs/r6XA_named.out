@@ -1,0 +1,3 @@
+[11, 11, 11, 10, 8, 4] n=1 v<10=True c0=6/16 SigmaT=4/16 parts=(2, 2, 0)  X applies c0>SigmaT
+[91, 55, 55, 55, 41, 9] n=2 v<10=True c0=4/16 SigmaT=2/16 parts=(2, 0, 0) tie a3=a4 X applies c0>SigmaT
+[11988, 11016, 10996, 10984, 6987, 4011] n=2 v<10=True c0=4/16 SigmaT=2/16 parts=(2, 0, 0)  X applies c0>SigmaT

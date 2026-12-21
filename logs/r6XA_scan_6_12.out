@@ -1,0 +1,1 @@
+scan N=6 entries<=12: sorted vectors 12376, with n in {1,2}: 8641 (n=1: 3761, n=2: 4880), SigmaT>0: 704, c0=0: 190, equalities with c0>0: 0, violations: 0

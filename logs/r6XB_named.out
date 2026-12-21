@@ -1,0 +1,5 @@
+[11, 11, 11, 10, 8, 4] n= 1 v<10: True big= [11] small= [10, 8, 4] counts c0,T2,T3,T4,total = 6 2 2 0 16 tail_count= 7 of 64
+[91, 55, 55, 55, 41, 9] n= 2 v<10: True big= [55, 55] small= [41, 9] counts c0,T2,T3,T4,total = 4 2 0 0 16 tail_count= 7 of 64
+[11988, 11016, 10996, 10984, 6987, 4011] n= 2 v<10: True big= [10996, 10984] small= [6987, 4011] counts c0,T2,T3,T4,total = 4 2 0 0 16 tail_count= 7 of 64
+stats: {'tested': 3, 'sumT>0': 3, 'VIOL': 0, 'VIOL_weak': 0, 'EQ_c0>0': 0, 'c0=0': 0, 'minimal_centre': 0, 'minimal_centre_sumT>0': 0, 'tie_a3=a4': 1, 'tie_a3=a4_sumT>0': 1, 'identity_ok': 3, 'IDENTITY_FAIL': 0}
+RESULT: PASS

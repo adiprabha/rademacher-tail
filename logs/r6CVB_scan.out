@@ -1,0 +1,3 @@
+N=3..8 entries<=10: vectors=43692 in_(M)_domain=17908 violations=0 boundary={'a3=h': 216, 'v=1/4': 0, 'v=10': 0} worst S4=15/16 (0.937500) at (10, 9, 9, 9, 9, 9, 9, 9)
+N=9..13 entries<=5: vectors=7281 in_(M)_domain=6630 violations=0 boundary={'a3=h': 33, 'v=1/4': 0, 'v=10': 0} worst S4=29/32 (0.906250) at (5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5)
+N=14..22 entries<=3: vectors=1740 in_(M)_domain=1737 violations=0 boundary={'a3=h': 0, 'v=1/4': 0, 'v=10': 0} worst S4=3579/4096 (0.873779) at (3, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1)

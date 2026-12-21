@@ -1,0 +1,107 @@
+== n=2 table (two.py) ==
+check_n2() = 28800
+row  0 l=8 u=11 J=2 B=50 len=10 chain=True g(-1)=0 g(0)=14/50 g(1)=38/50 first_pos_index=-1 (t=-1/2) g(1)>0=True g(0)>0=True 10g(10)>=12: True
+row  1 l=11 u=15 J=4 B=500 len=20 chain=True g(-1)=0 g(0)=117/500 g(1)=329/500 first_pos_index=-3 (t=-3/4) g(1)>0=True g(0)>0=True 10g(10)>=12: True
+row  2 l=15 u=19 J=4 B=1000 len=39 chain=True g(-1)=0 g(0)=190/1000 g(1)=488/1000 first_pos_index=-3 (t=-3/4) g(1)>0=True g(0)>0=True 10g(10)>=12: True
+row  3 l=19 u=20 J=4 B=500 len=31 chain=True g(-1)=0 g(0)=89/500 g(1)=226/500 first_pos_index=-3 (t=-3/4) g(1)>0=True g(0)>0=True 10g(10)>=12: True
+row  4 l=20 u=21 J=8 B=5000 len=89 chain=True g(-1)=0 g(0)=904/5000 g(1)=2251/5000 first_pos_index=-7 (t=-7/8) g(1)>0=True g(0)>0=True 10g(10)>=12: True
+row  5 l=21 u=22 J=8 B=2000 len=89 chain=True g(-1)=0 g(0)=337/2000 g(1)=830/2000 first_pos_index=-7 (t=-7/8) g(1)>0=True g(0)>0=True 10g(10)>=12: True
+row  6 l=22 u=23 J=4 B=1000 len=26 chain=True g(-1)=0 g(0)=163/1000 g(1)=391/1000 first_pos_index=-2 (t=-2/4) g(1)>0=True g(0)>0=True 10g(10)>=12: True
+row  7 l=23 u=25 J=8 B=2000 len=89 chain=True g(-1)=0 g(0)=301/2000 g(1)=721/2000 first_pos_index=-7 (t=-7/8) g(1)>0=True g(0)>0=True 10g(10)>=12: True
+row  8 l=25 u=29 J=8 B=100000 len=89 chain=True g(-1)=0 g(0)=13438/100000 g(1)=31270/100000 first_pos_index=-6 (t=-6/8) g(1)>0=True g(0)>0=True 10g(10)>=12: True
+row  9 l=29 u=31 J=2 B=500 len=15 chain=True g(-1)=0 g(0)=58/500 g(1)=134/500 first_pos_index=-1 (t=-1/2) g(1)>0=True g(0)>0=True 10g(10)>=12: True
+row 10 l=31 u=37 J=4 B=5000 len=45 chain=True g(-1)=0 g(0)=519/5000 g(1)=1168/5000 first_pos_index=-3 (t=-3/4) g(1)>0=True g(0)>0=True 10g(10)>=12: True
+row 11 l=37 u=45 J=2 B=1000 len=23 chain=True g(-1)=0 g(0)=83/1000 g(1)=182/1000 first_pos_index=-1 (t=-1/2) g(1)>0=True g(0)>0=True 10g(10)>=12: True
+row 12 l=45 u=62 J=2 B=100000 len=23 chain=True g(-1)=0 g(0)=6218/100000 g(1)=13325/100000 first_pos_index=-1 (t=-1/2) g(1)>0=True g(0)>0=True 10g(10)>=12: True
+row 13 l=62 u=73 J=1 B=2000 len=12 chain=True g(-1)=0 g(0)=102/2000 g(1)=217/2000 first_pos_index=0 (t=0/1) g(1)>0=True g(0)>0=True 10g(10)>=12: True
+row 14 l=73 u=79 J=1 B=1000 len=12 chain=True g(-1)=0 g(0)=47/1000 g(1)=100/1000 first_pos_index=0 (t=0/1) g(1)>0=True g(0)>0=True 10g(10)>=12: True
+row 15 l=79 u=80 J=2 B=500 len=23 chain=True g(-1)=0 g(0)=21/500 g(1)=44/500 first_pos_index=-1 (t=-1/2) g(1)>0=True g(0)>0=True 10g(10)>=12: True
+P2a chain 8..80: True
+== n=1 table (one.py) ==
+check_n1() = (84, 1034734)
+row  0 N=8 a=16 b=18 r=0 R=3 E=6 L=0 A0=16 first_pos_index=1 F[-L]==0:True F[A0-L]>0:True F[2N-L]>0:True F[0]>0:False V=144
+row  1 N=8 a=18 b=20 r=0 R=3 E=6 L=0 A0=18 first_pos_index=2 F[-L]==0:True F[A0-L]>0:True F[2N-L]>0:True F[0]>0:False V=160
+row  2 N=8 a=16 b=18 r=3 R=4 E=6 L=4 A0=16 first_pos_index=-1 F[-L]==0:True F[A0-L]>0:True F[2N-L]>0:True F[0]>0:True V=135
+row  3 N=8 a=18 b=20 r=3 R=4 E=6 L=4 A0=18 first_pos_index=0 F[-L]==0:True F[A0-L]>0:True F[2N-L]>0:True F[0]>0:True V=151
+row  4 N=16 a=32 b=34 r=8 R=9 E=6 L=9 A0=32 first_pos_index=-3 F[-L]==0:True F[A0-L]>0:True F[2N-L]>0:True F[0]>0:True V=480
+row  5 N=16 a=32 b=34 r=9 R=10 E=6 L=10 A0=32 first_pos_index=-7 F[-L]==0:True F[A0-L]>0:True F[2N-L]>0:True F[0]>0:True V=463
+row  6 N=16 a=34 b=36 r=8 R=10 E=6 L=10 A0=34 first_pos_index=-3 F[-L]==0:True F[A0-L]>0:True F[2N-L]>0:True F[0]>0:True V=512
+row  7 N=8 a=18 b=19 r=4 R=5 E=6 L=5 A0=18 first_pos_index=-1 F[-L]==0:True F[A0-L]>0:True F[2N-L]>0:True F[0]>0:True V=136
+row  8 N=8 a=19 b=20 r=4 R=5 E=6 L=5 A0=19 first_pos_index=-4 F[-L]==0:True F[A0-L]>0:True F[2N-L]>0:True F[0]>0:True V=144
+row  9 N=8 a=16 b=17 r=5 R=6 E=6 L=6 A0=16 first_pos_index=-2 F[-L]==0:True F[A0-L]>0:True F[2N-L]>0:True F[0]>0:True V=111
+row 10 N=8 a=17 b=18 r=5 R=6 E=6 L=6 A0=17 first_pos_index=-2 F[-L]==0:True F[A0-L]>0:True F[2N-L]>0:True F[0]>0:True V=119
+row 11 N=8 a=18 b=20 r=5 R=6 E=6 L=6 A0=18 first_pos_index=-5 F[-L]==0:True F[A0-L]>0:True F[2N-L]>0:True F[0]>0:True V=135
+row 12 N=8 a=16 b=17 r=6 R=7 E=6 L=7 A0=16 first_pos_index=-3 F[-L]==0:True F[A0-L]>0:True F[2N-L]>0:True F[0]>0:True V=100
+row 13 N=8 a=17 b=18 r=6 R=7 E=6 L=7 A0=17 first_pos_index=-2 F[-L]==0:True F[A0-L]>0:True F[2N-L]>0:True F[0]>0:True V=108
+row 14 N=8 a=18 b=20 r=6 R=7 E=6 L=7 A0=18 first_pos_index=-6 F[-L]==0:True F[A0-L]>0:True F[2N-L]>0:True F[0]>0:True V=124
+row 15 N=8 a=16 b=18 r=7 R=8 E=6 L=8 A0=16 first_pos_index=-7 F[-L]==0:True F[A0-L]>0:True F[2N-L]>0:True F[0]>0:True V=95
+row 16 N=8 a=18 b=20 r=7 R=8 E=6 L=8 A0=18 first_pos_index=-5 F[-L]==0:True F[A0-L]>0:True F[2N-L]>0:True F[0]>0:True V=111
+row 17 N=8 a=12 b=13 r=0 R=3 E=6 L=0 A0=16 first_pos_index=1 F[-L]==0:True F[A0-L]>0:True F[2N-L]>0:True F[0]>0:False V=104
+row 18 N=8 a=13 b=14 r=0 R=3 E=6 L=0 A0=16 first_pos_index=1 F[-L]==0:True F[A0-L]>0:True F[2N-L]>0:True F[0]>0:False V=112
+row 19 N=8 a=14 b=16 r=0 R=3 E=6 L=0 A0=16 first_pos_index=1 F[-L]==0:True F[A0-L]>0:True F[2N-L]>0:True F[0]>0:False V=128
+row 20 N=8 a=12 b=13 r=3 R=4 E=6 L=4 A0=16 first_pos_index=-1 F[-L]==0:True F[A0-L]>0:True F[2N-L]>0:True F[0]>0:True V=95
+row 21 N=8 a=13 b=14 r=3 R=4 E=6 L=4 A0=16 first_pos_index=-3 F[-L]==0:True F[A0-L]>0:True F[2N-L]>0:True F[0]>0:True V=103
+row 22 N=8 a=14 b=16 r=3 R=4 E=6 L=4 A0=16 first_pos_index=-3 F[-L]==0:True F[A0-L]>0:True F[2N-L]>0:True F[0]>0:True V=119
+row 23 N=64 a=96 b=98 r=32 R=33 E=6 L=33 A0=128 first_pos_index=-10 F[-L]==0:True F[A0-L]>0:True F[2N-L]>0:True F[0]>0:True V=5248
+row 24 N=64 a=96 b=98 r=33 R=34 E=6 L=34 A0=128 first_pos_index=-10 F[-L]==0:True F[A0-L]>0:True F[2N-L]>0:True F[0]>0:True V=5183
+row 25 N=32 a=49 b=50 r=16 R=17 E=6 L=17 A0=64 first_pos_index=-7 F[-L]==0:True F[A0-L]>0:True F[2N-L]>0:True F[0]>0:True V=1344
+row 26 N=32 a=48 b=49 r=17 R=18 E=6 L=18 A0=64 first_pos_index=-6 F[-L]==0:True F[A0-L]>0:True F[2N-L]>0:True F[0]>0:True V=1279
+row 27 N=32 a=49 b=50 r=17 R=18 E=6 L=18 A0=64 first_pos_index=-6 F[-L]==0:True F[A0-L]>0:True F[2N-L]>0:True F[0]>0:True V=1311
+row 28 N=32 a=50 b=51 r=16 R=17 E=6 L=17 A0=64 first_pos_index=-8 F[-L]==0:True F[A0-L]>0:True F[2N-L]>0:True F[0]>0:True V=1376
+row 29 N=32 a=51 b=52 r=16 R=17 E=6 L=17 A0=64 first_pos_index=-3 F[-L]==0:True F[A0-L]>0:True F[2N-L]>0:True F[0]>0:True V=1408
+row 30 N=32 a=50 b=51 r=17 R=18 E=6 L=18 A0=64 first_pos_index=-8 F[-L]==0:True F[A0-L]>0:True F[2N-L]>0:True F[0]>0:True V=1343
+row 31 N=32 a=51 b=52 r=17 R=18 E=6 L=18 A0=64 first_pos_index=-8 F[-L]==0:True F[A0-L]>0:True F[2N-L]>0:True F[0]>0:True V=1375
+row 32 N=32 a=48 b=49 r=18 R=19 E=6 L=19 A0=64 first_pos_index=-9 F[-L]==0:True F[A0-L]>0:True F[2N-L]>0:True F[0]>0:True V=1244
+row 33 N=32 a=49 b=50 r=18 R=19 E=6 L=19 A0=64 first_pos_index=-7 F[-L]==0:True F[A0-L]>0:True F[2N-L]>0:True F[0]>0:True V=1276
+row 34 N=32 a=48 b=50 r=19 R=20 E=6 L=20 A0=64 first_pos_index=-8 F[-L]==0:True F[A0-L]>0:True F[2N-L]>0:True F[0]>0:True V=1239
+row 35 N=32 a=50 b=52 r=18 R=19 E=6 L=19 A0=64 first_pos_index=-9 F[-L]==0:True F[A0-L]>0:True F[2N-L]>0:True F[0]>0:True V=1340
+row 36 N=32 a=50 b=52 r=19 R=20 E=6 L=20 A0=64 first_pos_index=-18 F[-L]==0:True F[A0-L]>0:True F[2N-L]>0:True F[0]>0:True V=1303
+row 37 N=32 a=52 b=54 r=16 R=17 E=6 L=17 A0=64 first_pos_index=-3 F[-L]==0:True F[A0-L]>0:True F[2N-L]>0:True F[0]>0:True V=1472
+row 38 N=32 a=52 b=54 r=17 R=18 E=6 L=18 A0=64 first_pos_index=-8 F[-L]==0:True F[A0-L]>0:True F[2N-L]>0:True F[0]>0:True V=1439
+row 39 N=16 a=27 b=28 r=8 R=9 E=6 L=9 A0=32 first_pos_index=-5 F[-L]==0:True F[A0-L]>0:True F[2N-L]>0:True F[0]>0:True V=384
+row 40 N=32 a=52 b=54 r=18 R=20 E=6 L=20 A0=64 first_pos_index=-7 F[-L]==0:True F[A0-L]>0:True F[2N-L]>0:True F[0]>0:True V=1404
+row 41 N=16 a=27 b=28 r=9 R=10 E=6 L=10 A0=32 first_pos_index=-4 F[-L]==0:True F[A0-L]>0:True F[2N-L]>0:True F[0]>0:True V=367
+row 42 N=16 a=28 b=30 r=8 R=9 E=6 L=9 A0=32 first_pos_index=-2 F[-L]==0:True F[A0-L]>0:True F[2N-L]>0:True F[0]>0:True V=416
+row 43 N=16 a=28 b=30 r=9 R=10 E=6 L=10 A0=32 first_pos_index=-3 F[-L]==0:True F[A0-L]>0:True F[2N-L]>0:True F[0]>0:True V=399
+row 44 N=16 a=30 b=32 r=8 R=9 E=6 L=9 A0=32 first_pos_index=-5 F[-L]==0:True F[A0-L]>0:True F[2N-L]>0:True F[0]>0:True V=448
+row 45 N=16 a=30 b=32 r=9 R=10 E=6 L=10 A0=32 first_pos_index=-2 F[-L]==0:True F[A0-L]>0:True F[2N-L]>0:True F[0]>0:True V=431
+row 46 N=32 a=48 b=50 r=20 R=22 E=6 L=22 A0=64 first_pos_index=-20 F[-L]==0:True F[A0-L]>0:True F[2N-L]>0:True F[0]>0:True V=1200
+row 47 N=16 a=25 b=26 r=10 R=11 E=6 L=11 A0=32 first_pos_index=-7 F[-L]==0:True F[A0-L]>0:True F[2N-L]>0:True F[0]>0:True V=316
+row 48 N=16 a=24 b=25 r=11 R=12 E=6 L=12 A0=32 first_pos_index=-7 F[-L]==0:True F[A0-L]>0:True F[2N-L]>0:True F[0]>0:True V=279
+row 49 N=16 a=25 b=26 r=11 R=12 E=6 L=12 A0=32 first_pos_index=-7 F[-L]==0:True F[A0-L]>0:True F[2N-L]>0:True F[0]>0:True V=295
+row 50 N=16 a=26 b=27 r=10 R=11 E=6 L=11 A0=32 first_pos_index=-5 F[-L]==0:True F[A0-L]>0:True F[2N-L]>0:True F[0]>0:True V=332
+row 51 N=16 a=27 b=28 r=10 R=11 E=6 L=11 A0=32 first_pos_index=-6 F[-L]==0:True F[A0-L]>0:True F[2N-L]>0:True F[0]>0:True V=348
+row 52 N=16 a=26 b=28 r=11 R=12 E=6 L=12 A0=32 first_pos_index=-6 F[-L]==0:True F[A0-L]>0:True F[2N-L]>0:True F[0]>0:True V=327
+row 53 N=16 a=28 b=30 r=10 R=11 E=6 L=11 A0=32 first_pos_index=-6 F[-L]==0:True F[A0-L]>0:True F[2N-L]>0:True F[0]>0:True V=380
+row 54 N=16 a=28 b=30 r=11 R=12 E=6 L=12 A0=32 first_pos_index=-6 F[-L]==0:True F[A0-L]>0:True F[2N-L]>0:True F[0]>0:True V=359
+row 55 N=8 a=15 b=16 r=5 R=6 E=6 L=6 A0=16 first_pos_index=-2 F[-L]==0:True F[A0-L]>0:True F[2N-L]>0:True F[0]>0:True V=103
+row 56 N=16 a=24 b=26 r=12 R=13 E=6 L=13 A0=32 first_pos_index=-9 F[-L]==0:True F[A0-L]>0:True F[2N-L]>0:True F[0]>0:True V=272
+row 57 N=16 a=24 b=26 r=13 R=14 E=6 L=14 A0=32 first_pos_index=-12 F[-L]==0:True F[A0-L]>0:True F[2N-L]>0:True F[0]>0:True V=247
+row 58 N=16 a=26 b=28 r=12 R=14 E=6 L=14 A0=32 first_pos_index=-11 F[-L]==0:True F[A0-L]>0:True F[2N-L]>0:True F[0]>0:True V=304
+row 59 N=8 a=14 b=15 r=6 R=7 E=6 L=7 A0=16 first_pos_index=-6 F[-L]==0:True F[A0-L]>0:True F[2N-L]>0:True F[0]>0:True V=84
+row 60 N=8 a=15 b=16 r=6 R=7 E=6 L=7 A0=16 first_pos_index=-4 F[-L]==0:True F[A0-L]>0:True F[2N-L]>0:True F[0]>0:True V=92
+row 61 N=16 a=24 b=26 r=14 R=15 E=6 L=15 A0=32 first_pos_index=-12 F[-L]==0:True F[A0-L]>0:True F[2N-L]>0:True F[0]>0:True V=220
+row 62 N=16 a=24 b=26 r=15 R=16 E=6 L=16 A0=32 first_pos_index=-14 F[-L]==0:True F[A0-L]>0:True F[2N-L]>0:True F[0]>0:True V=191
+row 63 N=8 a=13 b=14 r=7 R=8 E=6 L=8 A0=16 first_pos_index=-7 F[-L]==0:True F[A0-L]>0:True F[2N-L]>0:True F[0]>0:True V=63
+row 64 N=8 a=14 b=15 r=7 R=8 E=6 L=8 A0=16 first_pos_index=-7 F[-L]==0:True F[A0-L]>0:True F[2N-L]>0:True F[0]>0:True V=71
+row 65 N=8 a=15 b=16 r=7 R=8 E=6 L=8 A0=16 first_pos_index=-6 F[-L]==0:True F[A0-L]>0:True F[2N-L]>0:True F[0]>0:True V=79
+row 66 N=8 a=0 b=12 r=0 R=3 E=6 L=0 A0=16 first_pos_index=1 F[-L]==0:True F[A0-L]>0:True F[2N-L]>0:True F[0]>0:False V=96
+row 67 N=8 a=0 b=12 r=3 R=4 E=6 L=4 A0=16 first_pos_index=-1 F[-L]==0:True F[A0-L]>0:True F[2N-L]>0:True F[0]>0:True V=87
+row 68 N=32 a=0 b=48 r=16 R=17 E=6 L=17 A0=64 first_pos_index=-5 F[-L]==0:True F[A0-L]>0:True F[2N-L]>0:True F[0]>0:True V=1280
+row 69 N=32 a=0 b=48 r=17 R=18 E=6 L=18 A0=64 first_pos_index=-9 F[-L]==0:True F[A0-L]>0:True F[2N-L]>0:True F[0]>0:True V=1247
+row 70 N=16 a=0 b=24 r=9 R=10 E=6 L=10 A0=32 first_pos_index=-4 F[-L]==0:True F[A0-L]>0:True F[2N-L]>0:True F[0]>0:True V=303
+row 71 N=16 a=0 b=24 r=10 R=11 E=6 L=11 A0=32 first_pos_index=-5 F[-L]==0:True F[A0-L]>0:True F[2N-L]>0:True F[0]>0:True V=284
+row 72 N=16 a=0 b=24 r=11 R=12 E=6 L=12 A0=32 first_pos_index=-7 F[-L]==0:True F[A0-L]>0:True F[2N-L]>0:True F[0]>0:True V=263
+row 73 N=8 a=0 b=12 r=6 R=7 E=6 L=7 A0=16 first_pos_index=-5 F[-L]==0:True F[A0-L]>0:True F[2N-L]>0:True F[0]>0:True V=60
+row 74 N=8 a=0 b=12 r=7 R=8 E=6 L=8 A0=16 first_pos_index=-7 F[-L]==0:True F[A0-L]>0:True F[2N-L]>0:True F[0]>0:True V=47
+row 75 N=8 a=20 b=21 r=0 R=8 E=6 L=0 A0=20 first_pos_index=1 F[-L]==0:True F[A0-L]>0:True F[2N-L]>0:True F[0]>0:False V=168
+row 76 N=8 a=21 b=22 r=0 R=8 E=6 L=0 A0=21 first_pos_index=2 F[-L]==0:True F[A0-L]>0:True F[2N-L]>0:True F[0]>0:False V=176
+row 77 N=8 a=22 b=24 r=0 R=8 E=6 L=0 A0=22 first_pos_index=2 F[-L]==0:True F[A0-L]>0:True F[2N-L]>0:True F[0]>0:False V=192
+row 78 N=8 a=24 b=28 r=0 R=8 E=8 L=0 A0=24 first_pos_index=2 F[-L]==0:True F[A0-L]>0:True F[2N-L]>0:True F[0]>0:False V=224
+row 79 N=8 a=28 b=32 r=0 R=8 E=8 L=0 A0=28 first_pos_index=2 F[-L]==0:True F[A0-L]>0:True F[2N-L]>0:True F[0]>0:False V=256
+row 80 N=8 a=32 b=40 r=0 R=8 E=10 L=0 A0=32 first_pos_index=1 F[-L]==0:True F[A0-L]>0:True F[2N-L]>0:True F[0]>0:False V=320
+row 81 N=8 a=40 b=48 r=0 R=8 E=12 L=0 A0=40 first_pos_index=2 F[-L]==0:True F[A0-L]>0:True F[2N-L]>0:True F[0]>0:False V=384
+row 82 N=8 a=48 b=64 r=0 R=8 E=16 L=0 A0=48 first_pos_index=1 F[-L]==0:True F[A0-L]>0:True F[2N-L]>0:True F[0]>0:False V=512
+row 83 N=8 a=64 b=80 r=0 R=8 E=20 L=0 A0=64 first_pos_index=1 F[-L]==0:True F[A0-L]>0:True F[2N-L]>0:True F[0]>0:False V=640
+rows r=0: 15, rows r>0: 69; min (A0-L - first_pos_index) = 12 at row 9
+ALL TABLE PROPERTIES HOLD: True

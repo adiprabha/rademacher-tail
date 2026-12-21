@@ -1,0 +1,12 @@
+eps=394083/100000000000 REJECT nodes=2664 K=725 L=590 Q=733 S=350 X=266 corner_tests=0 failures=1323 failed_by_kind: L=590 Q=733 | Q: witness_scaleA=0 witness_scaleB=0 exists_t=733 | L: scaleD=0 scaleD*ED=0 | roots=17 unreached=0
+REJECT: G negative
+eps=394084/100000000000 REJECT nodes=2664 K=725 L=590 Q=733 S=350 X=266 corner_tests=0 failures=2048 failed_by_kind: K=725 L=590 Q=733 | Q: witness_scaleA=0 witness_scaleB=0 exists_t=733 | L: scaleD=0 scaleD*ED=0 | roots=17 unreached=0
+REJECT: eps exceeds black-box margin
+eps=4/1000000 REJECT nodes=2664 K=725 L=590 Q=733 S=350 X=266 corner_tests=25324 failures=2041 failed_by_kind: K=725 L=583 Q=733 | Q: witness_scaleA=0 witness_scaleB=0 exists_t=733 | L: scaleD=0 scaleD*ED=7 | roots=17 unreached=0
+REJECT: eps exceeds black-box margin
+eps=1/100000 REJECT nodes=2664 K=725 L=590 Q=733 S=350 X=266 corner_tests=0 failures=2047 failed_by_kind: K=725 L=590 Q=732 | Q: witness_scaleA=0 witness_scaleB=1 exists_t=733 | L: scaleD=0 scaleD*ED=0 | roots=17 unreached=0
+REJECT: eps exceeds black-box margin
+budget eps = 3/1000000
+ACCEPT nodes=561018 pruned=439 blackbox=6222 quad=373566 pl=109043 peel=49333 split=22415 unresolved=0 corner_checks=1236115671
+eps=0/1000000 ACCEPT nodes=561018 K=6222 L=109043 P=439 Q=373566 S=22415 X=49333 corner_tests=314170679 failures=0 failed_by_kind: | Q: witness_scaleA=0 witness_scaleB=373566 exists_t=373566 | L: scaleD=0 scaleD*ED=109043 | roots=2652 unreached=0
+eps=3/1000000 REJECT nodes=561018 K=6222 L=109043 P=439 Q=373566 S=22415 X=49333 corner_tests=313790551 failures=8320 failed_by_kind: L=418 Q=7902 | Q: witness_scaleA=0 witness_scaleB=365664 exists_t=365664 | L: scaleD=0 scaleD*ED=108625 | roots=2652 unreached=0

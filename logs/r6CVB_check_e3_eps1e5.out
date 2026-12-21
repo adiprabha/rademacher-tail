@@ -1,0 +1,41 @@
+FAIL id=16 kind=Q line=34: Q stored t fails (a valid t exists)
+FAIL id=33 kind=Q line=68: Q stored t fails (a valid t exists)
+FAIL id=50 kind=Q line=102: Q stored t fails (a valid t exists)
+FAIL id=68 kind=L line=137: L fails: [Delta=D] corner x=-8 y=-4 ; [Delta=D*ED] corner x=-7 y=-6
+FAIL id=69 kind=Q line=138: Q stored t fails (a valid t exists)
+FAIL id=70 kind=Q line=139: Q stored t fails (a valid t exists)
+FAIL id=71 kind=Q line=140: Q stored t fails (a valid t exists)
+FAIL id=81 kind=K line=151: black-box hypotheses fail
+FAIL id=82 kind=K line=153: black-box hypotheses fail
+FAIL id=98 kind=K line=184: black-box hypotheses fail
+FAIL id=99 kind=K line=185: black-box hypotheses fail
+FAIL id=100 kind=Q line=186: Q stored t fails (a valid t exists)
+FAIL id=101 kind=Q line=187: Q stored t fails (a valid t exists)
+FAIL id=102 kind=Q line=188: Q stored t fails (a valid t exists)
+FAIL id=103 kind=Q line=189: Q stored t fails (a valid t exists)
+FAIL id=104 kind=Q line=190: Q stored t fails (a valid t exists)
+FAIL id=105 kind=Q line=191: Q stored t fails (a valid t exists)
+FAIL id=106 kind=Q line=192: Q stored t fails (a valid t exists)
+FAIL id=107 kind=Q line=193: Q stored t fails (a valid t exists)
+FAIL id=108 kind=Q line=194: Q stored t fails (a valid t exists)
+FAIL id=117 kind=K line=204: black-box hypotheses fail
+FAIL id=118 kind=K line=206: black-box hypotheses fail
+FAIL id=119 kind=K line=208: black-box hypotheses fail
+FAIL id=134 kind=K line=237: black-box hypotheses fail
+FAIL id=135 kind=K line=238: black-box hypotheses fail
+FAIL id=136 kind=Q line=239: Q stored t fails (a valid t exists)
+FAIL id=137 kind=Q line=240: Q stored t fails (a valid t exists)
+FAIL id=138 kind=Q line=241: Q stored t fails (a valid t exists)
+FAIL id=139 kind=Q line=242: Q stored t fails (a valid t exists)
+FAIL id=140 kind=Q line=243: Q stored t fails (a valid t exists)
+FAIL id=141 kind=Q line=244: Q stored t fails (a valid t exists)
+FAIL id=142 kind=Q line=245: Q stored t fails (a valid t exists)
+FAIL id=143 kind=Q line=246: Q stored t fails (a valid t exists)
+FAIL id=144 kind=Q line=247: Q stored t fails (a valid t exists)
+FAIL id=145 kind=Q line=248: Q stored t fails (a valid t exists)
+FAIL id=146 kind=Q line=249: Q stored t fails (a valid t exists)
+FAIL id=148 kind=Q line=251: Q stored t fails (a valid t exists)
+FAIL id=155 kind=K line=259: black-box hypotheses fail
+FAIL id=156 kind=K line=261: black-box hypotheses fail
+FAIL id=157 kind=K line=263: black-box hypotheses fail
+eps=1/100000 REJECT nodes=561018 K=6222 L=109043 P=439 Q=373566 S=22415 X=49333 corner_tests=0 failures=485699 failed_by_kind: K=6222 L=109043 Q=370434 | Q: witness_scaleA=0 witness_scaleB=3132 exists_t=373558 | L: scaleD=0 scaleD*ED=0 | roots=2652 unreached=0

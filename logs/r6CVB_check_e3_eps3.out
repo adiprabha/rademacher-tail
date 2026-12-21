@@ -1,0 +1,1 @@
+eps=3/1000000 ACCEPT nodes=561018 K=6222 L=109043 P=439 Q=373566 S=22415 X=49333 corner_tests=314170679 failures=0 failed_by_kind: | Q: witness_scaleA=0 witness_scaleB=373566 exists_t=373566 | L: scaleD=0 scaleD*ED=109043 | roots=2652 unreached=0

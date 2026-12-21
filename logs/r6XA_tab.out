@@ -1,0 +1,4 @@
+check_n1: (84, 1034734)
+check_n2: 28800
+n=1: 84 rows (r=0: 15, r>0: 69): F_i>0 for all i>2N-L and F_M>0 on every row; last zero index Z<=1 (r=0), Z<=-1 (r>0); least margin (2N-L-Z)/N = 12/8
+n=2: 16 rows: consecutive boxes l/8..u/8 from 1 to 10 (so every w in [1,10) lies in a row with l<=8w<u); G[0]=0 (g=0 on t<=-1), first positive numerator at list position <=2 (g>0 for t>-1+1/J), g(1)>0 on every row

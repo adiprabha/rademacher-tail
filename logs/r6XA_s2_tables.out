@@ -1,0 +1,2 @@
+TF-A: holds on 84 rows (r=0: 15 with i0<=1; r>0: 69 with i0<=-1); min(A0-L-i0) = 13
+TF-B: (i) g(0)<1 on 16 rows, max g(0) = 7/25, g(-1)=0; (ii) A_i>=0 on 704 interior cells + both exterior rays; (iii) rows tile [8,80]; (iv) cuts = 8*S(l/8); also min S(l/8) >= 3/2

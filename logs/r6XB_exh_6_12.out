@@ -1,0 +1,3 @@
+exh N=6 max=12 vectors=12376 in-region n=1:3761 n=2:4880
+stats: {'tested': 8641, 'sumT>0': 704, 'VIOL': 0, 'VIOL_weak': 0, 'EQ_c0>0': 0, 'c0=0': 190, 'minimal_centre': 697, 'minimal_centre_sumT>0': 0, 'tie_a3=a4': 2016, 'tie_a3=a4_sumT>0': 234, 'identity_ok': 8641, 'IDENTITY_FAIL': 0}
+RESULT: PASS

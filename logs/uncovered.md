@@ -58,3 +58,9 @@ Status as of Phase 0 (2026-12-21). Nothing below is evidence for or against the 
 - Tested families only: F1 (K,K,K,1^k) K <= 40 (+ K = 60, 80 sampled), F2 (K,L,M,1^k) sampled, F3 (K,L,M,2^p,1^q) sampled; generic many-distinct-weight tails not tested. G+ (route_gplus) was not included in the prior-coverage union.
 - k-step form G_k: per-vector only; no region certificate for k >= 4.
 - Prop 4.2 route (memos/route_prop42.md, analysis worker, Phase 5 Task 1): covers a_1 <= 3089/12500 = 0.24712 (CONDITIONAL on Keller-Klein Prop 4.2). Uncovered by this route: every unit vector with a_1 > 3089/12500. Not improvable much at x = sqrt2 with this inequality: float optimum over (T,q) is a_1 ~ 0.247126 (T ~ 12.846, q ~ 0.2018).
+
+## route_coupled (Phase 5 T2, duality, 2026-12-21) — src/lp3_coupled.py, src/lp3_entropy.py
+- 57 lp2 FAIL cells: KK17/KK18/BD rows change nothing (proved redundant, memos/route_coupled.md Lemma B); M6/M8 certify none; ENT (CONDITIONAL, Haagerup) certifies 3: [13/8,7/4]x[25/32,27/32], [7/4,15/8]x[27/32,29/32], [2,17/8]x[29/32,31/32]. The other 54 FAIL cells remain uncovered.
+- FAIL cell [2,9/4]x[25/32,27/32] is provably out of reach of every family used here (exact fake PT-ENT at (2,13/16), memos/obstruction_table.md).
+- 217 not-run cells of logs/lp2_cells.json (incl. 5/32 < mu < 1, x below X2(mu)): NOT run with M/ENT rows (budget). KK/BD rows are useless there by Lemma B.
+- Two-peel LP3 with ENT: not run.

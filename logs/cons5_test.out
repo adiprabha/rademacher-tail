@@ -1,0 +1,3 @@
+exact-vs-independent: A 1560, B 1764, general 1200, mismatches 0
+float-screen-vs-exact: 59825 vectors, max abs err of 8Pr = 4.644e-16
+ALL_OK

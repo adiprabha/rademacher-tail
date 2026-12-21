@@ -1,0 +1,2 @@
+{"M0": "24711/100000", "bound_hi": 0.12499731373453081, "info": {"cells": 16480, "slack": 5.680753502863228e-09, "n_second_order": 16467, "n_range_only": 13, "slack_range_only": 3.594799625059475e-10, "slack_second_order": 5.3212735403572815e-09}}
+{"n_vectors": 89, "max_exact_P_ge_sqrt2": 0.1189422607421875, "bound": 0.12499731373453081, "all_dominated": true}

@@ -73,7 +73,7 @@ def check_A(name, law_abs):
     pos = {k: (q if k == 0 else q / 2) for k, q in y2.items()}   # P(Y = sqrt k), k=y^2
     # closed-form inf LHS - sup RHS (derived in memo): (1/2)P(Y=0)+E[(1-Y^2)1{0<Y<=1}]
     #   - E[(Y^2-1)1{Y>1}] = (1 - E Y^2)/2 = 0 at unit variance.
-    infL = pos.get(F(0), 0) / 2 + sum(q * (1 - k) for k, q in pos.items() if 0 < k <= 1)
+    infL = pos.get(F(0), F(0)) / 2 + sum(q * (1 - k) for k, q in pos.items() if 0 < k <= 1)
     supR = sum(q * (k - 1) for k, q in pos.items() if k > 1)
     margin = infL - supR
     assert margin == (1 - EY2) / 2 == 0
@@ -82,8 +82,8 @@ def check_A(name, law_abs):
     def bracket(lo, hi):  # P(Y in <lo,hi>) with half endpoints, in Y^2 coordinates
         s = sum(q for k, q in pos.items() if lo < k < hi)
         if lo == hi:
-            return pos.get(lo, 0)
-        return s + (pos.get(lo, 0) + pos.get(hi, 0)) / 2
+            return pos.get(lo, F(0))
+        return s + (pos.get(lo, F(0)) + pos.get(hi, F(0))) / 2
 
     def tail_ge(d2):
         return sum(q for k, q in pos.items() if k >= d2)
@@ -114,7 +114,7 @@ def check_A(name, law_abs):
                             for i in range(1, len(d)):
                                 hi = d[i + 1] if i + 1 < len(d) else None
                                 if hi is None:
-                                    s = sum(q for k, q in pos.items() if k > d[i]) + pos.get(d[i], 0) / 2
+                                    s = sum(q for k, q in pos.items() if k > d[i]) + pos.get(d[i], F(0)) / 2
                                 else:
                                     s = bracket(d[i], hi)
                                 R2 += (d[i] - 1) * s

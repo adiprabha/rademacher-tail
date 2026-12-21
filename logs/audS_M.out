@@ -1,0 +1,7 @@
+Lemma M: 7716 checks (n<= 8, entries 1..5, k=1..6), 0 violations
+  k=1: max ratio 1.000000 at (1,)
+  k=2: max ratio 0.916667 at (1, 1, 1, 1, 1, 1, 1, 1)
+  k=3: max ratio 0.766667 at (1, 1, 1, 1, 1, 1, 1, 1)
+  k=4: max ratio 0.582440 at (1, 1, 1, 1, 1, 1, 1, 1)
+  k=5: max ratio 0.400364 at (1, 1, 1, 1, 1, 1, 1, 1)
+  k=6: max ratio 0.248292 at (1, 1, 1, 1, 1, 1, 1, 1)

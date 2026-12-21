@@ -1,0 +1,4 @@
+N=5 M=16 region vectors=14973 c0>0=11971 with top-pair c0-event=7781 only-non-top=4190 e.g. [[16, 16, 16, 16, 11], [16, 16, 16, 16, 10], [16, 16, 16, 16, 9], [16, 16, 16, 16, 8], [16, 16, 16, 16, 7], [16, 16, 16, 16, 6], [16, 16, 16, 16, 5], [16, 16, 16, 16, 4]]
+non-top-pair events by (true-top central mass>0, nnz(c), Pr(c>theta)=1/8): {(True, 1, False): 88, (True, 4, False): 2769, (True, 3, False): 856, (True, 2, False): 492}
+(P) identity,(T),Corollary C held on every event; {'events': 13334, 'L>0': 0, 'corC_events': 1208, 'c0event_tight': 0}
+c0>0 vectors with p_E=1/8 on every c0-event: 0 e.g. []

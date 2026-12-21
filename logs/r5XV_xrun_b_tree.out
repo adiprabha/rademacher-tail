@@ -1,0 +1,8 @@
+nodes 175834 F records 82203
+roots: 2652 v-intervals 156 [64,2560]/W d-intervals 16 [0,256]/W + ray -> product cover OK
+actions: [('BI', 11212), ('CF', 3087), ('DL', 65765), ('DQ', 78939), ('PB', 393), ('PE', 16438)]
+depth histogram: [(0, 2652), (1, 6703), (2, 16886), (3, 14646), (4, 23687), (5, 23377), (6, 28614), (7, 16773), (8, 42496)]
+prune reasons (code action, my exact reason): [(('PB', 'b<r1'), 383), (('PB', 'variance'), 10)]
+stats: {'empty_not_pruned': 2479, 'cf': 3087, 'cap_checked': 144704, 'peel_small': 16438}
+structural failures: 0
+TREE CHECK PASSED

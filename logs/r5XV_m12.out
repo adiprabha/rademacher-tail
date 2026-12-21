@@ -1,0 +1,13 @@
+tables: n1 rows 84 n2 rows 16
+baseline n2: ('accept', '') ('accept', '')
+baseline n1 single row 0: ('accept', '') ('accept', '(per-row tests passed; coverage of one row fails as expected)')
+BOTH ACCEPT ('n2 G', 13, 9, 1) ('accept', '') ('accept', '')
+BOTH ACCEPT ('n2 G', 12, 7, 1) ('accept', '') ('accept', '')
+BOTH ACCEPT ('n1 data', 8, 46, -1000000) ('accept', '') ('accept', '(per-row tests passed; coverage of one row fails as expected)')
+BOTH ACCEPT ('n1 data', 44, 59, 1000) ('accept', '') ('accept', '(per-row tests passed; coverage of one row fails as expected)')
+BOTH ACCEPT ('n1 data', 16, 25, -1000) ('accept', '') ('accept', '(per-row tests passed; coverage of one row fails as expected)')
+BOTH ACCEPT ('n1 data', 63, 10, -1000) ('accept', '') ('accept', '(per-row tests passed; coverage of one row fails as expected)')
+BOTH ACCEPT ('n1 data', 35, 209, -1000) ('accept', '') ('accept', '(per-row tests passed; coverage of one row fails as expected)')
+BOTH ACCEPT ('n1 data', 29, 21, -1) ('accept', '') ('accept', '(per-row tests passed; coverage of one row fails as expected)')
+BOTH ACCEPT ('n1 data', 75, 16, 1000) ('accept', '') ('accept', '(per-row tests passed; coverage of one row fails as expected)')
+mutants 52 both reject 43 both accept 9 disagree 0

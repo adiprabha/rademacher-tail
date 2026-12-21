@@ -1,0 +1,23 @@
+family/known vectors: 17966  random vectors: 250000
+total 267966
+eq 55061
+c0zero 55061
+n0 122885
+n0_quarter 37199
+region 69821
+region_eq 26045
+largest n=0 tail: 30/256 at (2, 1, 1, 1, 1, 1, 1, 1)
+n=0 with v<10: 122030  largest tail 30/256 at (2, 1, 1, 1, 1, 1, 1, 1)  largest (T2+T3+T4)/C0 204/252 at (1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1)
+largest (T2+T3+T4)/C0 in Theorem-3 region with C0>0: 2/6 at (7, 4, 3, 3, 3, 2)
+known (1, 1, 1) tail=1/8 C0=0 T=(0,0,0) n=1 v>=10:False
+known (15, 15, 5, 2) tail=2/16 C0=0 T=(0,0,0) n=2 v>=10:False
+known (313, 217, 104, 32, 32) tail=4/32 C0=0 T=(0,0,0) n=1 v>=10:False
+known (7, 7, 3, 3, 3, 1) tail=8/64 C0=0 T=(0,0,0) n=3 v>=10:False
+known (160, 158, 18, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1) tail=32768/262144 C0=0 T=(0,0,0) n=1 v>=10:True
+known (5, 5, 3, 1) tail=2/16 C0=0 T=(0,0,0) n=2 v>=10:False
+known (10, 10, 3, 1) tail=2/16 C0=0 T=(0,0,0) n=2 v>=10:False
+known (46, 27, 26, 5) tail=2/16 C0=0 T=(0,0,0) n=1 v>=10:False
+known (2, 2, 1, 1, 1) tail=4/32 C0=0 T=(0,0,0) n=3 v>=10:False
+known (11, 11, 11, 5, 5, 5, 5) tail=14/128 C0=8 T=(2,2,0) n=1 v>=10:False
+known (4, 4, 4, 1, 1, 1, 1, 1, 1, 1, 1, 1) tail=412/4096 C0=240 T=(20,20,0) n=1 v>=10:False
+violations: 0

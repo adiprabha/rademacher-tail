@@ -1,0 +1,3 @@
+N=6 M=20 vectors=177100 region=159370 region&c0>0=153125 region&c0=0&tail=1/8=6245
+  max tail with c0>0: 7/64 at [20, 20, 20, 19, 13, 8]; 1/8 - max = 1/64 = 1 * 2^-N
+RESULT E3 holds on this range

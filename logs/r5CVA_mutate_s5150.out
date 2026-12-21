@@ -49,3 +49,75 @@ L N short            certB.txt line=10831   cva=rejected cv=rejected | FAIL id=1
 L N short            certB.txt line=11792   cva=rejected cv=rejected | FAIL id=1000011485 kind=L line=11792: L header || REJECT: N mismatch
 L N short            certB.txt line=2235    cva=rejected cv=rejected | FAIL id=1000002216 kind=L line=2235: L header || REJECT: N mismatch
 L->K bad c           Asub.txt  line=11139   cva=rejected cv=rejected | FAIL id=46434 kind=K line=11139: black-box hypotheses fail || REJECT: black-box condition fails
+L->K bad c           certB.txt line=14065   cva=rejected cv=rejected | FAIL id=1000012939 kind=K line=14065: black-box hypotheses fail || REJECT: black-box condition fails
+L->K bad c           Asub.txt  line=48450   cva=rejected cv=rejected | FAIL id=83694 kind=K line=48450: black-box hypotheses fail || REJECT: black-box condition fails
+L->K bad c           certB.txt line=8821    cva=rejected cv=rejected | FAIL id=1000008716 kind=K line=8821: black-box hypotheses fail || REJECT: black-box condition fails
+L->K bad c           certB.txt line=6255    cva=rejected cv=rejected | FAIL id=1000006198 kind=K line=6255: black-box hypotheses fail || REJECT: black-box condition fails
+L->K bad c           Asub.txt  line=32467   cva=rejected cv=rejected | FAIL id=67745 kind=K line=32467: black-box hypotheses fail || REJECT: black-box condition fails
+Q->P                 Asub.txt  line=17247   cva=rejected cv=rejected | FAIL id=52542 kind=P line=17247: pruned but not provably empty || REJECT: pruned box not infeasible
+Q->P                 Asub.txt  line=52034   cva=rejected cv=rejected | FAIL id=87277 kind=P line=52034: pruned but not provably empty || REJECT: pruned box not infeasible
+Q->P                 Asub.txt  line=54309   cva=rejected cv=rejected | FAIL id=89536 kind=P line=54309: pruned but not provably empty || REJECT: pruned box not infeasible
+Q->P                 certB.txt line=4239    cva=rejected cv=rejected | FAIL id=1000004203 kind=P line=4239: pruned but not provably empty || REJECT: pruned box not infeasible
+Q->P                 certB.txt line=453     cva=rejected cv=rejected | FAIL id=1000000451 kind=P line=453: pruned but not provably empty || REJECT: pruned box not infeasible
+Q->P                 certB.txt line=404     cva=rejected cv=rejected | FAIL id=1000000402 kind=P line=404: pruned but not provably empty || REJECT: pruned box not infeasible
+L->U                 Asub.txt  line=70      cva=rejected cv=rejected | FAIL id=35365 kind=U line=70: unknown/unresolved kind U || ACCEPT nodes=60726 pruned=5 blackbox=629 quad=36871 pl=9436 peel=5594 split=8190 unresolved=1 corner_checks=43
+L->U                 certB.txt line=10551   cva=rejected cv=rejected | FAIL id=1000010379 kind=U line=10551: unknown/unresolved kind U || ACCEPT nodes=13447 pruned=0 blackbox=0 quad=2034 pl=10355 peel=1057 split=0 unresolved=1 corner_checks=3334956
+L->U                 certB.txt line=9774    cva=rejected cv=rejected | FAIL id=1000009640 kind=U line=9774: unknown/unresolved kind U || ACCEPT nodes=13447 pruned=0 blackbox=0 quad=2034 pl=10355 peel=1057 split=0 unresolved=1 corner_checks=3335114
+L->U                 certB.txt line=4075    cva=rejected cv=rejected | FAIL id=1000004039 kind=U line=4075: unknown/unresolved kind U || ACCEPT nodes=13447 pruned=0 blackbox=0 quad=2034 pl=10355 peel=1057 split=0 unresolved=1 corner_checks=3335383
+L->U                 certB.txt line=3529    cva=rejected cv=rejected | FAIL id=1000003505 kind=U line=3529: unknown/unresolved kind U || ACCEPT nodes=13447 pruned=0 blackbox=0 quad=2034 pl=10355 peel=1057 split=0 unresolved=1 corner_checks=3334976
+L->U                 Asub.txt  line=56897   cva=rejected cv=rejected | FAIL id=92124 kind=U line=56897: unknown/unresolved kind U || ACCEPT nodes=60726 pruned=5 blackbox=629 quad=36871 pl=9436 peel=5594 split=8190 unresolved=1 corner_checks=43
+leaf v narrowed      certB.txt line=10619   cva=rejected cv=rejected | FAIL id=1000010444 kind=L line=10619: peel child does not contain parent || REJECT: peel child mismatch
+leaf v narrowed      Asub.txt  line=14738   cva=rejected cv=rejected | FAIL id=50033 kind=Q line=14738: peel child does not contain parent || REJECT: peel child mismatch
+leaf v narrowed      certB.txt line=13885   cva=rejected cv=rejected | FAIL id=1000012849 kind=L line=13885: bad root box || REJECT: root box mismatch
+leaf v narrowed      certB.txt line=667     cva=rejected cv=rejected | FAIL id=1000000664 kind=L line=667: peel child does not contain parent || REJECT: peel child mismatch
+leaf v narrowed      Asub.txt  line=15861   cva=rejected cv=rejected | FAIL id=51156 kind=L line=15861: peel child does not contain parent || REJECT: peel child mismatch
+leaf v narrowed      certB.txt line=12542   cva=rejected cv=rejected | FAIL id=1000012114 kind=L line=12542: peel child does not contain parent || REJECT: peel child mismatch
+leaf r lo raised     Asub.txt  line=59548   cva=rejected cv=rejected | FAIL id=94772 kind=L line=59548: peel same-m child does not contain parent || REJECT: cap child
+leaf r lo raised     Asub.txt  line=56895   cva=rejected cv=rejected | FAIL id=92110 kind=X line=56883: peel children do not cover [0,cap] || REJECT: peel gap
+leaf r lo raised     certB.txt line=9089    cva=rejected cv=rejected | FAIL id=1000008955 kind=X line=9065: peel children do not cover [0,cap] || REJECT: peel gap
+leaf r lo raised     Asub.txt  line=34127   cva=rejected cv=rejected | FAIL id=69405 kind=L line=34127: peel same-m child does not contain parent || REJECT: cap child
+leaf r lo raised     certB.txt line=8971    cva=rejected cv=rejected | FAIL id=1000008811 kind=X line=8918: peel children do not cover [0,cap] || REJECT: peel gap
+leaf r lo raised     certB.txt line=8674    cva=rejected cv=rejected | FAIL id=1000008564 kind=X line=8668: peel children do not cover [0,cap] || REJECT: peel gap
+leaf cap lowered     certB.txt line=15077   cva=rejected cv=rejected | FAIL id=1000013445 kind=L line=15077: bad root box || REJECT: root box mismatch
+leaf cap lowered     certB.txt line=8710    cva=rejected cv=rejected | FAIL id=1000008606 kind=Q line=8710: child cap below its step || REJECT: peel child cap below its step
+leaf cap lowered     Asub.txt  line=33948   cva=rejected cv=rejected | FAIL id=69226 kind=Q line=33948: child cap below its step || REJECT: peel child cap below its step
+leaf cap lowered     certB.txt line=3794    cva=rejected cv=rejected | FAIL id=1000003766 kind=L line=3794: child cap below its step || REJECT: peel child cap below its step
+leaf cap lowered     certB.txt line=6978    cva=rejected cv=rejected | FAIL id=1000006907 kind=L line=6978: child cap below its step || REJECT: peel child cap below its step
+leaf cap lowered     Asub.txt  line=59391   cva=rejected cv=rejected | FAIL id=94615 kind=Q line=59391: child cap below its step || REJECT: peel child cap below its step
+drop leaf            certB.txt line=10645   cva=rejected cv=rejected | FAIL id=1000010458 kind=X line=10634: peel children do not cover [0,cap] || REJECT: peel gap
+drop leaf            certB.txt line=6982    cva=rejected cv=rejected | FAIL id=1000006893 kind=X line=6964: peel children do not cover [0,cap] || REJECT: peel does not reach cap
+drop leaf            certB.txt line=1789    cva=rejected cv=rejected | FAIL id=1000001774 kind=X line=1783: peel children do not cover [0,cap] || REJECT: peel gap
+drop leaf            Asub.txt  line=8771    cva=rejected cv=rejected | FAIL id=44065 kind=S line=8770: split needs 2 children || REJECT: split needs 2 children
+drop leaf            certB.txt line=11604   cva=rejected cv=rejected | FAIL id=1000011320 kind=X line=11597: peel children do not cover [0,cap] || REJECT: peel gap
+drop leaf            Asub.txt  line=46267   cva=rejected cv=rejected | FAIL id=81522 kind=X line=46263: peel children do not cover [0,cap] || REJECT: peel gap
+orphan               Asub.txt  line=52034   cva=rejected cv=rejected | FAIL id=87277 kind=Q line=52034: orphan || REJECT: orphan
+orphan               Asub.txt  line=43905   cva=rejected cv=rejected | FAIL id=79166 kind=Q line=43905: orphan || REJECT: orphan
+orphan               certB.txt line=12845   cva=rejected cv=rejected | FAIL id=1000012329 kind=L line=12845: orphan || REJECT: root with parent
+orphan               certB.txt line=1885    cva=rejected cv=rejected | FAIL id=1000001875 kind=L line=1885: orphan || REJECT: orphan
+orphan               Asub.txt  line=40316   cva=rejected cv=rejected | FAIL id=75577 kind=L line=40316: orphan || REJECT: orphan
+orphan               certB.txt line=12761   cva=rejected cv=rejected | FAIL id=1000012270 kind=L line=12761: orphan || REJECT: root with parent
+reparent             Asub.txt  line=26578   cva=rejected cv=rejected | FAIL id=61854 kind=S line=26576: split needs 2 children || REJECT: split needs 2 children
+reparent             Asub.txt  line=7553    cva=rejected cv=rejected | FAIL id=42847 kind=S line=7552: split needs 2 children || REJECT: split needs 2 children
+reparent             Asub.txt  line=9096    cva=rejected cv=rejected | FAIL id=44389 kind=S line=9094: split needs 2 children || REJECT: split needs 2 children
+reparent             Asub.txt  line=18961   cva=rejected cv=rejected | FAIL id=54245 kind=X line=18950: peel children do not cover [0,cap] || REJECT: peel does not reach cap
+reparent             certB.txt line=8555    cva=rejected cv=rejected | FAIL id=1000008448 kind=X line=8552: peel children do not cover [0,cap] || REJECT: peel gap
+reparent             Asub.txt  line=60333   cva=rejected cv=rejected | FAIL id=95553 kind=X line=60331: peel children do not cover [0,cap] || REJECT: peel gap
+split d narrowed     Asub.txt  line=4598    cva=rejected cv=rejected | FAIL id=39893 kind=S line=4598: split children do not cover parent || REJECT: split child mismatch
+split d narrowed     Asub.txt  line=23899   cva=rejected cv=rejected | FAIL id=59177 kind=S line=23899: split children do not cover parent || REJECT: split child mismatch
+split d narrowed     Asub.txt  line=18633   cva=rejected cv=rejected | FAIL id=53928 kind=S line=18633: split children do not cover parent || REJECT: split child mismatch
+split d narrowed     Asub.txt  line=25572   cva=rejected cv=rejected | FAIL id=60850 kind=S line=25572: split children do not cover parent || REJECT: split child mismatch
+split d narrowed     Asub.txt  line=10100   cva=rejected cv=rejected | FAIL id=45395 kind=S line=10100: split children do not cover parent || REJECT: split child mismatch
+split d narrowed     Asub.txt  line=3328    cva=rejected cv=rejected | FAIL id=38623 kind=S line=3328: split children do not cover parent || REJECT: split child mismatch
+X cap child dropped  Asub.txt  line=44      cva=rejected cv=rejected | FAIL id=35339 kind=X line=44: peel children do not cover [0,cap] || REJECT: missing cap child
+X cap child dropped  Asub.txt  line=30252   cva=rejected cv=rejected | FAIL id=65530 kind=X line=30252: peel children do not cover [0,cap] || REJECT: missing cap child
+X cap child dropped  Asub.txt  line=56942   cva=rejected cv=rejected | FAIL id=92169 kind=X line=56942: peel children do not cover [0,cap] || REJECT: missing cap child
+X cap child dropped  Asub.txt  line=43404   cva=rejected cv=rejected | FAIL id=78665 kind=X line=43404: peel children do not cover [0,cap] || REJECT: missing cap child
+X cap child dropped  Asub.txt  line=54874   cva=rejected cv=rejected | FAIL id=90101 kind=X line=54874: peel children do not cover [0,cap] || REJECT: missing cap child
+X cap child dropped  Asub.txt  line=41727   cva=rejected cv=rejected | FAIL id=76988 kind=X line=41727: peel children do not cover [0,cap] || REJECT: missing cap child
+dup id               certB.txt line=10052   cva=rejected cv=rejected | REJECT nodes=13447 L=10356 Q=2034 X=1057 corner_tests=84485008 failures=1 || REJECT: duplicate id
+dup id               certB.txt line=87      cva=rejected cv=rejected | REJECT nodes=13447 L=10356 Q=2034 X=1057 corner_tests=84485008 failures=1 || REJECT: duplicate id
+dup id               certB.txt line=2901    cva=rejected cv=rejected | REJECT nodes=13447 L=10356 Q=2034 X=1057 corner_tests=84485008 failures=1 || REJECT: duplicate id
+dup id               certB.txt line=42      cva=rejected cv=rejected | REJECT nodes=13447 L=10356 Q=2034 X=1057 corner_tests=84485008 failures=1 || REJECT: duplicate id
+dup id               Asub.txt  line=41373   cva=rejected cv=rejected | REJECT nodes=60726 K=629 L=9437 P=5 Q=36871 S=8190 X=5594 corner_tests=11114210 failures=1 || REJECT: duplicate id
+dup id               certB.txt line=3697    cva=rejected cv=rejected | REJECT nodes=13447 L=10356 Q=2034 X=1057 corner_tests=84485008 failures=1 || REJECT: duplicate id
+mutants=120 survivors_cva=0 survivors_cv=0

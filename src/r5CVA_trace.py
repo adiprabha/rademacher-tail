@@ -254,6 +254,8 @@ def gen_random(rng):
 def gen_extreme(rng, i):
     eps = Fr(rng.randint(-50, 50), rng.choice([256 * 64, 10 ** 6, 3 * 2 ** 20]))
     typ = i % 8
+    import os
+    if os.environ.get('CVA_MODE') == 'deep': typ = [0, 0, 8, 8, 9][i % 5]
     while True:
         if typ == 0:   # many weights near 1/2, d near 0
             k = rng.randint(5, 9); r = [Fr(1, 2) + Fr(rng.randint(-8, 8), 4096) for _ in range(k)]; d = abs(eps)
@@ -274,6 +276,12 @@ def gen_extreme(rng, i):
         elif typ == 6: # ties at grid points / root boundaries
             k = rng.randint(1, 8); x = Fr(rng.randint(1, W), W); r = [x] * k
             d = Fr(rng.randint(0, 16), 16) if rng.random() < 0.8 else Fr(2)
+        elif typ == 8: # black-box region: many small weights, few distinct values
+            w1 = Fr(rng.randint(40, 90), 256); w2 = w1 - Fr(rng.randint(0, 20), 256)
+            r = [w1] * rng.randint(1, 8) + [w2] * rng.randint(5, 25); d = rng.choice([rq(rng, 0, 1), rq(rng, 2, 4), rq(rng, 1, 2)])
+        elif typ == 9: # 6-9 weights near 1/2 plus a tail of small ones, d near 0 or 2
+            k = rng.randint(6, 9); r = [Fr(1, 2) + Fr(rng.randint(-16, 16), 4096) for _ in range(k)] + [Fr(rng.randint(1, 60), 256)] * rng.randint(0, 3)
+            d = rng.choice([abs(eps), 2 + abs(eps), Fr(1) - abs(eps)])
         else:          # few residual weights (fewer than peel depth), small v
             k = rng.randint(1, 3); r = [rq(rng, 0, 1) for _ in range(k)]; d = rq(rng, 0, 1)
         c = make(r, d)

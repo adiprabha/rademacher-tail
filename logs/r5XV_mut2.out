@@ -1,0 +1,78 @@
+reduced tree: 5163 nodes; sampled roots 15 -> 2526
+baseline (G1a, G1b, XV): ('accept', 'accept', 'accept')
+baseline leaves checked: 20
+mutants: 498 invalid by ground truth: 478
+class: total, invalid, accepted-by-G1a, accepted-by-G1b, accepted-by-XV(tree only)
+  C1 quadratic t +1                             [1, 0, 0, 0, 0]
+  C1 quadratic t +1000000                       [9, 3, 0, 0, 0]
+  C1 quadratic t +1000000000                    [3, 3, 0, 0, 0]
+  C1 quadratic t -1                             [4, 4, 0, 0, 0]
+  C1 quadratic t -10                            [2, 2, 0, 0, 0]
+  C1 quadratic t -1000                          [3, 3, 0, 0, 0]
+  C1 quadratic t -1000000                       [8, 8, 0, 0, 0]
+  C2 F[i] +1                                    [11, 11, 0, 0, 0]
+  C2 F[i] +10                                   [8, 8, 0, 0, 0]
+  C2 F[i] +1000                                 [8, 8, 0, 0, 0]
+  C2 F[i] +1000000                              [3, 3, 0, 0, 0]
+  C2 F[i] -1                                    [7, 3, 0, 0, 0]
+  C2 F[i] -10                                   [6, 5, 0, 0, 0]
+  C2 F[i] -1000                                 [6, 6, 0, 0, 0]
+  C2 F[i] -1000000                              [11, 10, 0, 0, 0]
+  C3 first upper end raised                     [15, 12, 0, 0, 0]
+  C3 last lower end lowered                     [12, 12, 0, 0, 0]
+  C3 v_hi raised                                [13, 13, 0, 0, 0]
+  C4 swapped certificate                        [40, 39, 0, 0, 0]
+  C5 J changed                                  [15, 15, 0, 0, 0]
+  C6 F record deleted                           [5, 5, 5, 5, 0]
+  T1 peel gap                                   [40, 40, 0, 0, 0]
+  T1b peel bottom gap                           [15, 15, 0, 0, 0]
+  T1c peel top gap                              [15, 15, 0, 0, 0]
+  T2 bisection gap                              [30, 30, 0, 0, 0]
+  T3 delete child                               [40, 40, 0, 0, 0]
+  T4 prune non-empty                            [40, 40, 0, 0, 0]
+  T5 cap below legal                            [48, 48, 0, 12, 12]
+  T6a non-trigger leaf as conditional           [25, 25, 0, 0, 0]
+  T6b conditional c lowered                     [25, 25, 0, 0, 0]
+  T6c conditional v_lo lowered by 16            [7, 7, 0, 0, 0]
+  T6c conditional v_lo lowered by 16 (trigger still holds: valid) [3, 0, 0, 0, 0]
+  T7 delete root                                [5, 5, 0, 0, 0]
+  T8 peel child prefix narrowed                 [15, 15, 0, 0, 0]
+SURVIVORS (invalid mutant accepted by some checker):
+   T5 cap below legal (BI) (29764, 89) ('reject', 'accept', 'accept')
+   T5 cap below legal (BI) (29554, 89) ('reject', 'accept', 'accept')
+   T5 cap below legal (BI) (29208, 89) ('reject', 'accept', 'accept')
+   T5 cap below legal (BI) (29078, 81) ('reject', 'accept', 'accept')
+   T5 cap below legal (BI) (29341, 89) ('reject', 'accept', 'accept')
+   T5 cap below legal (BI) (29153, 81) ('reject', 'accept', 'accept')
+   T5 cap below legal (BI) (29025, 105) ('reject', 'accept', 'accept')
+   T5 cap below legal (BI) (29457, 97) ('reject', 'accept', 'accept')
+   T5 cap below legal (BI) (52234, 109) ('reject', 'accept', 'accept')
+   T5 cap below legal (BI) (29206, 89) ('reject', 'accept', 'accept')
+   T5 cap below legal (BI) (29626, 97) ('reject', 'accept', 'accept')
+   T5 cap below legal (BI) (29487, 89) ('reject', 'accept', 'accept')
+   C6 F record deleted (29286,) ('accept', 'accept', 'INVALID:no F')
+   C6 F record deleted (32944,) ('accept', 'accept', 'INVALID:no F')
+   C6 F record deleted (29300,) ('accept', 'accept', 'INVALID:no F')
+   C6 F record deleted (29296,) ('accept', 'accept', 'INVALID:no F')
+   C6 F record deleted (32968,) ('accept', 'accept', 'INVALID:no F')
+VALID mutants (not counted as holes):
+   T6c conditional v_lo lowered by 16 (trigger still holds: valid) (29870,) ('reject', 'reject', 'accept')
+   T6c conditional v_lo lowered by 16 (trigger still holds: valid) (29869,) ('reject', 'reject', 'accept')
+   T6c conditional v_lo lowered by 16 (trigger still holds: valid) (33299,) ('reject', 'reject', 'accept')
+   C1 quadratic t +1000000 (29721,) ('accept', 'accept', 'valid')
+   C1 quadratic t +1 (29514,) ('accept', 'accept', 'valid')
+   C1 quadratic t +1000000 (39142,) ('accept', 'accept', 'valid')
+   C1 quadratic t +1000000 (38865,) ('accept', 'accept', 'valid')
+   C1 quadratic t +1000000 (39019,) ('accept', 'accept', 'valid')
+   C1 quadratic t +1000000 (38594,) ('accept', 'accept', 'valid')
+   C1 quadratic t +1000000 (39095,) ('accept', 'accept', 'valid')
+   C2 F[i] -1 (39038,) ('accept', 'accept', 'valid')
+   C2 F[i] -10 (29701,) ('accept', 'accept', 'valid')
+   C2 F[i] -1000000 (39171,) ('accept', 'accept', 'valid')
+   C2 F[i] -1 (32916,) ('accept', 'accept', 'valid')
+   C2 F[i] -1 (32978,) ('accept', 'accept', 'valid')
+   C2 F[i] -1 (33147,) ('accept', 'accept', 'valid')
+   C3 first upper end raised (29368,) ('accept', 'accept', 'valid')
+   C3 first upper end raised (29588,) ('accept', 'accept', 'valid')
+   C3 first upper end raised (29596,) ('accept', 'accept', 'valid')
+   C4 swapped certificate (29682,) ('accept', 'accept', 'valid')

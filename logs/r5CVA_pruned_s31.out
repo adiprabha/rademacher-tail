@@ -1,0 +1,1 @@
+pruned=438 reasons={'bbar<=0': 136, 'other(lo>hi / U<0 / cap0-variance)': 302} points_found=0

@@ -1,0 +1,201 @@
+FAIL id=77081 kind=Q line=41820: Q ineq at i=0
+FAIL id=79738 kind=L line=44477: corner x=-8 y=-1
+FAIL id=79748 kind=L line=44487: G<0 at 0
+FAIL id=79869 kind=L line=44608: G<0 at 0
+FAIL id=79870 kind=L line=44609: G<0 at 0
+FAIL id=79890 kind=L line=44629: corner x=-10 y=-1
+FAIL id=79891 kind=L line=44630: G<0 at 0
+FAIL id=79892 kind=L line=44631: G<0 at 0
+FAIL id=85673 kind=L line=50429: corner x=-19 y=-1
+FAIL id=85674 kind=L line=50430: G<0 at 0
+FAIL id=85713 kind=L line=50469: corner x=-18 y=-1
+FAIL id=85714 kind=L line=50470: G<0 at 0
+FAIL id=85715 kind=L line=50471: G<0 at 0
+FAIL id=85954 kind=L line=50710: G<0 at 0
+FAIL id=85955 kind=L line=50711: G<0 at 0
+FAIL id=86034 kind=L line=50790: G<0 at 0
+FAIL id=86035 kind=L line=50791: G<0 at 0
+FAIL id=86078 kind=L line=50834: G<0 at 0
+FAIL id=86079 kind=L line=50835: G<0 at 0
+FAIL id=86080 kind=Q line=50836: Q ineq at i=0
+FAIL id=86089 kind=Q line=50845: Q ineq at i=0
+FAIL id=86090 kind=Q line=50846: Q ineq at i=0
+FAIL id=86091 kind=Q line=50847: Q ineq at i=0
+FAIL id=86413 kind=L line=51169: G<0 at 0
+FAIL id=86414 kind=L line=51170: G<0 at 0
+FAIL id=86446 kind=L line=51202: G<0 at 0
+FAIL id=86465 kind=Q line=51221: Q ineq at i=0
+FAIL id=86475 kind=Q line=51231: Q ineq at i=0
+FAIL id=86476 kind=Q line=51232: Q ineq at i=0
+FAIL id=86639 kind=L line=51395: G<0 at 0
+FAIL id=86640 kind=L line=51396: G<0 at 0
+FAIL id=86658 kind=L line=51414: corner x=-4 y=-1
+FAIL id=86659 kind=L line=51415: G<0 at 0
+FAIL id=86668 kind=Q line=51424: Q ineq at i=0
+FAIL id=86669 kind=Q line=51425: Q ineq at i=0
+FAIL id=86670 kind=Q line=51426: Q ineq at i=0
+FAIL id=86753 kind=L line=51509: corner x=-5 y=-1
+FAIL id=86754 kind=L line=51510: corner x=-5 y=-1
+FAIL id=86767 kind=L line=51523: G<0 at 0
+FAIL id=86768 kind=L line=51524: G<0 at 0
+FAIL id=86777 kind=Q line=51533: Q ineq at i=0
+FAIL id=86778 kind=Q line=51534: Q ineq at i=0
+FAIL id=86779 kind=Q line=51535: Q ineq at i=0
+FAIL id=86816 kind=Q line=51572: Q ineq at i=0
+FAIL id=86828 kind=L line=51584: G<0 at 0
+FAIL id=86829 kind=L line=51585: G<0 at 0
+FAIL id=86830 kind=Q line=51586: Q ineq at i=0
+FAIL id=86831 kind=Q line=51587: Q ineq at i=0
+FAIL id=86843 kind=L line=51599: G<0 at 0
+FAIL id=86844 kind=Q line=51600: Q ineq at i=0
+FAIL id=86845 kind=Q line=51601: Q ineq at i=0
+FAIL id=86846 kind=Q line=51602: Q ineq at i=0
+FAIL id=87746 kind=L line=52503: corner x=-9 y=-1
+FAIL id=87747 kind=L line=52504: G<0 at 0
+FAIL id=87838 kind=L line=52595: G<0 at 0
+FAIL id=87892 kind=L line=52649: G<0 at 0
+FAIL id=87924 kind=L line=52681: G<0 at 0
+FAIL id=90636 kind=L line=55409: corner x=-18 y=-2
+FAIL id=90637 kind=L line=55410: G<0 at 0
+FAIL id=90726 kind=L line=55499: corner x=-9 y=-1
+FAIL id=90727 kind=L line=55500: G<0 at 0
+FAIL id=90745 kind=L line=55518: corner x=-5 y=-1
+FAIL id=90746 kind=L line=55519: G<0 at 0
+FAIL id=90756 kind=L line=55529: G<0 at 0
+FAIL id=90757 kind=L line=55530: G<0 at 0
+FAIL id=91045 kind=L line=55818: G<0 at 0
+FAIL id=91046 kind=L line=55819: G<0 at 0
+FAIL id=91081 kind=L line=55854: G<0 at 0
+FAIL id=91082 kind=L line=55855: G<0 at 0
+FAIL id=91095 kind=L line=55868: G<0 at 0
+FAIL id=91096 kind=L line=55869: G<0 at 0
+FAIL id=91097 kind=L line=55870: G<0 at 0
+FAIL id=91221 kind=L line=55994: corner x=-5 y=-1
+FAIL id=91234 kind=L line=56007: G<0 at 0
+FAIL id=91235 kind=L line=56008: G<0 at 0
+FAIL id=91244 kind=L line=56017: G<0 at 0
+FAIL id=91245 kind=L line=56018: G<0 at 0
+FAIL id=91246 kind=L line=56019: G<0 at 0
+FAIL id=91282 kind=L line=56055: corner x=-5 y=-1
+FAIL id=91283 kind=L line=56056: corner x=-5 y=-1
+FAIL id=91297 kind=L line=56070: corner x=-5 y=-1
+FAIL id=91298 kind=L line=56071: G<0 at 0
+FAIL id=91299 kind=L line=56072: G<0 at 0
+FAIL id=91300 kind=L line=56073: G<0 at 0
+FAIL id=91315 kind=L line=56088: G<0 at 0
+FAIL id=91316 kind=L line=56089: G<0 at 0
+FAIL id=91317 kind=L line=56090: G<0 at 0
+FAIL id=91318 kind=L line=56091: G<0 at 0
+FAIL id=91635 kind=L line=56408: corner x=-9 y=-1
+FAIL id=91636 kind=L line=56409: G<0 at 0
+FAIL id=91680 kind=L line=56453: corner x=-5 y=-1
+FAIL id=91681 kind=L line=56454: G<0 at 0
+FAIL id=91700 kind=L line=56473: G<0 at 0
+FAIL id=91701 kind=Q line=56474: Q ineq at i=0
+FAIL id=91711 kind=Q line=56484: Q ineq at i=0
+FAIL id=91712 kind=Q line=56485: Q ineq at i=0
+FAIL id=91907 kind=L line=56680: G<0 at 0
+FAIL id=91915 kind=L line=56688: G<0 at 0
+FAIL id=91916 kind=L line=56689: G<0 at 0
+FAIL id=91917 kind=L line=56690: G<0 at 0
+FAIL id=91935 kind=L line=56708: G<0 at 0
+FAIL id=91936 kind=L line=56709: G<0 at 0
+FAIL id=91945 kind=L line=56718: G<0 at 0
+FAIL id=91946 kind=L line=56719: G<0 at 0
+FAIL id=91947 kind=Q line=56720: Q ineq at i=0
+FAIL id=92047 kind=L line=56820: corner x=-5 y=-1
+FAIL id=92059 kind=L line=56832: corner x=-7 y=-1
+FAIL id=92060 kind=L line=56833: G<0 at 0
+FAIL id=92061 kind=L line=56834: G<0 at 0
+FAIL id=92070 kind=L line=56843: G<0 at 0
+FAIL id=92071 kind=L line=56844: G<0 at 0
+FAIL id=92072 kind=Q line=56845: Q ineq at i=0
+FAIL id=92108 kind=L line=56881: G<0 at 0
+FAIL id=92109 kind=L line=56882: G<0 at 0
+FAIL id=92123 kind=L line=56896: G<0 at 0
+FAIL id=92124 kind=L line=56897: G<0 at 0
+FAIL id=92125 kind=L line=56898: G<0 at 0
+FAIL id=92126 kind=Q line=56899: Q ineq at i=0
+FAIL id=92140 kind=L line=56913: G<0 at 0
+FAIL id=92141 kind=L line=56914: G<0 at 0
+FAIL id=92142 kind=L line=56915: G<0 at 0
+FAIL id=92143 kind=L line=56916: G<0 at 0
+FAIL id=92144 kind=Q line=56917: Q ineq at i=0
+FAIL id=92196 kind=Q line=56969: Q ineq at i=1
+FAIL id=92197 kind=Q line=56970: Q ineq at i=0
+FAIL id=92205 kind=Q line=56978: Q ineq at i=0
+FAIL id=92206 kind=Q line=56979: Q ineq at i=0
+FAIL id=92207 kind=Q line=56980: Q ineq at i=0
+FAIL id=92208 kind=Q line=56981: Q ineq at i=0
+FAIL id=92239 kind=Q line=57012: Q ineq at i=0
+FAIL id=92247 kind=Q line=57020: Q ineq at i=0
+FAIL id=92248 kind=Q line=57021: Q ineq at i=0
+FAIL id=92249 kind=Q line=57022: Q ineq at i=0
+FAIL id=92250 kind=Q line=57023: Q ineq at i=0
+FAIL id=92258 kind=Q line=57031: Q ineq at i=0
+FAIL id=92259 kind=Q line=57032: Q ineq at i=0
+FAIL id=92260 kind=Q line=57033: Q ineq at i=0
+FAIL id=92261 kind=Q line=57034: Q ineq at i=0
+FAIL id=92292 kind=Q line=57065: Q ineq at i=0
+FAIL id=92293 kind=Q line=57066: Q ineq at i=0
+FAIL id=92303 kind=Q line=57076: Q ineq at i=0
+FAIL id=92304 kind=Q line=57077: Q ineq at i=0
+FAIL id=92448 kind=L line=57221: G<0 at 0
+FAIL id=92449 kind=L line=57222: G<0 at 0
+FAIL id=92476 kind=Q line=57249: Q ineq at i=0
+FAIL id=92477 kind=Q line=57250: Q ineq at i=0
+FAIL id=92478 kind=Q line=57251: Q ineq at i=0
+FAIL id=92487 kind=Q line=57260: Q ineq at i=0
+FAIL id=92488 kind=Q line=57261: Q ineq at i=0
+FAIL id=92489 kind=Q line=57262: Q ineq at i=0
+FAIL id=92545 kind=L line=57318: corner x=-5 y=-1
+FAIL id=92546 kind=L line=57319: corner x=-5 y=-1
+FAIL id=92555 kind=L line=57328: G<0 at 0
+FAIL id=92556 kind=L line=57329: G<0 at 0
+FAIL id=92557 kind=Q line=57330: Q ineq at i=0
+FAIL id=92565 kind=Q line=57338: Q ineq at i=0
+FAIL id=92566 kind=Q line=57339: Q ineq at i=0
+FAIL id=92567 kind=Q line=57340: Q ineq at i=0
+FAIL id=92568 kind=Q line=57341: Q ineq at i=0
+FAIL id=92594 kind=L line=57367: G<0 at 0
+FAIL id=92595 kind=Q line=57368: Q ineq at i=0
+FAIL id=92603 kind=L line=57376: G<0 at 0
+FAIL id=92604 kind=Q line=57377: Q ineq at i=0
+FAIL id=92605 kind=Q line=57378: Q ineq at i=0
+FAIL id=92606 kind=Q line=57379: Q ineq at i=0
+FAIL id=92613 kind=Q line=57386: Q ineq at i=0
+FAIL id=92614 kind=Q line=57387: Q ineq at i=0
+FAIL id=92615 kind=Q line=57388: Q ineq at i=0
+FAIL id=92616 kind=Q line=57389: Q ineq at i=0
+FAIL id=92675 kind=Q line=57448: Q ineq at i=1
+FAIL id=92692 kind=L line=57465: corner x=-4 y=-1
+FAIL id=92693 kind=Q line=57466: Q ineq at i=0
+FAIL id=92701 kind=L line=57474: corner x=-4 y=-1
+FAIL id=92702 kind=Q line=57475: Q ineq at i=0
+FAIL id=92703 kind=Q line=57476: Q ineq at i=0
+FAIL id=92704 kind=Q line=57477: Q ineq at i=0
+FAIL id=92712 kind=Q line=57485: Q ineq at i=0
+FAIL id=92713 kind=Q line=57486: Q ineq at i=0
+FAIL id=92714 kind=Q line=57487: Q ineq at i=0
+FAIL id=92744 kind=Q line=57517: Q ineq at i=0
+FAIL id=92745 kind=Q line=57518: Q ineq at i=0
+FAIL id=92752 kind=Q line=57525: Q ineq at i=0
+FAIL id=92753 kind=Q line=57526: Q ineq at i=0
+FAIL id=92754 kind=Q line=57527: Q ineq at i=0
+FAIL id=92755 kind=Q line=57528: Q ineq at i=0
+FAIL id=92763 kind=Q line=57536: Q ineq at i=0
+FAIL id=92764 kind=Q line=57537: Q ineq at i=0
+FAIL id=92765 kind=Q line=57538: Q ineq at i=0
+FAIL id=92766 kind=Q line=57539: Q ineq at i=0
+FAIL id=92804 kind=Q line=57577: Q ineq at i=0
+FAIL id=92805 kind=Q line=57578: Q ineq at i=0
+FAIL id=92813 kind=Q line=57586: Q ineq at i=0
+FAIL id=92814 kind=Q line=57587: Q ineq at i=0
+FAIL id=92815 kind=Q line=57588: Q ineq at i=0
+FAIL id=92823 kind=Q line=57596: Q ineq at i=0
+FAIL id=92824 kind=Q line=57597: Q ineq at i=0
+FAIL id=92825 kind=Q line=57598: Q ineq at i=0
+FAIL id=93364 kind=L line=58138: corner x=-16 y=-1
+FAIL id=93470 kind=L line=58244: G<0 at 0
+FAIL id=93489 kind=L line=58263: G<0 at 0
+REJECT nodes=60726 K=629 L=9437 P=5 Q=36871 S=8190 X=5594 corner_tests=10944433 failures=221

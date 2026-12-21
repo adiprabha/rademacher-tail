@@ -1,0 +1,11 @@
+== unmodified, CV binary
+ACCEPT nodes=560392 pruned=438 blackbox=6215 quad=373181 pl=108887 peel=49275 split=22396 unresolved=0 corner_checks=1232660353
+== drop whole root block k=155 j=16
+cva: REJECT nodes=560391 K=6215 L=108886 P=438 Q=373181 S=22396 X=49275 corner_tests=313294294 failures=3
+cv:  REJECT: missing roots
+== root k=60 j=0 vlo 1024->1025
+cva: REJECT nodes=560392 K=6215 L=108887 P=438 Q=373181 S=22396 X=49275 corner_tests=313298270 failures=2
+cv:  REJECT: root box mismatch
+== root k=61 j=3 dhi 64->63
+cva: REJECT nodes=560392 K=6215 L=108887 P=438 Q=373181 S=22396 X=49275 corner_tests=313298270 failures=32
+cv:  REJECT: root box mismatch

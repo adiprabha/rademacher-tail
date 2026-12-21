@@ -85,7 +85,7 @@ def grid_ok(C, cuts):
     return True
 
 
-def main(seed, nmut):
+def main(seed, nmut, big=0):
     rng = random.Random(seed)
     setups = {"61": (A.setup61, F(7, 10), F(3, 10), "src/ext_round4/conditional.py"),
               "62": (A.setup62, F(151, 200), F(7, 20), "src/ext_round4/conditional_extension.py")}
@@ -149,11 +149,29 @@ def main(seed, nmut):
     for n in range(nmut):
         k = rng.choice(["61", "62"])
         typ = rng.random()
-        if typ < 0.75:
+        if typ < 0.75 and big:
+            # boundary-probing: raise C_j so that G3a's own bound crosses 1 by about one unit (or stays just below)
+            reg, st, C = rng.choice(leavesA[k])
+            setup, om, s0, path = setups[k]
+            c, th = st
+            if c not in rowsA[k]:
+                rowsA[k][c] = A.rows61(om, c) if k == "61" else A.rows62(om, c)[0]
+            t4 = [min(t, F(4)) for t in th]
+            bA, arg, _ = A.region_bound(C, rowsA[k][c], t4, om)
+            row = rowsA[k][c][arg]
+            j = rng.choice([jj for jj in range(16) if row[jj][1] > 0])
+            need = (1 - bA) * H / row[j][1]
+            dd = -((-need.numerator) // need.denominator) + rng.choice([1, 1, -2])
+            C2 = list(C)
+            C2[j] += dd
+            desc = ("coef-cross" + ("+" if dd > need else "-"), k, j, dd)
+            v = judge(k, reg, st, C2)
+            res.append((desc, reg, v))
+        elif typ < 0.75:
             reg, st, C = rng.choice(leavesA[k])
             C2 = list(C)
             j = rng.randrange(16)
-            d = rng.choice([1, -1, 100, -100, 10 ** 4, -10 ** 4, 10 ** 6, -10 ** 6])
+            d = rng.choice([1, -1, 100, -100, 10 ** 4, -10 ** 4, 10 ** 6, -10 ** 6] if not big else [10 ** 7, -10 ** 7, 10 ** 8, -10 ** 8, 10 ** 9, -10 ** 9])
             C2[j] += d
             desc = ("coef", k, j, d)
             v = judge(k, reg, st, C2)
@@ -163,18 +181,35 @@ def main(seed, nmut):
             certs = list(certs0[k])
             idx = [i for i, x in enumerate(certs) if x is None]
             i = rng.choice(idx)
-            # find the subtree extent: walk counts; simplest: new list = certs[:i] + [first leaf after i] + rest after subtree
-            depth, jj = 1, i + 1
-            first = None
-            while depth:
-                if certs[jj] is None:
-                    depth += 1
+            # subtree extent by simulating the documented traversal (stack: second child first; skipped regions
+            # consume no entry)
+            ext_end = {}
+            setup_f = setups[k][0]
+            pos_ = [0]
+
+            def rec(l, u, p, q, far):
+                if setup_f(l, u, p, q, far) is None:
+                    return
+                me = pos_[0]
+                C_ = certs[me]
+                pos_[0] += 1
+                if C_ is not None:
+                    return
+                if (u - l) * 2 >= q - p:
+                    z = (l + u) / 2
+                    ch = [(l, z, p, q, far), (z, u, p, q, far)]
                 else:
-                    depth -= 1
-                    if first is None:
-                        first = certs[jj]
-                jj += 1
-            # this assumes every internal node has two children and none is skipped; validate via walk
+                    z = (p + q) / 2
+                    ch = [(l, u, p, z, far), (l, u, z, q, far)]
+                rec(*ch[1])
+                rec(*ch[0])
+                ext_end[me] = pos_[0]
+            s0_ = setups[k][2]
+            rec(s0_, F(2), F(1), F(1), True)
+            rec(s0_, F(2), F(0), F(1), False)
+            assert pos_[0] == len(certs)
+            jj = ext_end[i]
+            first = next(x for x in certs[i + 1:jj] if x is not None)
             new = certs[:i] + [first] + certs[jj:]
             try:
                 lv, _ = A.walk(new, setups[k][2], setups[k][0])
@@ -224,4 +259,4 @@ def main(seed, nmut):
 
 
 if __name__ == "__main__":
-    main(int(sys.argv[1]), int(sys.argv[2]))
+    main(*map(int, sys.argv[1:]))

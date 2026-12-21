@@ -53,7 +53,7 @@ static int group_of(int m, int neg) {
   if (m == 8) return (!(neg & 1) && pc == 3) ? 0 : -1;
   return -1;
 }
-static ll group_cap(int m) { return m == 3 ? 5 : m == 4 ? 9 : m == 6 ? 42 : m == 8 ? 112 : LLONG_MAX; }
+static ll group_cap(int m) { if (getenv("CVA_NOCAPS")) return LLONG_MAX; return m == 3 ? 5 : m == 4 ? 9 : m == 6 ? 42 : m == 8 ? 112 : LLONG_MAX; }
 
 // H_i (counts) for i=0..N; H_N = 3C (exterior).
 static vector<ll> cellH(const Box& B, const Der& d, ll J, ll N) {

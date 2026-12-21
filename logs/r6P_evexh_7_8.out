@@ -1,0 +1,4 @@
+N=7 M=8 region vectors=2099 c0>0=2059 with top-pair c0-event=1819 only-non-top=240 e.g. [[8, 8, 8, 8, 5, 2, 1], [8, 8, 8, 8, 5, 1, 1], [8, 8, 8, 8, 4, 3, 1], [8, 8, 8, 8, 4, 2, 2], [8, 8, 8, 8, 4, 2, 1], [8, 8, 8, 8, 4, 1, 1], [8, 8, 8, 8, 3, 3, 2], [8, 8, 8, 8, 3, 3, 1]]
+non-top-pair events by (true-top central mass>0, nnz(c), Pr(c>theta)=1/8): {(False, 3, True): 19, (True, 3, False): 26, (True, 6, False): 648, (False, 6, True): 4, (True, 4, False): 115, (True, 5, False): 255, (False, 5, True): 30, (False, 4, True): 9}
+(P) identity,(T),Corollary C held on every event; {'events': 3673, 'L>0': 273, 'corC_events': 409, 'c0event_tight': 0}
+c0>0 vectors with p_E=1/8 on every c0-event: 13 e.g. [[8, 8, 8, 8, 5, 2, 1], [8, 8, 8, 8, 4, 3, 1], [8, 8, 8, 8, 4, 2, 2], [8, 8, 8, 8, 3, 3, 2], [7, 7, 7, 7, 4, 2, 1], [7, 7, 7, 7, 3, 3, 1]]

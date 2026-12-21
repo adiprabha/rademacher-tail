@@ -1,0 +1,4 @@
+tried(in region)=19974
+N=4: max tail with c0>0 = 1/16 at [1015, 1008, 984, 981]; gap = 1 * 2^-N
+N=5: max tail with c0>0 = 3/32 at [2001, 1005, 1002, 1000, 995]; gap = 1 * 2^-N
+N=6: max tail with c0>0 = 7/64 at [1994, 1020, 1012, 1010, 986, 36]; gap = 1 * 2^-N

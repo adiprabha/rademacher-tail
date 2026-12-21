@@ -1,0 +1,4 @@
+N=6 M=11 region vectors=6770 c0>0=6541 with top-pair c0-event=4790 only-non-top=1751 e.g. [[11, 11, 11, 11, 7, 3], [11, 11, 11, 11, 7, 2], [11, 11, 11, 11, 7, 1], [11, 11, 11, 11, 6, 4], [11, 11, 11, 11, 6, 3], [11, 11, 11, 11, 6, 2], [11, 11, 11, 11, 6, 1], [11, 11, 11, 11, 5, 5]]
+non-top-pair events by (true-top central mass>0, nnz(c), Pr(c>theta)=1/8): {(True, 2, False): 92, (False, 5, True): 61, (True, 5, False): 1886, (True, 4, False): 840, (False, 3, True): 122, (True, 3, False): 197, (False, 4, True): 64}
+(P) identity,(T),Corollary C held on every event; {'events': 8756, 'L>0': 199, 'corC_events': 834, 'c0event_tight': 48}
+c0>0 vectors with p_E=1/8 on every c0-event: 75 e.g. [[11, 10, 10, 10, 7, 3], [11, 10, 10, 10, 6, 4], [11, 10, 10, 10, 5, 5], [11, 9, 9, 9, 7, 2], [11, 9, 9, 9, 6, 3], [11, 9, 9, 9, 5, 4]]

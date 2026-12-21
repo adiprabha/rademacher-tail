@@ -1,0 +1,21 @@
+sec 61 regions G3a 113 G3b 113 identical regions/c/thresholds/coefficients: True
+sec 62 regions G3a 120 G3b 120 identical regions/c/thresholds/coefficients: True
+baseline 62 ['91/128', '61/80', '1/4', '3/8'] False (True, True, True, True)
+baseline 62 ['211/320', '91/128', '1/8', '1/4'] False (True, True, True, True)
+baseline 61 ['3/10', '113/320', '1/4', '3/8'] False (True, True, True, True)
+baseline 62 ['89/160', '389/640', '1/4', '3/8'] False (True, True, True, True)
+baseline 61 ['3/10', '113/320', '3/4', '7/8'] False (True, True, True, True)
+baseline 61 ['133/160', '15/16', '3/4', '1'] False (True, True, True, True)
+mutants 110 invalid by own truth 29 accepted-invalid (survivors) 0 G3a/G3b disagreements 0
+mutants accepted by both (valid ones): 81
+class: total, invalid, accepted G3a, accepted G3b
+  coef +1                                            [9, 0, 9, 9]
+  coef +100                                          [12, 0, 12, 12]
+  coef +10000                                        [13, 0, 13, 13]
+  coef +1000000                                      [9, 2, 7, 7]
+  coef -1                                            [7, 0, 7, 7]
+  coef -100                                          [10, 0, 10, 10]
+  coef -10000                                        [11, 0, 11, 11]
+  coef -1000000                                      [14, 2, 12, 12]
+  region-merge                                       [13, 13, 0, 0]
+  swap                                               [12, 12, 0, 0]

@@ -63,3 +63,51 @@ Code: src/r5RB_tests.py (sha256 f35453fb…e7).
 - Prove a window lemma: P(|U| ≤ h) ≥ Σ of the three cross-pattern tails, using u² = √2·h − h²/2 − d²/2.
 
 date -u at completion: see the report; sha256 of this memo: see the report.
+
+## Stage 1b (blind, continued 22:41Z to freeze)
+Still NOT PROVED. Here is what I found, and where I got stuck.
+- **What the hypothesis gives on a vector I construct.** Take w = (x, y, R-coords) with x, y > 0 and θ = √2·(x²+y²+r²)^{1/2}. This w has N−1 nonzero coordinates. Applying the hypothesis to w and using P(R > δ) = ½ − ½·P(|R| ≤ δ) gives
+  **(W)** P(R > θ−x+y) + P(R > θ+x−y) + P(R > θ+x+y) ≤ ½·P(|R| ≤ δ), where δ = θ − x − y > 0.
+  So the hypothesis does give a "tails ≤ window" inequality, not only an upper bound on tails. My earlier remark was wrong as a general statement.
+- **The mismatch.** X itself, written for U = Σ_{i≥3} aᵢεᵢ, has exactly the same shape with (x, y) = (a₁, a₂) and θ = √2. But that w has N coordinates, so the hypothesis does not cover it. Written for R = Σ_{i≥4} aᵢεᵢ, X needs Σ_{p≥1} P(R > c_p) ≤ P(R ≥ t), where the window [t, c₁] is centred at a₃ rather than 0. (W) gives windows centred at 0, and a vector (x, a₃, R) leaves room for only one free coordinate.
+- **Grouping into two blocks of four fails.** I tried covering the 8 thresholds c₀..c₇ with two such w's (each gives a sum of 4 tails ≤ ½). It does not work, because c₀ = −t ≤ 0 and every w-threshold is positive.
+- I found no matching construction before the freeze.
+- **Further attempts, none closing the gap.**
+  - (a) In R-form, X needs P(|R − a₃| ≤ h) = ½·P(|R| ≤ c₁) − ½·P(|R| < t) to be at least the six tails. The hypothesis can bound P(|R| ≤ ·) from below, but not P(|R| < t) from above. So this route works at best on the boundary t = 0.
+  - (b) Even at t = 0, (W) gives three tails ≤ ½·window, while six tails are needed. Two applications lose a factor of 2.
+  - (c) I tried merging a₃, a₄ into a₃ ± a₄, so that U is the average of the two merged laws U′₊ and U′₋. The (a₃ − a₄) part follows from (W) with (x, y) = (a₁, a₂). The (a₃ + a₄) part needs x′ ≤ a₁, y′ ≤ a₂ with √2·‖(x′, y′, U′₊)‖ = h + x′ + y′. Writing α = a₁ − x′ (with y′ = a₂), this reduces to α² − 2(d−h)·α + 4a₃a₄ = 0, which has a real root only if (d − h)² ≥ 4a₃a₄. That fails in general.
+- **Stage 1b verdict:** X NOT PROVED blind. No counterexample (Stage 1 tests).
+Stage 1b frozen: Mon Dec 21 22:42:34 UTC 2026
+
+## Stage 2 (after the Stage 1b freeze): audit of memos/audit_N2.md item (iii)
+What I read: audit_N2.md lines 1–44 only (down to the "**FROZEN**" line). Nothing below it, and nothing under mostlysubsonic/ or referee_competing.md.
+
+**Verdict:** VERIFIED-AFTER-READING. first_disputed_step: null.
+
+Notation: u = σ − √2 (my t), t_I = 2A_I − u.
+
+Step-by-step (each step rederived by me):
+- **1. Correct as written.** a₁+a₂ < √2 gives a₃ > u. For I ≠ ∅, A_I ≥ a₃, so t_I ≥ 2a₃ − u > u ≥ 0.
+- **2. Correct.** This is the same reduction as my Stage 1 step 2 (R symmetric, atoms included).
+- **3. Correct.**
+  - Stopping exists: each hit has R > t_I > u, so the full prefix is ≥ u.
+  - m = 4 forces ε₄ = +, including when u = 0, because −a₄ < 0.
+  - y − u ≤ a_m from the previous prefix being < u.
+  - s ≥ a_m·Σ follows from sorting; Σ ≥ y; a_m·y ≥ y(y−u) because y ≥ 0 and a_m ≥ y − u.
+  - √2 − 2y > 0: 2y ≤ 2u + 2a₄ = 2(σ+a₄) − 2√2 ≤ 4 − 2√2 < √2.
+- **4. Correct.**
+  - ‖c‖² = 1 − s − 2yσ + 3y². Then s ≥ y² − uy gives ‖c‖² ≤ 1 − 2yσ + 2y² + uy. Substituting σ = √2 + u gives 1 − 2√2·y + 2y² − uy ≤ (√2−2y)²/2, since u·y ≥ 0.
+  - √2 − 2y > 0 gives √2‖c‖ ≤ √2 − 2y.
+  - nnz(c) ≤ 3 + N − m ≤ N − 1. Zero and negative entries are allowed by the hypothesis; c = 0 gives an empty event.
+  - Row thresholds: τ_I = 2A_I − u + (1 − 2|I|)y, which I rederived. τ_I ≤ t_I − y for |I| ≥ 1.
+  - The last identity P(R′ ≤ y−u) = P(y + R′ ≥ u) holds by symmetry of R′.
+- **5. Correct.** The stopping events are disjoint and determined by the prefix, and R′ is independent of the prefix. Summing step 4 over these events gives (★). All hits lie inside the stopped set.
+- **Small point.** The memo's "equivalent to u ≤ 2u" is really "u·y ≥ 0". Same content.
+
+So X holds as stated. The hypothesis is used once per stopping event, on c = (a₁−y, a₂−y, a₃−y, a_{m+1}, …). The window problem I was stuck on goes away because shifting the head coordinates by y absorbs the stopped prefix.
+
+**Tests.** Code src/r5RB_stage2.py (sha256 24ee17bf…1f31). Exact arithmetic in Z[√(2W)]. Run: `python3 -m src.r5RB_stage2 3000 31`, seed 31, logged with runlog. Output sha256 e8a6c2ae…2991 (logs/r5RB_stage2.txt).
+- Coverage: 533 instances, including 30 built on boundaries (σ = √2·‖a‖ exactly, ties, N = 4, sharp cases), and 3001 stopping events.
+- Every inequality of steps 1–5 was checked, as was the tail ≤ 1/8: **0 failures**.
+- The per-event weighted sum equals the left side of (★) exactly.
+- Not done: a mutation test of my checker.

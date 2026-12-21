@@ -240,7 +240,8 @@ def main(path, seed, nsample):
     roots = kids[0]
     sample = rng.sample(roots, nsample)
     with_bi = [r for r in roots if r not in sample and any(nodes[x][1] == "BI" for x in subtree(kids, r))]
-    sample += rng.sample(with_bi, min(5, len(with_bi)))      # make sure bisection nodes are present
+    with_bi.sort(key=lambda r: len(subtree(kids, r)))
+    sample += with_bi[:3]                                      # make sure bisection nodes are present (3 smallest such roots)
     keep = {}
     for r in roots:
         if r in sample:

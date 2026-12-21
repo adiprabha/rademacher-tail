@@ -1,0 +1,3 @@
+instances 533 boundary-built 30 stopping events 3001
+checks {'1_a3_gt_u': 533, '1_tI_gt_u_ge0': 3731, '2_reflection': 533, 'events': 3001, '3_y_minus_u_ge0': 3001, '3_y_minus_u_le_am': 3001, '3_s_ge_amSum': 3001, '3_amSum_ge_amy': 3001, '3_amy_ge_y(y-u)': 3001, '3_s2_minus_2y_pos': 3001, '4_c2_formula': 3001, '4_c2_le_mid': 3001, '4_mid_le_final': 3001, '4_c2_le_(S-2y)^2/2': 3001, '4_nnz_le_N-1': 3001, '4_IH_instance': 3001, '4_mono': 3001, '4_8row_le1': 3001, '4_tau_le_t-y': 21007, '4_sym_identity': 3001, '4_event_ineq': 3001, '5_sum_matches': 533, '5_star': 533, 'tail_le_1_8': 533}
+failures {}

@@ -64,3 +64,11 @@ Notation. For x ∈ R^N and a sign vector ε: φ_ε(x) = x·ε − √2‖x‖; 
 - **C5 (ray).** Let x_p, x_q ≥ 0 with the other coordinates not all zero, x_t = x + t(e_p + e_q), t > 0. Then φ_ε(x_t) is strictly increasing in t if ε ∈ F_pq and strictly decreasing otherwise. For a sorted positive x and (p,q) = (1,2), the window h_t = √2‖x_t‖ − (x_t)_1 − (x_t)_2 is strictly decreasing in t.
 - **C6 (any head).** In the stopping lemma (memos/audit_N2.md Stage 1) and in the defect identity B2 of Part 2, the head {1,2,3} may be replaced by {1,2,k} for any k ≥ 3 with a₁ + a₂ + a_k ≥ √2, the remaining residual coordinates being exposed in decreasing order; the central mass c₀ in the identity is unchanged.
 - **C7 (dual form; director's remark).** For a set P of sign vectors: D_P ≠ ∅ ⇔ dist(0, conv P) > √2. Hence C-FINAL is equivalent to: every set of more than 2^(N−3) sign vectors in {−1,1}^N has a convex combination of Euclidean norm at most √2.
+
+---
+
+# Part 4 (added 23:36Z): statement for reviewers XA and XB (strictness for n = 1 and n = 2). Statement only.
+
+Notation of Part 2. **Theorem X.** Let a₁ ≥ … ≥ a_N > 0 be a unit vector with h > 0, n ∈ {1, 2} (exactly one or two residual coefficients strictly above h) and v < 10. If T₂ + T₃ + T₄ > 0, then c₀ > T₂ + T₃ + T₄. (Consequently, in this region: c₀ > 0 ⇒ c₀ > ΣT, and tail = 1/8 ⇔ c₀ = 0.)
+
+Allowed inputs. (I1) Sections 4 and 5 of memos/external_round4.md (lines 205–414): every statement and inequality proved there, as audited in memos/audit_r4_G2a.md and memos/audit_r4_G2b.md, and the tables in src/ext_round4/one.py (84 rows) and src/ext_round4/two.py (16 rows) with their verifiers. Those sections prove c₀ ≥ ΣT in this region; the task is strictness. (I2) The theorem C-FINAL for any vector. (I3) Any property of the tables that you verify yourself on all rows with your own code. Not needed, but allowed: Parts 2–3 of this packet.

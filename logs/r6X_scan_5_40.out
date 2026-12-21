@@ -1,0 +1,3 @@
+scan N=5 M=40 n=1: vectors 267634, c0>0: 153701, of which SumT>0: 0, min (c0-SumT) in units 2^-(N-2): 2 at (40, 40, 40, 34, 34)
+scan N=5 M=40 n=2: vectors 624115, c0>0: 591591, of which SumT>0: 0, min (c0-SumT) in units 2^-(N-2): 2 at (40, 40, 39, 29, 19)
+SCAN OK: no vector with c0>0 and c0==SumT

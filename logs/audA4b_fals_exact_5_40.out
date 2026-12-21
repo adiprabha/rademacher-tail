@@ -1,0 +1,12 @@
+EXACT-FINITE: weights in 1..5, length <= 40, 16*max^2 <= sum of squares
+vectors examined: 517932
+min closed Pr(|Y| <= sqrt2) = 25883/32768 = 0.78988647 at {weight: multiplicity} = {1: 16}
+min open   Pr(|Y| <  sqrt2) = 24973/32768 = 0.76211548 at {weight: multiplicity} = {1: 18}
+vectors with closed prob < 75263587/10^8: 0
+vectors with open   prob < 75263587/10^8: 0
+lowest open probabilities (< 0.78):
+   open 0.76211548  closed 0.90374756  {1: 18}
+   open 0.76211548  closed 0.90374756  {2: 18}
+   open 0.76211548  closed 0.90374756  {3: 18}
+   open 0.76211548  closed 0.90374756  {4: 18}
+   open 0.76211548  closed 0.90374756  {5: 18}

@@ -26,3 +26,10 @@
 18. **Equality bookkeeping.** In the 3-weights memo, the abstract criterion s < dist(K3, {-k,...,k}) and the boxed (6) agree. At K3 = 1 they coincide with C-0040 (exact algebra). The external document gives no equality criterion for (B), so for B-only vectors equality cases are not classified.
 19. **"Two largest" ambiguity:** (B) needs residual coefficients <= a2. The memo itself (section 2, last subsection) shows that the weaker reading, with only the mesh condition, does not give (9). Auditors must check that the claim filed for (B) states "residual = all coefficients except the two largest in magnitude".
 20. **A naming caution for auditors:** "#ones >= max-1" is neither necessary nor sufficient for LU. (3,1,1) is not LU, while (4,2,1) and (3,2,1) are. The right scale for (c,1^i) is i >= c^2-3 (EXACT-FINITE c <= 26).
+
+## Phase 5 Task 4d additions (2026-12-21 ~20:15Z, referee; detail in memos/novelty_table_4d.md)
+
+21. **If T2 holds, (A) = P10 adds no coverage.** Its residual (K3,1^k) is the m = 1 case of T2, or else it is one-valued, which puts it in P11. Keep P10 for its equality criterion and as an independent proof. Do not count it as region progress.
+22. **T4 does not replace P8 in full.** P8 (conditional) also asserts the inclusive bound Pr(X ≥ √2) ≤ 0.124997. T4 bounds the closed slab, so it gives only the strict event. The same holds for Barritz 9.1.
+23. **T3 gives no help on the small integer frontier.** At n = 12–13 with max weight 3 or 4, every uncovered vector has n = 0 large residual weights (3 < hN ≈ 4) and v ≤ 1.7. The remaining residuals contain both 3s and 2s, which is the ratio-3/2 case that T2's binomial mechanism does not handle. The document's slice description is not sharp: it omits P2–P7. For instance, a3 > 5h/32 and Σ_{i≥3} a_i > h + 2a2 are necessary.
+24. **The equality case (10,10,3,3,3) lies inside T3 (n = 3).** Any auditor replay of T3's proof must reproduce Pr = 1/8 at exactly this point (strict ≤). It is a good falsification fixture for the n = 3 constants (B_3 = 6 vs bound < 6).

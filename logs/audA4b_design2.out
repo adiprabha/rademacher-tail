@@ -1,0 +1,22 @@
+NUMERICAL exploration (floats).  value = LP worst case minus Hoeffding tail; need > 0.75
+-- frequency scan at amax = 1/4, degree = min(24, floor(4pi/mu))
+  r = mu/lambda = 0.4000  degree 24  value 0.757031
+  r = mu/lambda = 0.5000  degree 22  value 0.757087
+  r = mu/lambda = 0.6000  degree 18  value 0.756775
+  r = mu/lambda = 0.6667  degree 16  value 0.756571
+  r = mu/lambda = 0.7500  degree 15  value 0.756796
+  r = mu/lambda = 0.9000  degree 12  value 0.756396
+  r = mu/lambda = 1.0000  degree 11  value 0.756221
+  r = mu/lambda = 1.1000  degree 10  value 0.753112
+  r = mu/lambda = 1.2500  degree  9  value 0.738147
+-- threshold scan at r = 1 (degree 9..11 window) and r = 0.5 (degree 22)
+  amax = 1/4.0 = 0.2500   r=1: 0.756221   r=0.5: 0.757087
+  amax = 1/3.9 = 0.2564   r=1: 0.753962   r=0.5: 0.754527
+  amax = 1/3.8 = 0.2632   r=1: 0.750434   r=0.5: 0.751297
+  amax = 1/3.7 = 0.2703   r=1: 0.745704   r=0.5: 0.747272
+  amax = 1/3.6 = 0.2778   r=1: 0.740302   r=0.5: 0.742869
+  amax = 1/3.5 = 0.2857   r=1: 0.737198   r=0.5: 0.739767
+  amax = 1/3.4 = 0.2941   r=1: 0.736122   r=0.5: 0.737956
+  amax = 1/3.3 = 0.3030   r=1: 0.734163   r=0.5: 0.735547
+  amax = 1/3.2 = 0.3125   r=1: 0.730723   r=0.5: 0.731569
+  amax = 1/3.0 = 0.3333   r=1: 0.717696   r=0.5: 0.720204

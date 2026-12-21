@@ -96,3 +96,12 @@ See memos/novelty_table_4c.md for the full table and run log. Both (A) and (B) a
 - (A) and (B) cover no region P1..P8 beyond a Lebesgue-null commensurable slice. Witnesses with residual (3,2^m) are given.
 - (A) closes the (K,K,K,1^k) gap of C-0027/C-0036, if (A) holds.
 - The smallest vectors covered by nothing (P1..P9, A, B, C-0001) are at n = 12 with max weight 3: 26 of them, the first being (3^5,1^7).
+
+## Pointer: Phase 5 Task 4d (external round 3: T2, T3, T4; referee 2026-12-21)
+See memos/novelty_table_4d.md. All of it is conditional on the T2, T3 and T4 audits.
+- P8, C-0006 (a_max form), C-0011 and Barritz 9.1 are contained in T4, for the strict target only. P9 is contained in P11, and P10 is contained in T2 ∪ P11.
+- **All of P1–P7 survive as non-redundant.**
+  - P1 and P2 are disjoint from T3 and T4.
+  - P3 survives on 9h² ≤ Q < 10h², and P4 survives at least where a2 ≤ h. P5 survives in part.
+  - P6 survives on {a1 > 1/4, Q < 10h²}, and P7 survives on {a1 > 1/4}.
+- Of the 26 uncovered n = 12 vectors from 4c, T2 covers 6, namely (3^j, 1^{12−j}). T3 and T4 cover none, and 20 remain. Every remaining residual mixes 3s and 2s.

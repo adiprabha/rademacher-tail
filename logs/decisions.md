@@ -70,10 +70,12 @@
 | 2 | 4 | duality | rederive coupled-tail inequalities, test fake laws, add to LP | memos/route_coupled.md, memos/obstruction_table.md |
 | 3 | 5 | auditor Q | endpoint / half-atom audit of P+ and LP cells | memos/audit_endpoints.md |
 | 4 | 6 | probability | proof attempt on the family (K1,K2,1^k) | memos/route_family.md |
-| 4 | 7 | constructions | disproof search (K1,K2,K3,1^k), (K1,K2,1^k,2^j) | memos/constructions_phase5.md |
+| 4 | 7 | constructions | disproof search (K1,K2,K3,1^k), (K1,K2,1^k,2^j) — STOPPED by user/app, no memo | (partial logs/cons5_*) |
 | 4 | 8 | auditor R | statement-first review of family Theorem F | memos/audit_family.md |
 | 2 | 9 | auditor S | review coupled-tail redundancy proof, ENT cells, new fake law | memos/audit_coupled.md |
-| 5 | 10 | auditor (fresh) | statement-only replay of P8, P9 of Theorem P++ (C-0048) | memos/replay_C-0048.md |
+| 5 | 10 | auditor (fresh) | statement-only replay of P8, P9 of Theorem P++ (C-0048) — STOPPED by user/app, no memo | — |
+| 4b | 11 | auditor T | statement-first audit of the external (K1,K2,1^k) proof | memos/audit_external_K1K2.md |
+| 4b | 12 | analysis | extract the uniform-mixture method, test on fake laws and general residuals | memos/mixture_method.md |
 
 - 17:30Z memos/referee_external.md did not exist in the repo; the user attached the review as an upload (Rademacher-tail-review.md, 925 lines). Decision: copied it verbatim to memos/referee_external.md (sha256 547a4a8d…f573d) and read it in full. It is treated as unverified data; nothing in it changes any claim status by itself.
 - 17:30Z Subagent definitions all resolve to model: opus (grep of .claude/agents/*.md). Fixtures: 40 passed, 2 skipped.
@@ -90,3 +92,5 @@
 - 17:59Z Task 5 started: Theorem P++ frozen as C-0048 = P+ ∪ P8 (a_max ≤ 24711/100000, CONDITIONAL on Keller–Klein Prop 4.2) ∪ P9 (family (K1,K2,1^k), unconditional). Packet memos/packet_C-0048.md; call 10: fresh auditor restricted to the packet. Launched before the Task 4 constructions search returns because the replay does not depend on it.
 - 18:06Z User message: added Task 4b (external claimed proof memos/external_proof_K1K2.pdf, sha256 0ab89679…5034, committed first as b858364; to be treated as PROPOSED). I read all 5 pages.
 - 18:06Z Two running subagents were stopped by the user or the app at the same moment, with a system note not to restart them unless the user asks: call 7 (constructions disproof search, Task 4) and call 10 (fresh replay of P8/P9, Task 5). Neither delivered a memo. Decision: (1) not restarted as such; (2) the constructions worker's partial outputs (logs/cons5_*.out, logs/cons5_eq_*.txt.gz, src/cons5_*.py, 6 run records) are kept in the repo as UNREPORTED PARTIAL OUTPUT — no claim is filed from them and no range is counted as covered; one of its runs (B2a) crashed with an OverflowError; its last lines show 8·Pr < 1 everywhere printed; (3) two orphaned processes of that worker (pids 4169, 4312) were still running and were terminated by the director; (4) the Task 5 fresh replay is a standing instruction of the user's brief, so one fresh replay will be run on the FINAL frozen P++ after Task 4b settles what P9 rests on (a new call, new packet), not a restart of the stopped one. C-0048's reviewer field keeps 'fresh replay pending'.
+- 18:06Z The orphaned constructions job was a driver (runlog pid 4206 → b2.sh pid 4214 → cons5_run) that kept spawning runs; all three terminated by the director. Any runs.jsonl record it wrote on termination is partial output, not evidence.
+- 18:07Z Task 4b launched: call 11 (auditor T, kept blind to the in-repo family proof memos/route_family.md so the two proofs are judged independently) and call 12 (analysis, method extraction → memos/mixture_method.md). Total calls used: 12 of 72.

@@ -438,3 +438,31 @@ top list Z (exact recount):
   Z 8Pr=0.660571499415624 w=(116,106,,1^0,2^6144) n=6146 deficit=~2^6142 heads_hit=4 C-float=0.660571499415624
   Z 8Pr=0.660087393347474 w=(120,120,,1^87,2^6144) n=6233 deficit=~2^6229 heads_hit=4 C-float=0.660087393347474
 Terminated
+RUN B2_j8192 args=B 120 8192 8192 24832 4 exit=0
+N nvec 39685135 nshort 0 nexact 0 neq 0 nX 0
+H deficit 1 0
+H deficit 2 0
+H deficit 3 0
+H deficit 4 0
+H deficit 5 0
+H deficit 6 0
+H deficit 7 0
+H deficit 8 0
+H deficit 9 0
+H deficit 10 0
+H deficit 11+ 0
+R bucket_lt 0.25 max8Pr -1.000000000000
+R bucket_lt 0.5 max8Pr -1.000000000000
+R bucket_lt 1 max8Pr -1.000000000000
+R bucket_lt 2 max8Pr -1.000000000000
+R bucket_lt 4 max8Pr 0.653730125310
+R bucket_lt 1e+18 max8Pr 0.641947340050
+equality cases: 0 (exactly re-verified in Python: 0, plus S-shortlist 0)
+counterexamples: NONE
+forced-coordinate histogram over classified equality cases: {}
+known-family tags (classified eq cases): {}
+equality head signatures (head pattern: fraction of tail patterns hit), top 15:
+float-shortlist non-equality (exact): 0; top 5:
+top list U (exact recount):
+top list W (exact recount):
+  W 8Pr=0.653730125310305 w=(119,118,,1^0,2^8192) n=8194 deficit=~2^8190 heads_hit=4 C-float=0.653730125310304

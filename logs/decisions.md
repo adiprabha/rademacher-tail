@@ -59,3 +59,18 @@
 - 08:18Z Director reran n = 11 all-real on the current src/allreal.py (auditor F's suggestion): closed, 441,613 nodes, 0 open, 388 s; record carries src_sha256. C-0001 provenance updated.
 - 08:32Z Fresh replay of C-0037 (memos/replay_C-0037.md): P4, P5 proved from the statement; P6, P7 tested only (0 violations). C-0037 stays CHECKED on the strength of the component audits (I, L, M); the replay could not independently prove P6/P7 and the reviewer field says so. Replay auditor deviations: listed memos/ and src/ file names, tailed runs.jsonl once, read TARGET.md, one unlogged scratch run, ~1 min on 4 cores.
 - 08:32Z **STOP.** Reason: Phase 4 subagent budget exhausted (12 of 12; session total 23 of 36). Global stop rules (PATH-A, 30 calls, two failed Opus passes, 8 h) did not fire; wall time about 3 h 10 min. No Fable escalation was used (logs/escalations.md unchanged).
+
+# Phase 5 (session start 2026-12-21 17:27Z; 8 h cap 01:27Z; budget 36, stop at 30)
+
+| task | call | role | purpose | output |
+|---|---|---|---|---|
+| 0 | 1 | referee | reconcile referee passes, novelty table | memos/referee_reconciled.md, memos/novelty_table.md |
+| 1 | 2 | analysis | certified Prop 4.2 small-coefficient cutoff | memos/route_prop42.md |
+| 1 | 3 | auditor P | blind independent re-implementation of the same quadrature | memos/audit_prop42.md |
+| 2 | 4 | duality | rederive coupled-tail inequalities, test fake laws, add to LP | memos/route_coupled.md, memos/obstruction_table.md |
+| 3 | 5 | auditor Q | endpoint / half-atom audit of P+ and LP cells | memos/audit_endpoints.md |
+| 4 | 6 | probability | proof attempt on the family (K1,K2,1^k) | memos/route_family.md |
+
+- 17:30Z memos/referee_external.md did not exist in the repo; the user attached the review as an upload (Rademacher-tail-review.md, 925 lines). Decision: copied it verbatim to memos/referee_external.md (sha256 547a4a8d…f573d) and read it in full. It is treated as unverified data; nothing in it changes any claim status by itself.
+- 17:30Z Subagent definitions all resolve to model: opus (grep of .claude/agents/*.md). Fixtures: 40 passed, 2 skipped.
+- 17:50Z Wave 1 launched (calls 1–6). Decision: Task 1 worker and its auditor run concurrently and blind to each other (each told not to read the other's files), so agreement on M is independent evidence; a reconciliation call is reserved if they disagree. Each is told to verify the Prop 4.2 transcription at arxiv.org itself; the referee is asked to flag any transcription discrepancy first.

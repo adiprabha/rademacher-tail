@@ -20,7 +20,7 @@ from math import isqrt
 
 import os
 
-B = 64
+B = int(os.environ.get('A4B_B', '64'))        # bits per packed count; need 2^n < 2^B - 1
 KSQ = int(os.environ.get('A4B_KSQ', '16'))   # constraint KSQ*max^2 <= Q (default 16: a_max <= 1/4)
 MASK1 = (1 << B) - 1
 
@@ -37,12 +37,12 @@ def counts(poly, W, Q, n):
             res.append(0)
             continue
         win = (poly >> (B * s_lo)) & ((1 << (B * (s_hi - s_lo + 1))) - 1)
-        res.append(win % MASK1 if win else 0)   # digit sum base 2^64 (total <= 2^n < 2^64-1)
+        res.append(win % MASK1 if win else 0)   # digit sum base 2^B (total <= 2^n < 2^B-1)
     return res[0], res[1]
 
 
 def exact(WMAX, NMAX, WMIN=1):
-    assert NMAX < 63
+    assert NMAX < B - 1
     best_c = (F(2), None)
     best_o = (F(2), None)
     nvec = 0

@@ -1,0 +1,3 @@
+Q < 0 on [-1, q] and Q < 1 on [q, 1], q = 1767767/2500000 > 1/sqrt2  (Sturm, exact)
+sum c_j bound_j >= 0.757068633994 ; 2e^-49 <= 0.000000000000000000001048 ; Pr(|Y| < sqrt2) >= 0.757068633994
+CERTIFIED (exact): second-period certificate, final bound > 3/4

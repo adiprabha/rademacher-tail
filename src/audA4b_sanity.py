@@ -70,6 +70,14 @@ def main():
               if 64 <= 4 * k + m]
     tests += [[3] * k + [2] * m + [1] * r for k in range(1, 8) for m in range(0, 20, 4)
               for r in range(0, 30, 5) if 144 <= 9 * k + 4 * m + r]
+    import random
+    rnd = random.Random(2026)
+    while len(tests) < 3000:
+        n = rnd.randint(16, 26)
+        base = rnd.randint(4, 30)
+        v = [max(1, base - rnd.randint(0, max(1, base // rnd.choice((2, 4, 8))))) for _ in range(n)]
+        if 16 * max(v) ** 2 <= sum(w * w for w in v):
+            tests.append(v)
     for v in tests:
         ep, exact, ok = check(v, C, scale, worst)
         bad += (not ok)

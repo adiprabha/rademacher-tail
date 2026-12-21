@@ -3,5 +3,5 @@ NUMERICAL sanity, polynomial 'own', worst-case certified value 0.75645769
   1^17: E P = 0.75852529   Pr(cos>0) = 0.85653687   ok=True
   1^18: E P = 0.75921139   Pr(cos>0) = 0.76211548   ok=True
   1^32: E P = 0.76066919   Pr(cos>0) = 0.78467541   ok=True
-vectors tested: 69, violations: 0
+vectors tested: 3000, violations: 0
 smallest slack Pr(cos>0) - E P = 0.002904 at (max w, n, sum) = (1, 18, 18)  (E P = 0.75921139, exact = 0.76211548)

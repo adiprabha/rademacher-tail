@@ -1,0 +1,5 @@
+[own] N = 2000000, Lipschitz L = 20.1195, (h/2)L = 5.030e-06
+  grid max on [-1,0] = -0.0000120000 at z = 0/2000000;  rigorous upper bound -0.0000069701  (< 0: True)
+  grid max on [0,1]  = 0.9999883127 at z = 1750633/2000000;  rigorous upper bound 0.9999933426  (< 1: True)
+  comparisons are exact (Fractions); floats are printed for display only
+PROVED (integer grid + Lipschitz): P < 0 on [-1,0] and P < 1 on [0,1]

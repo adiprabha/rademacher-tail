@@ -11,6 +11,9 @@ import sys
 from fractions import Fraction as F
 from math import isqrt, gcd
 from src.audA4b_fals import counts, B
+import os
+
+SQUARE_ONLY = os.environ.get('A4B_NOSQ', '0') != '1'   # A4B_NOSQ=1: drop the '2Q is a square' filter
 
 
 def ev(blocks):
@@ -29,6 +32,7 @@ def ev(blocks):
 def run(kind, AMAX, NMAX):
     T = F(75263587, 10 ** 8)
     best = (F(2), None)
+    bestc = (F(2), None)
     rows = []
     cand = 0
     ev_n = 0
@@ -49,24 +53,30 @@ def run(kind, AMAX, NMAX):
                     if 16 * mx * mx > Q:
                         continue
                     s = isqrt(2 * Q)
-                    if s * s != 2 * Q:
+                    if SQUARE_ONLY and s * s != 2 * Q:
                         continue
                     blocks = [(a, k), (b, m)] + ([(c, r)] if c else [])
                     pc, po = ev(blocks)
                     ev_n += 1
                     assert po >= T, ("COUNTEREXAMPLE", blocks, po)
-                    rows.append((po, pc, blocks))
+                    assert pc >= T
+                    if po < F(8, 10) or pc < F(8, 10):
+                        rows.append((po, pc, blocks))
+                    if pc < bestc[0]:
+                        bestc = (pc, blocks)
                     if po < best[0]:
                         best = (po, blocks)
     rows.sort(key=lambda t: t[0])
     print(f"EXACT-FINITE: {kind}-valued vectors, values <= {AMAX}, length <= {NMAX}, coprime, "
-          f"16*max^2 <= Q, 2Q a perfect square")
+          f"16*max^2 <= Q" + (", 2Q a perfect square" if SQUARE_ONLY else ""))
     print(f"candidates scanned {cand}, evaluated {ev_n}")
     print("lowest open-slab probabilities Pr(|Y| < sqrt2):")
     for po, pc, blocks in rows[:8]:
         print(f"   open {po.numerator}/{po.denominator} = {float(po):.8f}  closed {float(pc):.8f}  "
               f"(value,mult) = {blocks}")
-    print(f"none below 75263587/10^8 = {float(T):.8f} (asserted)")
+    print(f"min closed-slab probability: {bestc[0].numerator}/{bestc[0].denominator} = "
+          f"{float(bestc[0]):.8f} at (value,mult) = {bestc[1]}")
+    print(f"none below 75263587/10^8 = {float(T):.8f} in either sense (asserted)")
 
 
 if __name__ == "__main__":

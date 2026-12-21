@@ -1,0 +1,3 @@
+NUMERICAL: min of E P(cos lambda Y) over two-valued real vectors (a^k, b^m), max <= 1/4:
+   0.75852529 at (k, a, m, b) = (0, 0.0, 17, 0.242536);  box bound used in the proof: 0.75645769
+   Gaussian limit value sum_j c_j exp(-(j lambda)^2/2) = 0.76259438

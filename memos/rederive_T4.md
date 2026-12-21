@@ -105,3 +105,50 @@ so Pr(Y >= sqrt2) = (1 - Pr(|Y| < sqrt2))/2 <= 0.12189457 < 1/8.
    constraints 9 max^2 <= Q and 12 max^2 <= Q (weights 1..5, n <= 30) still no vector with open
    probability <= 3/4 (EXACT-FINITE, small box only); (1^8) has open probability 182/256 < 3/4, so
    T4-inclusive is false for max|a_i| = 1/sqrt8.
+ * Second, structurally different certificate (period 8 sqrt2 instead of 4 sqrt2; src/audA4b_freq2.py):
+   mu = lambda/2, degree-22 minorant Q of 1[z > 1/sqrt2], wrap-around event |Y| > 7 sqrt2
+   (2e^-49).  EXACT: Pr(|Y| < sqrt2) >= 0.757068633994 for max|a_i| <= 1/4.  Same Lemma B, same
+   toolkit, different polynomial, threshold point and tail; agrees with S1 to 0.001.
+ * Third check of S1 that uses none of my toolkit (src/audA4b_own3.py: pi in (3.1415, 3.1416),
+   sqrt2 in (1.41421, 1.41422), degree-10 cosine sum, 60-term exponential sum): final >= 0.7561.
+ * Structural remark: any continuous minorant of 1[|y| <= sqrt2] vanishes at +-sqrt2, so this
+   family of methods always proves the OPEN-slab statement; it therefore cannot reach any
+   threshold alpha >= 1/sqrt8 (open-slab probability of (1^8) is 91/128 < 3/4).
+ * Looseness of the box relaxation (NUMERICAL, src/audA4b_probe.py): over two-valued real vectors
+   the true minimum of E P(cos lambda Y) for my P is 0.75852529 at (1^17)/sqrt17; box bound
+   0.75645769; Gaussian limit 0.76259438.  Where the method stops (reasoning + NUMERICAL LP): for
+   alpha > 1/4 the binding loss is the wrap-around bound B2 at 9*lambda (for equal weights
+   |phi(9 lambda)| really is ~0.25 at alpha = 0.27), which removes the degree-9 term, and
+   degree <= 8 minorants reach only 0.741.  So this route extends T4 to about alpha = 0.26, not further.
+ * More EXACT-FINITE falsification: weights 1..3 with n <= 120 (289,082 vectors, 128-bit fields);
+   exact evaluation of randomly chosen integer vectors with entries up to 60 / 200 / 1000
+   (300,002 / 150,010 / 20,047 vectors; seeds 7, 8, 9): minima unchanged (closed 25883/32768 at
+   sixteen equal entries, open 24973/32768 at eighteen equal entries); nothing below 75263587/10^8.
+   NUMERICAL float search, second seed 31337 (4000 evaluations): minimum 0.78988647 at (1/4)^16.
+ * Third proof of the polynomial inequalities for my P, integer-only, no Sturm/Bernstein
+   (src/audA4b_grid.py: exact values on the grid k/2,000,000 plus the Lipschitz bound
+   |P'| <= sum |c_j| j^2): max_[-1,0] P <= -0.0000069701, max_[0,1] P <= 0.9999933426.
+ * End-to-end NUMERICAL test on 3000 integer vectors (1^n, two/three-valued, random with
+   n = 16..26, entries <= 30; exact Pr(cos(lambda Y) > 0) by counting): box bound <= E P <= exact
+   in every case; smallest slack 0.002904 at (1^18).
+ * Near (1^18) the closed-slab probability cannot drop to the open value: to first order a
+   perturbation pushes at most 2/3 of the +-sqrt2 atoms outside (hand computation), giving
+   >= 0.809; consistent with all searches returning 25883/32768 at (1/4)^16 as closed minimum.
+ * EXACT-FINITE, all three-valued coprime vectors with values <= 10, n <= 28 (84,668 feasible):
+   closed minimum again 25883/32768.
+
+### 1.6 Stage 1 outcome
+ PROVED COMPLETELY from the statement, by my own polynomial and my own exact code:
+   max|a_i| <= 1/4  ==>  Pr(|Y| < sqrt2) >= 0.75621087  (second certificate: >= 0.75706863).
+   This implies T4 (constant 75263587/10^8) and T4-inclusive.  No cited theorem.
+ PROVED WITH A LARGER THRESHOLD: max|a_i| <= 1/sqrt15 ==> Pr(|Y| < sqrt2) >= 0.75312708.
+ NOT OBTAINED: anything for alpha >= 0.265 by this route; routes (b), (c) not competitive.
+ STUCK: nowhere on route (a).
+ Worst examples found: closed slab 25883/32768 = 0.78988647 at (1/4)^16 (one-sided tail
+ 6885/65536 = 0.10505676); open slab 24973/32768 = 0.76211548 at (1^18)/sqrt18 (one-sided
+ inclusive tail 7795/65536 = 0.11894226).
+ Slips in this stage: (1) first run of src/audA4b_selftest failed on a wrong reference comparison
+ in the test itself (pi truncated to 49 digits vs my lower bound); fixed and re-run; the failed run
+ is in runs.jsonl with exit code 1.  (2) four smoke tests were first run without the logger and
+ then re-run logged (note field says so).  (3) one stray `sed -n 1,40p src/ext_two_blocks.py >
+ /dev/null` (T2's verifier, not a forbidden file; output discarded, nothing read).

@@ -17,3 +17,4 @@ Note for the record: the constructions worker's range "entries 1..24, length ≤
 05:23Z director wrote `released: true` to HINTS_STATUS.md. From this point every worker may read HINTS.md. Auditors A and B are instructed to write their own derivation from the statement in their task BEFORE opening HINTS.md or any memo.
 Auditor B reports opening HINTS.md lines 11–16 at 05:25Z, after writing its rederivation. Auditors A, C, D report their rederivations were written before opening HINTS.md or memos (self-reported in each audit memo).
 - 2026-12-21 ~07:10Z: analysis worker (Phase 4 round 2, route_gauss3) opened HINTS.md (first 80 lines) after confirming HINTS_STATUS.md released: true.
+- 2026-12-21T17:41Z probability worker (Phase 5 Task 4, route_family): read HINTS.md after HINTS_STATUS.md showed released: true.

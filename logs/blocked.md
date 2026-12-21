@@ -12,3 +12,6 @@
 | 2026-12-21 05:21Z | director (retry, Phase 2 prep) | https://doi.org/10.1002/rsa.70024 -> onlinelibrary.wiley.com | HTTP 403 again | still blocked; not retried further |
 | 2026-12-21 05:21Z | director (retry, Phase 2 prep) | https://doi.org/10.3150/14-BEJ603 -> projecteuclid.org | proxy connect_rejected 403 (host not allowed) | still blocked |
 | 2026-12-21 05:21Z | director (retry, Phase 2 prep) | https://github.com/LawrenceHollom/rademacher-prod | HTTP 403 again | still blocked |
+| 2026-12-21 17:32Z | referee (Phase 5 T0 retry) | https://doi.org/10.1002/rsa.70024 -> onlinelibrary.wiley.com | HTTP 403 (Cloudflare "Just a moment") | journal Conj 6.1 p.21 still not opened by us; one retry only |
+| 2026-12-21 17:32Z | referee (Phase 5 T0 retry) | https://github.com/LawrenceHollom/rademacher-prod | HTTP 403 (repo access not enabled for session) | one retry only; README content rests on external review |
+| 2026-12-21 17:40Z | referee (Phase 5 T0) | https://www.sciencedirect.com/science/article/pii/S0001870822003759 (K2, Adv. Math. 407) | proxy connect_rejected 403 (host not allowed) | K2 constant C<=0.5583 not verified in K2 itself; no workaround |

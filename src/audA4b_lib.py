@@ -318,3 +318,22 @@ def dec(x, nd=12):
     sgn = "-" if n < 0 else ""
     n = abs(n)
     return f"{sgn}{n // 10 ** nd}.{n % 10 ** nd:0{nd}d}"
+
+
+def bern_certify(p, a, b, bound, max_depth=40):
+    """Independent of Sturm: prove p(x) < bound on [a, b] by adaptive Bernstein subdivision
+    (p <= max Bernstein coefficient on each piece).  Returns the number of pieces used;
+    raises if some piece of width (b-a)/2^max_depth is still undecided."""
+    stack = [(F(a), F(b), 0)]
+    pieces = 0
+    while stack:
+        l, r, dpt = stack.pop()
+        if max(bernstein_coeffs(p, l, r)) < bound:
+            pieces += 1
+            continue
+        if dpt >= max_depth:
+            raise AssertionError(("undecided", l, r))
+        m = (l + r) / 2
+        stack.append((l, m, dpt + 1))
+        stack.append((m, r, dpt + 1))
+    return pieces

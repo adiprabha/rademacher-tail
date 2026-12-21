@@ -1,0 +1,12 @@
+EXACT-FINITE: two-valued vectors, values <= 12, length <= 40, coprime, 16*max^2 <= Q, 2Q a perfect square
+candidates scanned 35100, evaluated 176
+lowest open-slab probabilities Pr(|Y| < sqrt2):
+   open 25883/32768 = 0.78988647  closed 0.82321167  (value,mult) = [(1, 2), (6, 16)]
+   open 416585/524288 = 0.79457283  closed 0.80915260  (value,mult) = [(1, 8), (12, 16)]
+   open 214617255/268435456 = 0.79951158  closed 0.82494940  (value,mult) = [(1, 2), (8, 30)]
+   open 214617255/268435456 = 0.79951158  closed 0.83951036  (value,mult) = [(5, 2), (6, 28)]
+   open 214617255/268435456 = 0.79951158  closed 0.81237668  (value,mult) = [(10, 28), (11, 2)]
+   open 210613/262144 = 0.80342484  closed 0.87424088  (value,mult) = [(1, 4), (2, 17)]
+   open 1685229/2097152 = 0.80357981  closed 0.87426424  (value,mult) = [(1, 8), (2, 16)]
+   open 6741935/8388608 = 0.80370128  closed 0.87431991  (value,mult) = [(1, 12), (2, 15)]
+none below 75263587/10^8 = 0.75263587 (asserted)

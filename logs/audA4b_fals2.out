@@ -1,0 +1,24 @@
+EXACT-FINITE: two-valued vectors, values <= 60, length <= 48, coprime, 16*max^2 <= Q, 2Q a perfect square
+candidates scanned 1241928, evaluated 1497
+lowest open-slab probabilities Pr(|Y| < sqrt2):
+   open 25883/32768 = 0.78988647  closed 0.82321167  (value,mult) = [(1, 2), (6, 16)]
+   open 25883/32768 = 0.78988647  closed 0.78988647  (value,mult) = [(1, 2), (35, 16)]
+   open 25883/32768 = 0.78988647  closed 0.78988647  (value,mult) = [(2, 4), (41, 16)]
+   open 25883/32768 = 0.78988647  closed 0.78988647  (value,mult) = [(4, 1), (41, 16)]
+   open 106017041/134217728 = 0.78988851  closed 0.78992105  (value,mult) = [(1, 16), (41, 16)]
+   open 1656667/2097152 = 0.78996038  closed 0.78996038  (value,mult) = [(1, 1), (23, 23)]
+   open 1656667/2097152 = 0.78996038  closed 0.78996038  (value,mult) = [(1, 4), (46, 23)]
+   open 1656667/2097152 = 0.78996038  closed 0.81918538  (value,mult) = [(3, 2), (28, 23)]
+none below 75263587/10^8 = 0.75263587 (asserted)
+EXACT-FINITE: three-valued vectors, values <= 20, length <= 36, coprime, 16*max^2 <= Q, 2Q a perfect square
+candidates scanned 7118580, evaluated 16244
+lowest open-slab probabilities Pr(|Y| < sqrt2):
+   open 25883/32768 = 0.78988647  closed 0.80654907  (value,mult) = [(1, 2), (4, 1), (18, 16)]
+   open 1656667/2097152 = 0.78996038  closed 0.82807994  (value,mult) = [(1, 1), (7, 1), (8, 22)]
+   open 1656667/2097152 = 0.78996038  closed 0.81999397  (value,mult) = [(16, 1), (19, 2), (20, 20)]
+   open 52039/65536 = 0.79405212  closed 0.81071472  (value,mult) = [(1, 4), (2, 1), (12, 16)]
+   open 26666557/33554432 = 0.79472533  closed 0.81378511  (value,mult) = [(1, 4), (14, 1), (16, 22)]
+   open 416925/524288 = 0.79522133  closed 0.81423044  (value,mult) = [(1, 1), (13, 17), (14, 6)]
+   open 834535/1048576 = 0.79587460  closed 0.80693960  (value,mult) = [(1, 9), (3, 1), (18, 16)]
+   open 3338177/4194304 = 0.79588342  closed 0.81231046  (value,mult) = [(15, 5), (16, 15), (17, 3)]
+none below 75263587/10^8 = 0.75263587 (asserted)

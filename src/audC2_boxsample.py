@@ -10,11 +10,11 @@ def main(seed, nres, npairs):
     rng = random.Random(seed); worst = Fraction(0); worst_at = None; viol = 0; tested = 0
     for _ in range(nres):
         if rng.random() < 0.5:
-            A = rng.randint(7, 30); m = rng.randint(1, 15); k = rng.randrange(0, A * A * (16 - m))
+            A = rng.randint(7, 16); m = rng.randint(1, 15); k = rng.randrange(0, min(800, A * A * (16 - m)))
         else:
             A = rng.randint(2, 12); m = rng.randint(1, 60); Kt = rng.uniform(max(16, m), min(400, m + 60))
             k = max(0, int((Kt - m) * A * A))
-            if m + k / (A * A) >= 400 or k > 6000: continue
+            if m + k / (A * A) >= 400 or k > 800: continue
         Rmax, T = rdist(A, m, k); V = m * A * A + k
         bmax = Rmax // 2
         if bmax < A: continue

@@ -1,0 +1,5 @@
+P < 0 on [-1, 0]: proved with 14 Bernstein pieces
+P < 1 on [0, 1]:  proved with 9 Bernstein pieces
+  single-piece Bernstein max on [-1,0] = 0.525440666666
+  single-piece Bernstein max on [0,1] = 1.238751222222
+CERTIFIED (exact rationals, no Sturm): P <= 1[z>0] on [-1,1] with strict margins

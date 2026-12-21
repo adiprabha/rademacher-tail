@@ -1,0 +1,10 @@
+j=1 use lo = 5.3528555830e-01
+j=2 use lo = 7.3844085773e-02
+j=3 use hi = 3.8826192805e-03
+j=4 use hi = 5.1760642272e-05
+j=5 use lo = 1.3715473964e-12
+j=6 use lo = -2.7349726389e-08
+j=7 use hi = 1.0372904418e-05
+j=8 use hi = 1.1456434752e-03
+j=9 use lo = -3.6846845698e-02
+crude certificate: sum >= 0.75645104, tail <= 0.00024682, final >= 0.75620422 > 0.7561 (comparison exact; floats only printed)

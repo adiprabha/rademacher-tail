@@ -1,0 +1,6 @@
+EXACT evaluation, random choice: seed 9, 20047 vectors, n in 16..30, entries 1..1000
+min closed Pr(|Y| <= sqrt2) = 25883/32768 = 0.78988647 at [797, 797, 797, 797, 797, 797, 797, 797, 797, 797, 797, 797, 797, 797, 797, 797]
+min open   Pr(|Y| <  sqrt2) = 25883/32768 = 0.78988647 at [797, 797, 797, 797, 797, 797, 797, 797, 797, 797, 797, 797, 797, 797, 797, 797]
+no vector below 75263587/10^8 (asserted for every evaluated vector)
+  local-search end values, target closed: [(0.79, 2), (0.8, 3), (0.809, 1), (0.811, 7), (0.812, 4), (0.813, 8)]
+  local-search end values, target open: [(0.79, 3), (0.806, 1), (0.809, 2), (0.81, 2), (0.811, 10), (0.812, 5)]

@@ -18,7 +18,10 @@ import sys
 from fractions import Fraction as F
 from math import isqrt
 
+import os
+
 B = 64
+KSQ = int(os.environ.get('A4B_KSQ', '16'))   # constraint KSQ*max^2 <= Q (default 16: a_max <= 1/4)
 MASK1 = (1 << B) - 1
 
 
@@ -53,13 +56,13 @@ def exact(WMAX, NMAX, WMIN=1):
         if n > 0:
             mx0 = max(mult)                  # weights are added in decreasing order
             # even filling every remaining slot with weight w cannot reach Q >= 16 max^2
-            if Q + (NMAX - n) * w * w < 16 * mx0 * mx0:
+            if Q + (NMAX - n) * w * w < KSQ * mx0 * mx0:
                 return
         if w == WMIN - 1:
             if n == 0:
                 return
             mx = max(k for k in mult)        # largest weight with positive multiplicity
-            if 16 * mx * mx > Q:
+            if KSQ * mx * mx > Q:
                 return
             nvec += 1
             c, o = counts(poly, W, Q, n)
@@ -85,7 +88,7 @@ def exact(WMAX, NMAX, WMIN=1):
 
     # only primitive-ish duplicates are harmless; enumerate everything
     rec(WMAX, 1, 0, 0, 0, {})
-    print(f"EXACT-FINITE: weights in {WMIN}..{WMAX}, length <= {NMAX}, 16*max^2 <= sum of squares")
+    print(f"EXACT-FINITE: weights in {WMIN}..{WMAX}, length <= {NMAX}, {KSQ}*max^2 <= sum of squares")
     print(f"vectors examined: {nvec}")
     for name, b in (("closed Pr(|Y| <= sqrt2)", best_c), ("open   Pr(|Y| <  sqrt2)", best_o)):
         p, mult = b
@@ -97,7 +100,12 @@ def exact(WMAX, NMAX, WMIN=1):
     print("lowest open probabilities (< 0.78):")
     for po, pc, mult in low_o[:12]:
         print(f"   open {float(po):.8f}  closed {float(pc):.8f}  {dict(sorted(mult.items()))}")
-    assert not below_c and not below_o
+    below34 = [x for x in below_o if x[0] <= F(3, 4)]
+    print(f"vectors with open prob <= 3/4: {len(below34)}")
+    if KSQ == 16:
+        assert not below_c and not below_o
+    else:
+        assert not below34
 
 
 def real(seed, evals):

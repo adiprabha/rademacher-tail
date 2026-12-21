@@ -1,0 +1,2 @@
+exact toolkit self-tests: all passed
+NUMERICAL Lemma-B stress: seed 11, 249148 (vector,t) checks, violations 0, min slack lower -2.220e-16, upper 2.675e-09

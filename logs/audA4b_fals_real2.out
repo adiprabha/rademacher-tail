@@ -1,0 +1,6 @@
+NUMERICAL (floats): seed 31337, 4000 evaluations, n in 16..19, max|a_i| <= 1/4
+min closed fraction Pr(|Y| <= sqrt2) found: 0.78988647 (open 0.78988647)
+  vector: [0.25 0.25 0.25 0.25 0.25 0.25 0.25 0.25 0.25 0.25 0.25 0.25 0.25 0.25 0.25 0.25]
+min open fraction Pr(|Y| < sqrt2 - 1e-9) found: 0.78988647 (closed 0.78988647)
+  vector: [0.25 0.25 0.25 0.25 0.25 0.25 0.25 0.25 0.25 0.25 0.25 0.25 0.25 0.25 0.25 0.25]
+characteristic-function box checks: 882, violations: 0

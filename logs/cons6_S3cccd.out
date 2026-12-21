@@ -1,0 +1,17 @@
+[S3cccd] evaluated=332692 counterexamples=0 equalities=125015 (central>0: 0, central=0: 125015, h<0: 0) eq-with-all-bigs>h=63604 max k at equality=0
+  eq type (central, bigs>h, t2>0, t3>0, t4>0) = ('zero', False, False, False, False) : 61411
+  eq type (central, bigs>h, t2>0, t3>0, t4>0) = ('zero', True, False, False, False) : 63604
+  near-miss 7/64 0.109375 (2, 2, 2, 2, 2, 1)
+  near-miss 7/64 0.109375 (3, 3, 2, 2, 2, 3)
+  near-miss 7/64 0.109375 (26, 21, 2, 2, 2, 5)
+  near-miss 7/64 0.109375 (18, 17, 2, 2, 2, 5)
+  near-miss 7/64 0.109375 (48, 36, 2, 2, 2, 5)
+  near-miss 7/64 0.109375 (19, 9, 2, 2, 2, 5)
+  near-miss 7/64 0.109375 (19, 18, 2, 2, 2, 5)
+  near-miss 7/64 0.109375 (30, 18, 2, 2, 2, 5)
+  non-eq cases with h>0 and t2+t3+t4>0: 24362; best of them:
+  comp-near-miss 7/64 0.109375 (2, 2, 2, 2, 2, 1) tails (5, 1, 1, 0) central 6
+  comp-near-miss 7/64 0.109375 (3, 3, 2, 2, 2, 3) tails (5, 1, 1, 0) central 6
+  comp-near-miss 7/64 0.109375 (3, 3, 3, 3, 3, 1) tails (5, 1, 1, 0) central 6
+  comp-near-miss 7/64 0.109375 (3, 3, 3, 3, 3, 2) tails (5, 1, 1, 0) central 6
+  comp-near-miss 7/64 0.109375 (4, 4, 3, 3, 3, 4) tails (5, 1, 1, 0) central 6

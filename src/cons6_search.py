@@ -8,6 +8,7 @@ Usage (from repo root, via runlog):
     python3 -m src.cons6_search S3j J AMAX DB AEQ CMAX KMAX
     python3 -m src.cons6_search S3ccd AMAX DB AEQ CMAX KMAX
     python3 -m src.cons6_search S3cccd AMAX DB AEQ CMAX
+    python3 -m src.cons6_search GEN JMAX AMAX DB AEQ CMAX KMAX
 
 Evaluator: residual R (integer weights, m entries) has law given by subset counts
 (src.poly.subset_counts).  T = sqrt(2) N with N^2 = a^2+b^2+sum R_i^2; 2N^2 is never
@@ -208,6 +209,14 @@ def main():
         res = (([c, c, d] + [1] * k, (c, d, k), [c, d]) for c in range(2, cmax + 1)
                for d in range(2, cmax + 1) if d != c for k in range(kmax + 1))
         scan("S3ccd", res, amax, db, aeq, None)
+    elif mode == "GEN":
+        # all residuals: multiset of J weights from 2..CMAX (J = 1..JMAX) plus 1^k
+        from itertools import combinations_with_replacement as cwr
+        jmax, amax, db, aeq, cmax, kmax = map(int, sys.argv[2:8])
+        res = ((list(big) + [1] * k, big + (k,), list(big))
+               for j in range(1, jmax + 1)
+               for big in cwr(range(cmax, 1, -1), j) for k in range(kmax + 1))
+        scan("GEN", res, amax, db, aeq, None)
     elif mode == "S3cccd":
         amax, db, aeq, cmax = map(int, sys.argv[2:6])
         res = (([c, c, c, d], (c, d, 0), [c, d]) for c in range(2, cmax + 1)

@@ -6,7 +6,7 @@
 - If a fetch is blocked, log it in logs/blocked.md and move on; do not try workarounds.
 - Every run: log command, seed, ranges, environment, wall time, output hash to logs/runs.jsonl. Uncovered regions go in logs/uncovered.md.
 - Budget: this session may use at most 12 subagent calls. Stop and write RESTART.md when 9 are used or when the phase's deliverables are done, whichever first. RESTART.md is one page: strongest precise claim, status, open hypotheses, counterevidence, next falsification test, exact command to resume.
-- Models: all subagents run on Opus. Escalate to Fable only for a single clearly specified step that two independent Opus passes have failed on; log each escalation in logs/escalations.md with the reason. At startup print which model each subagent definition resolves to.
+- Models: auditors and referees run on Fable. All other subagents (workers: analysis, duality, probability, geometry, constructions) run on Opus; escalate a worker step to Fable only for a single clearly specified step that two independent Opus passes have failed on. Log each escalation and each policy change in logs/escalations.md with the reason. At startup print which model each subagent definition resolves to.
 - Blindness: workers must not read HINTS.md until the director writes `released: true` to HINTS_STATUS.md. Record in logs/hints_seen.md who saw hints and when.
 - Reply style: short, deliverable first. No recaps.
 

@@ -1,7 +1,7 @@
 ---
 name: auditor
 description: Independent reviewer of lemmas and code written by other roles; rederives before reading.
-model: opus
+model: fable
 tools: Read, Write, Edit, Bash, Grep, Glob, WebFetch
 omitClaudeMd: false
 ---

@@ -83,6 +83,7 @@ Further exact enumeration: k=144..220 (115,667,034 instances, 0 failures; runs.j
 (6,438,945 and 15,147,950 instances, 0 failures). Cert at eps0 = 1/14, 1/16, 1/17 FAILS (2164/702/294 cells), so my
 constants give K0 = 400 (passes at 1/20, 1/25). Small-sig lemma R10(b) rechecked with the sharper bound
 max_m (m+b)^3/m^2 = (6+b)^3/36 (valid for m >= 2b): it would hold down to k >= 196, so the cell part is the bottleneck.
-NOT completed blind: k in [221, 399] except k = 300, 399 (finite enumeration is O(k^4); ~70 CPU-min more would close it).
+Also k=221..260 (133,619,987 instances, 0 failures; runs.jsonl 19:50).
+NOT completed blind: k in [261, 399] except k = 300, 399 (finite enumeration is O(k^4); ~70 CPU-min more would close it).
 Equality characterisation: complete (R1+R3).
-Stage 1 ended: (timestamp below)
+Stage 1 ended: Mon Dec 21 20:00:15 UTC 2026 (memos/external_proof_3weights.md not opened before this line).

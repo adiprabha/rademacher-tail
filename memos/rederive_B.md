@@ -60,3 +60,6 @@ Strict: majorant is tight only at L in {0, sigma}; such laws have E L^2 <= sigma
 ## Falsification
 `sanity`: 1957 random integer vectors with lattice-unimodal residual, max strict fraction exactly 1/8 (8,7,[1]).
 Earlier independent run `ones12b 90` (exact laws, all boxes, no Dk shortcut): 1058 configs, worst T = 15/32.
+
+## Stage 1 end: Mon Dec 21 20:00:09 UTC 2026
+Blind work complete for every part listed above; finite run (launched 19:48 UTC from blind code) still running.

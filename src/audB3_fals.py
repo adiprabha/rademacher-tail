@@ -92,7 +92,17 @@ def main():
     out = {"tested": 0, "n3": 0, "v10": 0, "max": (Fraction(0), None, 0, False),
            "cex": [], "eq": []}
     mode = sys.argv[1]
-    if mode == "exh":
+    if mode == "rand":
+        import random
+        rnd = random.Random(int(sys.argv[2]))
+        for _ in range(int(sys.argv[3])):
+            L = rnd.randint(5, 14)
+            top = rnd.choice([10, 30, 100])
+            w = sorted((rnd.randint(1, top) for _ in range(L)), reverse=True)
+            if rnd.random() < 0.5:
+                w = sorted(w[:2] + [rnd.randint(1, 3) for _ in range(rnd.randint(0, 60))] + w[2:], reverse=True)
+            check(w, out)
+    elif mode == "exh":
         exhaustive(int(sys.argv[2]), int(sys.argv[3]), out)
     else:
         structured(out)
@@ -100,6 +110,9 @@ def main():
     print("max Pr", out["max"])
     print("counterexamples", len(out["cex"]), out["cex"][:20])
     eq = sorted(set(out["eq"]))
+    print("eq with v>=10:", sum(1 for e in eq if e[2]), "eq with n>=3:", sum(1 for e in eq if e[1] >= 3),
+          "eq with n>=3 and h-mass zero-or-not breakdown skipped")
+    print("eq with v>=10 list:", [e for e in eq if e[2]][:50])
     print("equality cases (Pr == 1/8) under hypothesis:", len(eq))
     for e in eq[:200]:
         print("  EQ", e)

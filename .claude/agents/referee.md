@@ -1,7 +1,7 @@
 ---
 name: referee
 description: Literature search and independent checker for the target in TARGET.md.
-model: opus
+model: fable
 tools: Read, Write, Edit, Bash, Grep, Glob, WebFetch
 ---
 

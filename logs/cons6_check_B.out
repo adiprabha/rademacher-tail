@@ -1,0 +1,10 @@
+[S2] eq lines=867138 criterion(h>0 and h<dist(0,suppR)) failures=0 d0 classes={'d0=1': 188286, 'd0>=2': 678852}
+[S2] sample re-verified =1/8: poly(full vector) 300, enum(full, n<=16) 100
+[S2] max k (ones) among d0>=2 equalities, by largest residual weight c: [(4, 0), (5, 1), (6, 2), (7, 3), (8, 4), (9, 5), (10, 6), (11, 7), (12, 8), (13, 9), (14, 10), (15, 11), (16, 12), (17, 13), (18, 14), (19, 15), (20, 16), (21, 17), (22, 18), (23, 19), (24, 20), (25, 20)]
+[S2] max k among d0=1 (parity) equalities: 40
+[S2] near-miss lines re-verified by poly(full vector): 13
+[S3ccd] eq lines=1013947 criterion(h>0 and h<dist(0,suppR)) failures=0 d0 classes={'d0=1': 188785, 'd0>=2': 825162}
+[S3ccd] sample re-verified =1/8: poly(full vector) 300, enum(full, n<=16) 100
+[S3ccd] max k (ones) among d0>=2 equalities, by largest residual weight c: [(3, 0), (4, 1), (5, 2), (6, 3), (7, 4), (8, 5), (9, 6), (10, 7), (11, 8), (12, 9), (13, 10), (14, 11), (15, 11), (16, 12), (17, 13), (18, 13), (19, 14), (20, 15), (21, 15), (22, 16), (23, 17), (24, 17), (25, 18)]
+[S3ccd] max k among d0=1 (parity) equalities: 40
+[S3ccd] near-miss lines re-verified by poly(full vector): 13

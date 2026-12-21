@@ -67,4 +67,4 @@ Status as of Phase 0 (2026-12-21). Nothing below is evidence for or against the 
 
 ## auditor X blind rederivation of (A) (memos/rederive_A.md), 2026-12-21
 - Blind coverage: k<=143 exact enumeration (src/rdA_fin.py), k>=400 cell certificate + lemmas (src/rdA_cert.py, eps0=1/20).
-- NOT covered blind: 221 <= k <= 399 except k=300,399 (exact enumeration done k<=220). Stage 2 relies on the external argument there.
+- NOT covered blind: 261 <= k <= 399 except k=300,399 (exact enumeration done k<=260). Stage 2 relies on the external argument there.

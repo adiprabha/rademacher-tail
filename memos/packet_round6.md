@@ -53,7 +53,7 @@ Region: N ≥ 4 unless stated, σ₃ := a₁ + a₂ + a₃ ≥ √2, u := σ₃ 
 
 ---
 
-# Part 3 (added 23:19Z): statements for reviewer EC (cone lemmas of the second pass). Statements only.
+# Part 3 (added 23:18Z): statements for reviewer EC (cone lemmas of the second pass). Statements only.
 
 Notation. For x ∈ R^N and a sign vector ε: φ_ε(x) = x·ε − √2‖x‖; S(x) = {ε : φ_ε(x) > 0} (the tail set); an *equality vector* has |S(x)| = 2^(N−3). For a set P of sign vectors, D_P = {x : φ_ε(x) > 0 for all ε ∈ P}. For a pair p ≠ q: F_pq = {ε : ε_p = ε_q = +}; for x with x_p, x_q ≥ 0: h_pq = √2‖x‖ − x_p − x_q, Z_pq = Σ_{i∉{p,q}} x_iε_i, c₀^pq(x) = Pr(|Z_pq| ≤ h_pq). (For a sorted nonnegative vector, c₀ = c₀^12.) Known and usable: C-FINAL (|S(x)| ≤ 2^(N−3) for every x); the identity C-0013; statements O1, O2 of Part 2.
 

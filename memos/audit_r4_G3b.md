@@ -2,14 +2,14 @@
 
 Auditor: R4-G3b (independent reviewer; did not read any other memos/audit_r4_* file, any src/r4G* file not mine, or HINTS.md).
 Object: memos/external_round4.md §6 (doc lines 415-552), src/ext_round4/conditional.py, conditional_extension.py, interface in zero.cpp.
-Status labels as in CLAUDE.md. Written incrementally; sections 1-2 were filled last (21:30Z).
+Status labels as in CLAUDE.md. Written incrementally; sections 1-2 were filled last (21:26-21:32Z).
 
 Timeline (date -u, 2026-12-21): start 20:33Z; packet §0+G3 read 20:36Z; Stage 1 proofs (section 3) written 20:37-20:39Z before opening the document or the scripts;
-blind attack code frozen 20:56Z (sha256 dd65748f…, src/r4G3b_blind.py), its logged run ended 20:58Z; Stage 2 reading started 20:57Z (see deviations); Stage 3 21:00-21:24Z; memo closed 21:35Z.
+blind attack code frozen 20:56Z (sha256 dd65748f…, src/r4G3b_blind.py), its logged run ended 20:58Z; Stage 2 reading started 20:57Z (see deviations); Stage 3 21:00-21:30Z; memo closed 21:33Z.
 
-Sources read (no network): memos/packet_round4.md §0 and §G3 (sha256 bdbca7fa… at reading time; line 159 was reworded by the director at 21:13Z, see section 2 note P1);
+Sources read (no network): memos/packet_round4.md §0 and §G3 (sha256 bdbca7fa… at reading time; line 159 was reworded by the director at 21:13-21:15Z, see section 2 note P1);
 memos/external_round4.md (sha256 d9c7b6da…bcf6b9) lines 1-90, 120-149, 150-156, 415-552; src/ext_round4/conditional.py (94131abf…) and conditional_extension.py (3703c8f0…) in full, coefficient tables as data;
-src/ext_round4/zero.cpp (fd4f3f05…) lines 1-49 and 150-226 only. Dated 21 December 2026 (document header). No URL fetched.
+src/ext_round4/zero.cpp (fd4f3f05…) lines 1-55 and 150-226 only. Dated 21 December 2026 (document header). No URL fetched.
 
 ## 1. Verdict
 
@@ -27,10 +27,13 @@ src/ext_round4/zero.cpp (fd4f3f05…) lines 1-49 and 150-226 only. Dated 21 Dece
 - Worst examples: (1) 13 equal steps at t = 15·151/200: t u = 3.14099, phi = -0.999998 (the generic exponent of §6.1 gives nothing; this is why §6.2 needs D-slices; the slice Taylor bound is exact there);
   (2) u = (3/10 ×11, 1/10): equality in the low-frequency lower bound at every low frequency (margin to the script's rounded value 9.5e-12 at j = 7);
   (3) 25 steps of 1/5 on the §6.1 leaf s in [167/160, 23/20], r in [1/2, 3/4] (c = 1/5): 1e-9 Σ C_j phi(jω) = 0.998528869 against the per-leaf bound 0.998530353 (gap 1.5e-6): the enclosures are essentially attained;
-  (4) thinnest certified margin 1 - 0.999996059 = 3.9e-6 (§6.1), 4.7e-6 (§6.2); total rounding of the scripts is below 7e-8 per term (run B).
+  (4) §6.1 at c = 3/10, t = 15ω = 10.5: 12 equal steps give phi = 0.929214 against the script's hi = 0.929353, 13 equal steps give -0.708113 against lo = -0.710272 (enclosure attained to 0.02 % / 0.3 %);
+  (5) thinnest certified margin 1 - 0.999996059 = 3.9e-6 (§6.1), 4.7e-6 (§6.2); the scripts' outward rounding of the §6.1 and §6.2-row-1 enclosures loses at most 7e-8 per frequency (run B).
 - Falsification tests run: blind enclosure attack (0 violations / 79 296 rigorous comparisons), configuration-vs-script-table truth test (0 / 2360 configurations, 1270 of 1271 rows hit), 4000 exact end-to-end vectors (0 violations),
   adversarial 3-scale search on all 233 leaves (0 violations), mutation test of the scripts' Bernstein verifier (0 false acceptances / 679).
-- Next step: reconcile with G3a; the box semantics of zero.cpp (G1) is the only external input of the interface item. A cheap further falsification test: instrument a COPY of zero.cpp to print max 10000c²/(1156 v_l W) and v-range over the 3087 accepted boxes.
+- Interface, measured on an instrumented COPY of zero.cpp (statistics-only recorder, counters unchanged): 3087 accepted boxes, a.v.l >= 112 (v >= 7/16), a.v.u <= 896, exact max of c²/(W a.v.l) = 15625/135168 = 0.115597 <= 1156/10000;
+  in no accepted box does any step upper bound (a.r[i].u, P.cap) exceed c; 1930 of the 3087 boxes allow c_* > 3/10, so G3.2 is genuinely needed; peeled-step counts m = 0: 223, m = 1: 1876, m = 6: 1, m = 7: 6, m = 8: 981.
+- Next step: reconcile with G3a; the box semantics of zero.cpp (G1) is the only external input of the interface item. Next falsification test: replace src/r4G3b_iv.py by an independent interval library (none installed here) and rerun r4G3b_code / r4G3b_rows.
 
 ## 2. Per-item table
 
@@ -128,7 +131,7 @@ U bounds (my version): for J={i: t u_i>pi/2} subset of I, q=|J|: sum_J u_i<=min(
 Guess for "sharpened low-frequency upper bound": log cos y<=-y^2/2-y^4/12 on [0,pi/2) and sum_I u_i^4>=D^4/k^3 (power mean): phi(t)<=exp(-t^2/2-t^4 D^4/(12k^3)), decreasing in D (use D>=S). To be compared in Stage 2.
 
 ### Blind numerical attack (code frozen 20:56Z, run ended 20:58Z; logs/r4G3b_blind.out)
-Exact constants: all nine true (63/20 < 3pi/2; 63/20 > pi; 44 < 441/pi² < 45; 15·(151/200)·(347/1000) = 157191/40000 < 3pi/2; 51 < 1/delta² < 52; 4ω < pi for both ω; 8c < sqrt8 - 35/1000 < ... and 9c > 3 - 35/1000 at c = 347/1000).
+Exact constants: all nine true (63/20 < 3pi/2; 63/20 > pi; 44 < 441/pi² < 45; 15·(151/200)·(347/1000) = 157191/40000 < 3pi/2; 51 < 1/delta² < 52; 4ω < pi for both ω; 8c < sqrt8 - 35/1000 and 9c > 3 - 35/1000 at c = 347/1000).
 1110 admissible configurations (equal steps n = 9..5000; n big + dust; steps at the cap incl. the equality case 0.3×11 + 0.1; near pi/t, pi/2t ± 0.1 %, 3pi/2t for every j and both ω; steps just above/below delta; 300 random), rigorous phi (2^-96 grid intervals):
 (d) 42 516 comparisons, (e) 36 780 comparisons + 36 780 sign checks, (h) 590 slice rows with 3922 Taylor upper / 3904 Taylor lower checks: **0 violations**. Smallest margins are at interval-width level (equality cases: (d) lower bound at the cap configuration, Taylor bounds at V = 0).
 
@@ -139,7 +142,7 @@ Same argument as mine in (a)-(g) and in the structure of (h). Differences:
 - (c): the document states "Use c = 3/10 for the line" (line 435) — resolves my blind warning. It also lifts c to >= 1/5 and rounds to 1/1000 (harmless: larger class).
 - (e): "Including k = 45 is harmless" — agreed (superset of admissible k).
 - (g): pi from 4(atan 1/2 + atan 1/3) with consecutive partial sums 24/25 (alternating, decreasing terms: brackets pi); cos partial sums of degree 22 and 6 (lower) and 24 (upper) — valid for the arguments used (<= 3.02, where terms decrease from the x²/2 term on);
-  e^{-x} <= 1/Σ_{n<40} x'^n/n! with x' = floor(min(x,25)) <= x. Returning 1 for x <= 0 is valid only because every exponent passed is a lower bound of a quantity that is >= 0 for the true configuration (Σ dist² >= 0, t²/2, (2pi/ω - t)²/2) — checked call by call.
+  e^{-x} <= 1/Σ_{n<40} x'^n/n! with x' = min(x,25) rounded down to the 1e-9 grid, x' <= x. Returning 1 for x <= 0 is valid only because every exponent passed is a lower bound of a quantity that is >= 0 for the true configuration (Σ dist² >= 0, t²/2, (2pi/ω - t)²/2) — checked call by call.
 - (h) U bounds: the document uses, for q < k, Σ_J u_i <= sqrt(q(1-delta²)) (Cauchy-Schwarz; at least one step of I, of square > delta², is omitted) and for q = k <= 16 in the first row D <= sqrt k - 35/1000; U = min(qc, max(sqrt q - 35/1000, sqrt(q(1-delta²)))) is then valid in the first row for EVERY (k, q <= k):
   q < k: second term; q = k <= 16: first term (row hypothesis; q = 0 trivial); q > 16: sqrt q. Rederived; VERIFIED-AFTER-READING. (My blind bound T - (k-q)·m_0 is also valid but not what is used.)
 - (h) sharpened low-frequency bound: the document's is phi(t) <= cos(tS/k)^k exp(-t²(1-S²/k)/2): Taylor upper estimate with g'' <= -1 on [0, pi/2) (all arguments t u_i <= tc < pi/2, single lobe automatically), then d/dD[k log cos(tD/k) - t²(1-D²/k)/2] = t(x - tan x) <= 0, x = tD/k in [0, pi/2): maximum at D = S. Rederived; VERIFIED-AFTER-READING (my blind guess, a quartic refinement, is not what is used).
@@ -162,6 +165,8 @@ Given the box semantics (v in [a.v.l, a.v.u]/W is the variance of the whole resi
  (for the reflected boxes of doc §3.2 as well: the reflected object satisfies 1+2b = v+(d-1)²/2, i.e. is a genuine ordered vector with the same b, v and residual; and G3 also applies to the unreflected vector directly).
  Union: {c_* <= 17/50, s >= sqrt(2/7)} = {c_* <= 3/10, s >= sqrt(2/7)} ∪ {3/10 < c_* <= 17/50, s >= sqrt(2/7)} ⊂ G3.1-domain ∪ G3.2-domain since sqrt(2/7) >= 7/20 >= 3/10 and 17/50 <= 347/1000. PROVED.
  Integer safety of the test: c <= 256, a.v.l < 2560: 10000·c² <= 6.6e8 and 1156·2560·256 < 7.6e8, no overflow.
+ Why c bounds EVERY residual step of the box (from the lines read): `bounds` sets cap = min(cap, r.u) over all peeled ranges and P.cap <= cap; `cover` only pushes new peeled ranges inside [t, P.cap] and orders them (r[i].u <= r[i-1].u);
+ hence r[i].u <= r[0].u = c for all i and the unpeeled cap P.cap <= c (m >= 1), or c = P.cap (m = 0). Confirmed on all 3087 accepted boxes by run r4G3b_zero (0 boxes with a step bound above c).
 
 (iii) sigma² = Σ_{i>=3} a_i² <= n a_3² + h² v gives 1 <= n c_*² + v s², i.e. v >= (1 - n c_*²)/s². With n <= 2, c_* <= 347/1000, 0 < s < 7/20: v > (1 - 2·120409/10^6)/(49/400) = 6.1974… > 6. Correct.
  Not needed: §3 calls the certificate only at v <= 7/2 (then s >= sqrt(2/7)); the remark (doc lines 486-490, 552) only explains why the domain s >= 7/20 is "the slice needed".
@@ -213,10 +218,12 @@ P - j >= 0 on each of the 5 intervals for all 233 polynomials by my own exact Be
 | 21:07:20 | r4G3b_code all 20261221 300 | first Stage 3 run (phi(0) not yet special-cased; 10 slice offsets) | A,B,C,E OK, 0 violations | 123 | b2077bece7c8 (output overwritten by the next run; hash only) |
 | 21:11:05 | r4G3b_code all 20261221 300 | A trees/tiling; B rounding directions; C own Bernstein + §6.1 values; E 2360 configurations vs script tables | all OK; 1270/1271 rows hit; 0 violations | 183 | 36840cc62c48 (logs/r4G3b_code.out) |
 | 21:14:50 | r4G3b_e2e 20261221 4000 | exact four-tail sum vs certificate vs script bound | 4000 vectors (all n = 0; 2550 §6.1, 1450 §6.2, 947 on the line, 189 leaves): max tail 0.884766, max certificate 0.999433, 0 violations | 160 | cc54a11d662e (logs/r4G3b_e2e.out) |
-| 21:15:52 | r4G3b_power 20261221 60 | sensitivity of the truth test (§6.1, c = 3/10) | control 0; mutants: parity swap 25, low bound with one factor fewer 3110, upper bound ×(1-1e-6) 4 caught; "drop k = 0" 0 and "k >= floor(1/c²)" 0 NOT caught (see section 6) | 20 | 75846249fb8a (logs/r4G3b_power.out) |
+| 21:15:52 | r4G3b_power 20261221 60 | sensitivity of the truth test (§6.1, c = 3/10) | as next row, without the per-frequency table | 20 | 75846249fb8a (overwritten by the next run; hash only) |
+| 21:28:08 | r4G3b_power 20261221 60 | same + per-frequency tightness table | control 0; mutants: parity swap 25, low bound with one factor fewer 3110, upper bound ×(1-1e-6) 4 caught; "drop k = 0" 0 and "k >= floor(1/c²)" 0 NOT caught (see section 6); ratio (extreme phi found)/(script bound): 0.01-0.03 at j = 8, 9; 0.17-0.58 at j = 10, 11; 0.74-1.000 at j = 12..15 | 20 | 828f6130ef20 (logs/r4G3b_power.out) |
 | 21:16:52 | r4G3b_mut | scripts' verify() on non-majorants | 233 lowered polynomials + 446 wrong-box pairs: 0 accepted | 12 | 00f641028b19 (logs/r4G3b_mut.out) |
 | 21:19:43 | r4G3b_rows | §6.2 table vs text formulas | 18 990 cells consistent | 92 | ce41c46d01be (overwritten by the next run; hash only) |
 | 21:22:03 | r4G3b_rows | same + independent §6.2 certificate values | 0 cells outside; 0 unsafe Taylor uses; coverage exact; 120 regions max 0.999995251 | 100 | fe62a218258d (logs/r4G3b_rows.out) |
+| 21:30:10 | r4G3b_zero <scratch> | instrumented COPY of zero.cpp (one statistics call at line 190; original file untouched, sha256 fd4f3f05… before and after) | counters identical to the shipped run (conditional 3087); interface checks 5/5 true; max c_*² bound 15625/135168; no step bound above c | 9 | 112bf72a9d98 (logs/r4G3b_zero.out) |
 | 21:23:47 | r4G3b_adv 20261221 60000 | NUMERICAL (float) search, 60 000 three-scale configurations per leaf, best confirmed rigorously | 0 above any per-leaf bound; closest 1.5e-6 (§6.1), 4.7e-4 (§6.2) | 44 | a0737daf11c3 (logs/r4G3b_adv.out) |
 
 Unlogged trial invocations (not evidence): two aborted performance trials of r4G3b_blind (killed after 10 and 5 min, before any comparison output), two profiling runs, r4G3b_iv self-tests, single-part trials `r4G3b_code A`, `B`, `C` (same results as the logged run), `r4G3b_e2e 7 150` (0 violations).
@@ -226,14 +233,15 @@ Environment: Python 3.13.18, Linux 6.18.44, 4 cpus, no mpmath/gmpy2 (own rationa
 
 - Sections 2-5 and 7 of the document, one.py, two.py, global_bound.py, and zero.cpp outside lines 1-55 and 150-226. In particular the box semantics used in (ii) (that `a.r[0].u` / `P.cap` bound the LARGEST residual step and `a.v` the total residual variance, and the d-reflection of doc §3.2) is G1's.
 - Reduction (9) (H1) and Theorem 3 (H2): not used by §6, not examined.
-- The power of the numerical truth test against a wrongly restricted k-range in the §6.1 high-frequency enclosure is low: at c = 3/10 the proven bound exceeds every |phi| I could construct by a factor >= 30 at those frequencies (mutants "drop k = 0" — provably equivalent, since k = 2 beats k = 0 exactly when tc > pi/2 — and "k >= floor(1/c²)" were not caught). The k-range is therefore certified by proof and code reading (item 10), not by experiment.
-- No formal proof-assistant check; my interval module is itself unaudited (its use is cross-validated only by agreement with the scripts' independent enclosures to 1e-8 and by the exact equality cases).
+- The numerical truth test cannot detect a wrongly restricted k-range in the §6.1 high-frequency enclosure: mutant "drop k = 0" is provably equivalent (k = 2 beats k = 0 exactly when tc > pi/2), and mutant "k >= floor(1/c²) = 11" changes only hi at j = 8, 9
+  (maximiser k = 10), where the configurations I found reach only 2-3 % of the bound. (At j = 12..15 the enclosure is attained to within 26 %..0.02 %, so sign, parity and exponent errors there are detected.) The k-range is certified by proof and code reading (item 10), not by experiment.
+- No formal proof-assistant check; my interval module is itself unaudited (its use is cross-validated only by agreement with the scripts' independent enclosures to 7e-8 and by the exact equality cases).
 - 1 of the 1271 §6.2 rows was not hit by an explicit configuration in run E (all rows are covered by the formula-level comparison of run rows).
 - Floating point appears only in configuration GENERATORS and in run adv's search (labelled NUMERICAL); every reported comparison is exact or by rigorous intervals.
 
 Protocol deviations: (1) Stage 2 reading began at 20:57Z, about one minute before the blind numerical run finished (code frozen and hashed at 20:56Z; blind proofs written 20:37-20:39Z). (2) Beyond the assigned line ranges I read doc lines 120-149 (§3.2 parameter coverage) and zero.cpp lines 1-55, 150-175 to interpret `c`, `a.v`, `P.cap`;
-a keyword grep also displayed truncated doc lines 30, 45, 203, 413, 587, 748-749. (3) At 21:24Z `git log -- memos/packet_round4.md` showed me a commit subject stating that the G3a audit had returned "no disputed step"; all my checks and the verdict were complete before that (last run 21:23:47Z), and I did not open any G3a file.
-(4) Trial runs listed above were not logged through src.runlog. (5) Two output files were overwritten by reruns of the same module (hashes of both runs are in runs.jsonl).
+a keyword grep also displayed truncated doc lines 30, 45, 203, 413, 587, 748-749. (3) At 21:24Z `git log -- memos/packet_round4.md` showed me a commit subject stating that the G3a audit had returned "no disputed step"; all my Stage 1-3 checks behind the verdict were complete before that (run r4G3b_adv ended 21:23:47Z; only the tightness table of r4G3b_power and the interface statistics run r4G3b_zero came later), and I did not open any G3a file.
+(4) Trial runs listed above were not logged through src.runlog. (5) Three output files (first runs of r4G3b_code, r4G3b_rows, r4G3b_power) were overwritten by reruns of the same module (hashes of all runs are in runs.jsonl).
 
 ## 7. Draft claims.jsonl records (for the director; I did not edit claims/claims.jsonl)
 

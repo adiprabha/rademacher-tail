@@ -1,0 +1,22 @@
+R4-G3b harness sensitivity; seed 20261221 configurations with c_* <= 3/10: 806 ; enclosure at c = 3/10, omega = 7/10
+  control                              violations      0  first: None
+  M1_drop_k0                           violations      0  first: None
+  M2_swap_parity                       violations     25  first: ('A:equal n=12', 14, 0.5509968482816113, -0.556424516, 0.494742535)
+  M3_k_ge_floor(1/c^2)                 violations      0  first: None
+  M4_low_bound_one_factor_fewer        violations   3110  first: ('A:equal n=12', 1, 0.7813862095558073, 0.7988420826861853, 0.782704539)
+  M5_low_upper_exp(-t^2/2)(1-1e-6)     violations      4  first: ('E:random#19', 1, 0.782704522581253, 0.781292252, 0.782703756295461)
+worst examples (smallest margin to the script's enclosure, j >= 1):
+  low_lower   margin 9.450e-12  ('C:0.3x11+0.1', 7, 9.450006298323327e-12, 0.0, 6.114e-06)
+  low_upper   margin 7.257e-10  ('E:random#19', 7, 6.113274275689459e-06, 0.0, 6.114e-06)
+  high_upper  margin 4.634e-06  ('E:random#19', 8, 1.5496261311700255e-07, -6.749e-06, 4.789e-06)
+  high_lower  margin 6.680e-06  ('C:300x1+tiny', 8, -6.925963817727923e-08, -6.749e-06, 4.789e-06)
+per-frequency table at c = 3/10 (high branch only): script [lo, hi], maximising k (odd, even), extreme phi found
+  j= 8 t= 5.60  lo -6.749000e-06 (k=11)  hi 4.789000e-06 (k=10) | min phi -6.925964e-08 (C:300x1+tiny) ratio 0.010 | max phi 1.549626e-07 (E:random#19) ratio 0.032
+  j= 9 t= 6.30  lo -1.486210e-04 (k=11)  hi 5.452200e-05 (k=10) | min phi -2.383180e-06 (C:300x11+tiny) ratio 0.016 | max phi 1.272953e-06 (C:300x10+tiny) ratio 0.023
+  j=10 t= 7.00  lo -2.005156e-03 (k=11)  hi 5.324340e-04 (k=12) | min phi -4.249581e-04 (C:300x11+tiny) ratio 0.212 | max phi 9.280255e-05 (C:300x10+tiny) ratio 0.174
+  j=11 t= 7.70  lo -1.657342e-02 (k=11)  hi 6.313307e-03 (k=12) | min phi -9.646762e-03 (C:300x11+tiny) ratio 0.582 | max phi 2.490964e-03 (A:equal n=12) ratio 0.395
+  j=12 t= 8.40  lo -8.392130e-02 (k=11)  hi 4.586108e-02 (k=12) | min phi -7.202666e-02 (C:300x11+tiny) ratio 0.858 | max phi 3.374455e-02 (A:equal n=12) ratio 0.736
+  j=13 t= 9.10  lo -2.603322e-01 (k=11)  hi 2.040927e-01 (k=12) | min phi -2.532538e-01 (C:300x11+tiny) ratio 0.973 | max phi 1.892428e-01 (A:equal n=12) ratio 0.927
+  j=14 t= 9.80  lo -4.947425e-01 (k=11)  hi 5.564245e-01 (k=12) | min phi -4.939821e-01 (C:300x11+tiny) ratio 0.998 | max phi 5.509968e-01 (A:equal n=12) ratio 0.990
+  j=15 t=10.50  lo -7.102716e-01 (k=13)  hi 9.293532e-01 (k=12) | min phi -7.081129e-01 (A:equal n=13) ratio 0.997 | max phi 9.292141e-01 (A:equal n=12) ratio 1.000
+RESULT: control clean: True ; mutants caught: {'M1_drop_k0': False, 'M2_swap_parity': True, 'M3_k_ge_floor(1/c^2)': False, 'M4_low_bound_one_factor_fewer': True, 'M5_low_upper_exp(-t^2/2)(1-1e-6)': True}

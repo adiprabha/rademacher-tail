@@ -1,0 +1,11 @@
+zero.cpp sha256 fd4f3f0556a35030ccbf67a515789ac8ad5da3945d48cbd000719ead365f09e5
+n=0 OK. Boxes visited 175834, pruned 393, conditional 3087, quadratic 78939, piecewise linear 82203, corners 816860953
+Visits by depth 2652 6703 16886 14646 23687 23377 28614 16773 42496
+G3B accepted 3087 min_vl 112 max_vu 896 max_c 160 max_cstar2 15625/135168 need_G32 1930 step_bound_exceeds_c 0 m_hist 223 1876 0 0 0 0 1 6 981
+CHECK original counters unchanged (conditional 3087)                              True
+CHECK max a.v.u <= 896 (v <= 7/2, s >= sqrt(2/7) > 7/20)                          True
+CHECK min a.v.l >= 64 (v >= 1/4 > 0, sigma > 0)                                   True
+CHECK max c_*^2 bound = 15625/135168 <= 1156/10000 (c_* <= 17/50 < 347/1000)      True
+CHECK no accepted box has a step upper bound above c                              True
+boxes whose c_* bound exceeds 3/10 (G3.2 needed unless c_* happens to be smaller): 1930 of 3087
+RESULT: interface conditions hold on every accepted box

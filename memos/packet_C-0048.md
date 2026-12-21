@@ -9,9 +9,9 @@ No proofs here. Self-contained; nothing else in the repository is needed to unde
 **Theorem P++.** The target holds if at least one of P1–P11 holds.
 - (P1)–(P7): as in Theorem P+ (replayed earlier; not part of this task): a₁ ≥ 2√2/3; Q ≤ min(h², (h+2a₂)²/2, (h+2a₁)²/3, (h+2a₁+2a₂)²/4); Q > 0, a₃ ≤ h/2, √Q ≥ 3h; Σa_i ≤ √2+2a₂; the packing condition; a₃ ≤ (5/32)h; Q₃ ≥ ¼ and a₄ ≤ (151/4096)√Q₃.
 - (P8) [conditional on a published proposition, see below] a₁ ≤ 24711/100000. In this case moreover Pr(X ≥ √2) ≤ 0.124997313735 < 1/8 (inclusive event).
-- (P9) a is proportional to (K₁, K₂, 1, …, 1) with integers K₁ ≥ K₂ ≥ 1 and k ≥ 0 ones. Moreover equality Pr = 1/8 holds exactly when k is odd and (K₁−K₂)² + 2k ≤ 2(K₁+K₂).
-- (P10) a is proportional to (K₁, K₂, K₃, 1, …, 1) with integers K₁ ≥ K₂ ≥ K₃ ≥ 1 and k ≥ 0 ones. Moreover, with N² = K₁²+K₂²+K₃²+k and s = √2·N − K₁ − K₂, equality holds exactly when s < dist(K₃, {−k, −k+2, …, k}).
-- (P11) a₁ ≥ a₂ are the two largest magnitudes and the residual R = Σ_{i≥3} aᵢεᵢ (a genuine sign sum) has a law that is unimodal on one centred equally spaced grid δ(p+2ℤ): assigning mass zero to missing grid points, the masses are nonincreasing in |x|.
+- (P9) |a| is, up to permutation, proportional to (K₁, K₂, 1, …, 1) with integers K₁ ≥ K₂ ≥ 1 and k ≥ 0 ones. Moreover equality Pr = 1/8 holds exactly when k is odd and (K₁−K₂)² + 2k ≤ 2(K₁+K₂).
+- (P10) |a| is, up to permutation, proportional to (K₁, K₂, K₃, 1, …, 1) with integers K₁ ≥ K₂ ≥ K₃ ≥ 1 and k ≥ 0 ones. Moreover, with N² = K₁²+K₂²+K₃²+k and s = √2·N − K₁ − K₂, equality holds exactly when s < dist(K₃, {−k, −k+2, …, k}).
+- (P11) a₁ ≥ a₂ are the two largest magnitudes (ties broken arbitrarily; the law of R does not depend on the choice) and the residual R = Σ_{i≥3} aᵢεᵢ (a genuine sign sum; R ≡ 0 and a single term are allowed) satisfies: there are δ > 0 and p ∈ {0,1} with supp R ⊂ δ(p+2ℤ) and, assigning mass zero to grid points outside the support, the masses on δ(p+2ℤ) are nonincreasing in |x|. (Only the coarsest grid containing supp R can work, so the test is on that grid.)
 
 **P8 rests on:** Keller–Klein, arXiv 2006.16834v4, Proposition 4.2, pp. 14–15, eq. (35): for a₁ ≥ … ≥ a_n > 0, Var X = 1, T > 0, q ∈ [0,1], x real,
 Φ(x) − P(X < x) ≤ ∫₀^q |k| g(Tu) du + ∫_q^1 |k| h(Tu) du + ∫₀^q k e^{−(Tu)²/2} du + ∫₀^x φ(u) du,

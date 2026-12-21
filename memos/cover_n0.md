@@ -54,3 +54,45 @@ Not checked: the black-box theorem and Theorem 3 (assumed); a second reviewer's 
 Deviations:
 1. Unlogged runs: smoke tests of the cover binary on single roots k = 0, 40, 100, 155 (no caps) and k = 19 (caps), each under 2 s, and one aborted run of part A without caps (killed at k ≈ 19 by `pkill`, which also killed its runlog wrapper). None of them is used for any claim. The logged cover-B run without caps and the logged run with caps give identical output (sha 35bd389b…).
 2. Wall clock of runs taken from runlog. No commits.
+
+## Round 6: tightened budget (written 22:48–23:30Z, status PROPOSED)
+Director's follow-up task. Work was done on copies only: src/r6CV_cover.cpp (sha f7547c53…), src/r6CV_check.cpp (88672d97…), src/r6CV_trace.py, src/r6CV_mutate.py. Outputs are in /tmp/claude-0/s/575874993120/scratchpad/r6CV/. The r5CV files and certificates were not touched. One core, `nice`.
+
+**How the budget enters.** Write count(y) = N(y)+N(−y) ∈ [0,4C] (the bound 4C comes from the disjointness argument [E:106]). The win probability is E N(X)/(4C), so the four-tail sum is Σₖ Pr(|R|>tₖ) = 8·Pr(win) = 2·E N(X)/C = E count(X)/C (X symmetric, so E N(X) = E N(−X)). With ε = EN/ED rational, put H^ε(y) = ED·count(y) − (ED−EN)·C (integers). Then E H^ε(X) ≤ 0 ⇔ E count(X) ≤ (1−ε)C ⇔ four-tail sum ≤ 1−ε ⇔ Pr(win) ≤ (1−ε)/8. Cell bounds: H^ε_i = min(ED·ĉ_i, 4C·ED) − (ED−EN)C, where ĉ_i is the per-pattern count with the group caps applied. Exterior: H^ε_N = 4C·ED − (ED−EN)C. At ε = 0 this is the old min(c−C, 3C), H_N = 3C. The quadratic test (H^ε_i ≤ t(2i²−B)) and the PL test (G_i = iF_i − D·H^ε_i ≥ 0 plus the corner tests) are unchanged as statements about the bounded function H^ε. Principle (S) with J_* = −H^ε gives E H^ε(X) ≤ 0 exactly as before: nothing in (F), (S), the cell lower bound or the corner argument uses the value of C. D = max(1, 10⁶/ED). **The group caps 5, 9, 42, 112 bound counts of winning (pattern, shift) pairs for the actual vector. They do not involve C, so they hold unchanged.** Claim: every Q or L leaf certified at budget ε gives four-tail sum ≤ 1−ε for every configuration in its box. A black-box leaf has sum ≤ 999996059169648829/10¹⁸ (the worse of the two quoted bounds), which is ≤ 1−ε iff ε ≤ 3.9408…·10⁻⁶. The checker enforces this with exact 128-bit arithmetic and rejects K leaves above that ε. Sanity check: at ε = 0 the copy reproduces the round-5 part-B certificate byte for byte (sha f24f7c37…).
+
+**Reductions, strictness.** d ∈ (1,2): the sum for the vector is ≤ the sum for the reflected vector, which is ≤ 1−ε. The ray d ≥ 2 is part of the cover. For v < 1/4, b > 0 forces (d−1)² > 2−2v > 3/2, hence d > 1+√(3/2) (d ∈ [0,2] gives (d−1)² ≤ 1). Then t₁ = 1, t₂ = 1+2b > 1, and t₄ ≥ t₃ = v+(d+1)²/2 > (2+√1.5)²/2 > 5.18. Chebyshev gives a sum ≤ v(1+1+2/5.18²) < 0.519, so the margin is > 0.48. For v = 0, R ≡ 0 and the sum is 0.
+
+**Result at ε = 3/10⁶ (black-box leaves kept): closes.** Logged runs at 22:49–22:52Z: part A 0..59, part B 60..155. Checker `r6CV_check 3 1000000 e3A.txt e3B.txt` → `ACCEPT nodes=561018 pruned=439 blackbox=6222 quad=373566 pl=109043 peel=49333 split=22415 unresolved=0 corner_checks=1236115671`. Certificates: e3A.txt sha df943add…, e3B.txt 79f4a6ea…. **Consequence (PROPOSED, conditional on the quoted black-box bound):** every n = 0 configuration with v ≤ 10 has four-tail sum ≤ 1 − 3·10⁻⁶ (v < 1/4 and d ∈ (1,2) by the reductions above). So no n = 0 vector with v ≤ 10 attains 1/8. v > 10 (Theorem 3) is not addressed here.
+
+**Falsification.** Tracer, ε = 3/10⁶:
+* 1,200 random exact configurations (seed 6061): 0 failures. Leaves 724 Q / 438 L / 38 K. Largest exact four-tail sum seen: 15/16.
+* 300 near-extremal configurations (seed 6062, m up to 8): 0 failures. Largest sum seen: 29/32.
+
+Each trace checks the exact sum ≤ 1−ε, H^ε cell domination, the Q/(S) certificate on the point, E H^ε(X) ≤ 0, and the K hypotheses. Mutations: the 27 broken certificates of round 5 plus 2 budget-mismatch claims (the same certificate asserted at ε = 10⁻⁵, which exceeds the K margin, and at ε = 10⁻³): **all 29 rejected**.
+
+**Larger margins (exploration; black box switched off, because its margin is only 3.94·10⁻⁶).** Each root row k (v ∈ [64+16k, 80+16k]/W, all 17 d-roots) was run with a 10 s limit. These are cover-program decisions (exact), but they were not re-checked by the checker and the certificates were discarded, so this part is NUMERICAL in strength.
+
+| ε | rows not closed within 10 s (all others close, 0 unresolved) |
+|---|---|
+| 1/1000 | k = 8..22 (v ∈ [0.75, 1.5625]) |
+| 1/100 | k = 7..22, 35 |
+| 1/32 | ROW32 |
+| 1/8 | ROW8 |
+
+**Diagnosis of the unresolved boxes: looseness of the method, not near-extremal vectors.** Typical boxes: v = [192,193]/W, d = [0,1]/W, five peeled steps in [31,32]/W, cap 32/W (k = 8); v = [633,634]/W, d ≈ 0, eight steps ≈ 126/W (k = 35). Equal-weight configurations a = b = rᵢ = 1/k lie in these boxes, with n = 2k+k²/2 residual weights and d = 0. Their exact four-tail sums (logged run) are:
+
+| k | v | four-tail sum |
+|---|---|---|
+| 2 | 3/2 | 9/32 = 0.281 |
+| 4 | 1 | 0.385 |
+| 6 | 5/6 | 0.441 |
+| 8 | 3/4 | 0.476 |
+| 10 | 7/10 | 0.500 |
+| 12 | 2/3 | 0.517 |
+| 16 | 5/8 | 0.541 |
+| 20 | 3/5 | 0.556 |
+
+At the k = 35 box (a = b = 1, ten weights 1/2) the sum is 99/256 = 0.387. All are far below 1. The failures are the many-small-equal-steps regime: the fixed peel depth (m ≤ 8) and the cell bounds cannot resolve it, and in round 5 the black box handled exactly this regime.
+
+**Not checked (round 6).** The two quoted black-box bounds (used as given). The checker was not run on the exploration rows. There was no reviewer rederivation.
+**Deviations.** eqw.py (the equal-weight table) was run from the scratchpad as `python3 <path>` through runlog, not as a src module. The k = 35 diagnosis used `python3 -c` through runlog.

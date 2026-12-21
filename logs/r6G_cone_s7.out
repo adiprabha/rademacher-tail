@@ -1,0 +1,3 @@
+counts {'inst': 6013, 'eq': 1251, 'eq_c0pos': 0, 'R_steps': 7099456, 'F': 2358, 'S': 5835, 'C': 3723}
+distinct equality tail sets 10
+violations {'O1': 0, 'PS': 0, 'R': 0, 'F': 0, 'S': 0, 'C': 0}

@@ -1,4 +1,4 @@
-# Overnight report — 2026-12-21 (session 05:22Z–08:50Z)
+# Overnight report — 2026-12-21 (session 05:22Z–08:35Z)
 
 **Target is still open.** No counterexample, no full proof.
 
@@ -26,7 +26,7 @@ Plus: every real vector with n ≤ 11 (EXACT-FINITE). No interval of a_max beyon
 
 **Decided without you.**
 - PATH-C after Phase 2; continued into Phase 4 on (a) and (b).
-- Ran a second Phase 4 round instead of stopping after the first; stopped when Phase 4's 12 calls were spent (global stop rules had not fired, ~3.5 h used).
+- Ran a second Phase 4 round instead of stopping after the first; stopped when Phase 4's 12 calls were spent (global stop rules had not fired, ~3.2 h used).
 - Kept C-0031 at PROPOSED for a blindness lapse.
 - Retried the three blocked fetches once; all still blocked.
 - Reran n = 11 on the current code (closed).

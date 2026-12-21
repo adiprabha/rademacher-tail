@@ -1,0 +1,16 @@
+exp sanity: e in [2.718281828459045, 2.718281828459045]
+T7: sup_{v>=10} C_1(1,v) <= 64264666738920918568991/461168601842738790400000 = 0.13935178258479  < 1/6: True
+T7: (1+e^-2)^2 <= 1.2889862053619596  <= 2: True
+T10a row1 eta=0 D=2: sup_[0,7/2] C <= 8.398708 target 9: True
+T10a row1 eta=1 D=2: sup_[0,7/2] C <= 11.794962 target 61/5: True
+T10a row2 eta=0 D=3/2: sup_[7/2,8] C <= 2.260983; sup_[8,inf) <= 0.823830; target 3: True
+T10a row2 eta=1 D=3/2: sup_[7/2,8] C <= 3.100637; sup_[8,inf) <= 0.901320; target 31/8: True
+T10b eta=0 D=2 C=9: n=3..60 (parity 0) all bracket<B_n; min margin 0.13948 at n=4 (bracket<=5.86052)
+   tail: K=24.6664, a=(1+q)^2<=1.036967<3, H(M0=31)=4.1178e+14 > 0: True
+T10b eta=1 D=2 C=61/5: n=3..60 (parity 1) all bracket<B_n; min margin 0.06842 at n=3 (bracket<=5.93158)
+   tail: K=33.4367, a=(1+q)^2<=1.036967<3, H(M0=31)=4.1178e+14 > 0: True
+T10b eta=0 D=3/2 C=3: n=3..60 (parity 0) all bracket<B_n; min margin 0.08682 at n=4 (bracket<=5.91318)
+   tail: K=8.9009, a=(1+q)^2<=1.102053<3, H(M0=31)=4.1178e+14 > 0: True
+T10b eta=1 D=3/2 C=31/8: n=3..60 (parity 1) all bracket<B_n; min margin 0.10980 at n=3 (bracket<=5.89020)
+   tail: K=11.4969, a=(1+q)^2<=1.102053<3, H(M0=31)=4.1178e+14 > 0: True
+ALL OK

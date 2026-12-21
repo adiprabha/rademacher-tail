@@ -1,0 +1,27 @@
+time_utc	url	http_status	final_url	bytes	content_type	sha256	note
+2026-12-21T22:16:24Z	https://arxiv.org/abs/2612.05340	200	https://arxiv.org/abs/2612.05340	42627	text/html	61ff8a3a64dc9ce8dbdb961f5ac3aa0c22c8c5ffb6e6c04e5d0c1256c9f1ddb8	UNRELATED paper: 'MechParser: A Vision-Language Framework for Parsing Chemical Reaction Mechanism Diagrams', Chen, Lu, Yuan, Leung, Gao; cs.CV; [v1] Thu 3 Dec 2026 09:35:01 UTC; only v1 listed
+2026-12-21T22:16:24Z	https://arxiv.org/abs/2612.05340v1	200	https://arxiv.org/abs/2612.05340v1	42641	text/html	84b00a5d69db6ab5aba276d167b6bd8119e4d8651d205771208386e612dcc263	same unrelated paper
+2026-12-21T22:16:25Z	https://arxiv.org/pdf/2612.05340v1	200	https://arxiv.org/pdf/2612.05340v1	8136362	application/pdf	78455665a878465a20389c0a90193ff8a3b277692d93f7a1f30b7142cd4929b5	unrelated (MechParser, 36 pp); != upload sha256 aaf373eb...; kept only in scratchpad, not in repo
+2026-12-21T22:16:25Z	https://github.com/MostlySubsonic/strict-rademacher-tails/releases/tag/v2.2	403	(same)	843	application/json	a9d4346494aafd1327d0f4c82a424ba3709c88249489851215ac4b8df1e6cb0f	blocked (proxy/GitHub 403); one attempt, no retry; logged in logs/blocked.md
+2026-12-21T22:14:13Z	local:upload eb61e3cc-2612.05340v1.pdf	read	-	328252	application/pdf	aaf373eb98c15bb311ddbfad46bc276614e726ea11a096efb1acdaf43d882a8b	read via pdftotext (12 pp); page 1 carries the stamp 'hexagon:2612.05340v1'; PDF CreationDate 2026-12-21 08:09:44 UTC (metadata)
+2026-12-21T22:14:18Z	local:clone paper/Strict-Tails-v2.2.pdf	read	-	332966	application/pdf	7f3c8d4e25111668508ef6e3ecdd0db3e053755e4455ad82d3d5433781f41e30	read via pdftotext (12 pp); CreationDate 2026-12-20 12:00:00 UTC (metadata); word diff vs upload = only the Hexagon stamp + 6 hyphenation/spacing changes
+2026-12-21T22:19:50Z	local:clone paper/Strict-Tails-v2.2.tex	read	-	41708	text	eac42aeb642caf666b72cc9f46f14fdadbec46378e5e50ac4a0de3b4ad7a55b1	read (full or grep); not executed; not copied
+2026-12-21T22:19:50Z	local:clone README.md	read	-	4575	text	6efa883ff0c396e402586f854350d08c06f1ef9c7b139c099c63daf739b79658	read (full or grep); not executed; not copied
+2026-12-21T22:19:50Z	local:clone claims.md	read	-	2954	text	f377375e4a23e9caa67e21c2eb825814a58c3c79abc06868e6ccd69737da1f75	read (full or grep); not executed; not copied
+2026-12-21T22:19:50Z	local:clone CHECKER.md	read	-	17601	text	f9769b0463693921541b9040e2ecd1cb7fb3e176b1c06906faf42c74810bc3f8	read (full or grep); not executed; not copied
+2026-12-21T22:19:50Z	local:clone Formalization.md	read	-	4079	text	9ee5441f9c30b9baaeb7052aea5275c8b49da0ec1a7d5df4315a1c5857c54ce5	read (full or grep); not executed; not copied
+2026-12-21T22:19:50Z	local:clone obstruction.md	read	-	3126	text	a1c2901e5bad03632b99868d01fe2a0268af2e8efd3fd77e59c3c7b7e71125f4	read (full or grep); not executed; not copied
+2026-12-21T22:19:50Z	local:clone literature.md	read	-	7891	text	8553e44a0a7f693b683bc31ee724f3bd7c33b5dbfcabfd0de18ac666cab3f3a6	read (full or grep); not executed; not copied
+2026-12-21T22:19:50Z	local:clone CHANGELOG.md	read	-	3084	text	01f1d95d4b178fda9b5bdd1881afb4e737b566339e5332b3699b4746c75e8f2f	read (full or grep); not executed; not copied
+2026-12-21T22:19:50Z	local:clone THIRD_PARTY.md	read	-	1754	text	c0724486b9a9c4e4017526811b7822e895259ed19a4bbfc91d08b231745a867f	read (full or grep); not executed; not copied
+2026-12-21T22:19:50Z	local:clone CITATION.cff	read	-	1031	text	3cf1636d64cfd597f68d5fd631fa177ac1dd2c8e7385ae220ebc0e06c315bf86	read (full or grep); not executed; not copied
+2026-12-21T22:19:50Z	local:clone formal/Specification.lean	read	-	1689	text	99be3608130bc529bf9926a2e2eafec9c5642de36791973a9d22234ceb9abee6	read (full or grep); not executed; not copied
+2026-12-21T22:19:50Z	local:clone formal/Statement.lean	read	-	4389	text	29dbb74dcfcd5a6c762692031f28b66df1d3a83558f32be208a3361e2cb7067c	read (full or grep); not executed; not copied
+2026-12-21T22:19:50Z	local:clone formal/Joint.lean	read	-	4769	text	034ea6fbb0c282fe8acb9bc45c2ef96c6ade8b2d5559c1e2c3b3e492b5a72907	read (full or grep); not executed; not copied
+2026-12-21T22:19:50Z	local:clone formal/Reduce.lean	read	-	3205	text	06e78f7ff33c2938a20e4ca91ec97ac432eb04ac3b6108d82d74c69f1cb27f8d	read (full or grep); not executed; not copied
+2026-12-21T22:19:50Z	local:clone formal/audit.txt	read	-	26573	text	d8446d1df2f8b2596573bff000199506abad5edb38c620cb6a62db71b75f8812	read (full or grep); not executed; not copied
+2026-12-21T22:19:50Z	local:clone formal/joint.txt	read	-	577	text	1ace0e18951a54ef20ec05ff1fa92137b3b6ff32bd4d89ccf7708477946edb89	read (full or grep); not executed; not copied
+2026-12-21T22:19:50Z	local:clone formal/repairs.txt	read	-	1283	text	36bb68741c59886bbf1473827c7a4a78c9127982aba0b5ccec779c951783c8f6	read (full or grep); not executed; not copied
+2026-12-21T22:19:50Z	local:clone formal/expected.txt	read	-	2009	text	c237465d24b290d9f753c98c7dc61e9534df56452269b528aa8b2694db63568b	read (full or grep); not executed; not copied
+2026-12-21T22:19:50Z	local:clone formal/Repairs.lean	read	-	5919	text	3bdd0d9308ecbc24f9b98b0a7ee070227ee40063444741fcd44f16138d1bb754	read (full or grep); not executed; not copied
+2026-12-21T22:19:50Z	local:clone formal/Cover.lean	read	-	5820	text	1098e9f036b8c4e1219cdf943544be18be85ada5289e861d50ad2d25d2d6680e	read (full or grep); not executed; not copied

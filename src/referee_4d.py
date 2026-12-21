@@ -411,6 +411,50 @@ def p3search():
                     return
 
 
+def newcov(seed=13, iters=150000):
+    """Vectors (len >= 12) covered by T3 (resp. T2, T4) and by none of P1..P11 (new coverage)."""
+    rng = random.Random(seed)
+    cnt = {"T2": 0, "T3": 0, "T4": 0, "T3n>=3": 0, "T3v>=10": 0}
+    ex = {}
+    tot = 0
+    for it in range(iters):
+        mode = it % 3
+        if mode == 0:
+            a = rng.randint(5, 200); b = a - rng.randint(0, a // 4)
+            c = rng.randint(1, max(1, a // 3))
+            w = [a, b] + [rng.randint(1, c) for _ in range(rng.randint(10, 40))]
+        elif mode == 1:
+            a = rng.randint(20, 300); b = a - rng.randint(0, a // 6)
+            w = [a, b] + [rng.randint(1, rng.randint(1, 8)) for _ in range(rng.randint(10, 400))]
+        else:
+            w = [rng.randint(1, 30) for _ in range(rng.randint(12, 60))]
+        w = srt(w)
+        if len(w) < 12:
+            continue
+        r = all_regions(w)
+        if any(r[k] for k in REGS):
+            continue
+        tot += 1
+        for t in ["T2", "T3", "T4"]:
+            if r[t]:
+                cnt[t] += 1
+                if t not in ex or len(w) < len(ex[t]):
+                    ex[t] = w
+        if r["T3"]:
+            n, M, big = t3_data(w)
+            if n >= 3:
+                cnt["T3n>=3"] += 1
+                if "n3" not in ex or len(w) < len(ex["n3"]):
+                    ex["n3"] = w
+            if big:
+                cnt["T3v>=10"] += 1
+                if "v10" not in ex or len(w) < len(ex["v10"]):
+                    ex["v10"] = w
+    print("vectors outside P1..P11:", tot, "newly covered:", cnt)
+    for k, w in ex.items():
+        show(w, "new-" + k)
+
+
 if __name__ == "__main__":
     cmd = sys.argv[1]
     if cmd == "xcheck":
@@ -425,5 +469,7 @@ if __name__ == "__main__":
         find(int(sys.argv[2]) if len(sys.argv) > 2 else 9, int(sys.argv[3]) if len(sys.argv) > 3 else 300000)
     elif cmd == "p3":
         p3search()
+    elif cmd == "newcov":
+        newcov(int(sys.argv[2]) if len(sys.argv) > 2 else 13)
     elif cmd == "slice":
         slice_stats(int(sys.argv[2]) if len(sys.argv) > 2 else 3)

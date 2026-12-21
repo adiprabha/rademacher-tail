@@ -40,3 +40,43 @@ The argument fails if (A) or (B) silently uses bounds at other thresholds (√3,
 - Mutation check (unlogged one-liner): with the unshifted list c = (a_1,a_2,a_3, rest) and bound (√2−y)²/2, the inequality failed in 1149/1180 events. So the shift by y is necessary and the checker can tell the two apart.
 
 **Worst example.** Three equal head weights with a tiny tail, and [46,27,26,5], both give exactly 1/8 (sharp). **Falsification test.** Any in-region vector with tail > 1/8, or any stopping event violating ‖c‖² ≤ (√2−2y)²/2. **Not checked.** A formal (Lean) proof; vectors with N > 16.
+
+**FROZEN** at `date -u` = Mon Dec 21 22:27:36 UTC 2026. sha256 of the Stage 1 text (bytes 1–6235 of this file) = dda9f57b1bf0daff5fdf41be9e272410be7bb2551cf8e03c5e0b7cc2d4bc74e0. Everything below this line was written afterwards.
+
+## STAGE 2 (after reading Strict-Tails-v2.2.tex lines 75–80 and 93–118 only)
+
+**(d) Line-by-line check at k = 2** (T = √2, m = 3, C = 1/8, K = 2³C = 1; the author's d is my u):
+- n ≤ k: no win (l.100) — correct as written.
+- n = k+1: only the all-plus row wins, K ≥ 1 (l.100) — correct as written; the reason is my (ii).
+- Each head entry ≥ d (l.100) — correct as written: the other k entries sum to ≤ √k·1 = T. For k = 2 the inequality is in fact strict.
+- Win needs Y > 2a(I) − d — correct as written.
+- Reflection of the empty row, Pr(Y > −d) = Pr(−Y > −d) (l.100) — correct as written.
+- "If there is none, the nonempty rows all miss" (l.102) — correct with a stated repair. It needs t_I = 2a(I) − d ≥ d, which follows from the head entries being ≥ d, and n > m. On that event the reflected empty row equals 1{Y < d} = 1, so the sum of indicators is 1 ≤ K. The proof does not say this, and it uses K ≥ 1.
+- 0 ≤ y − d ≤ b and s ≥ b·Σ_exposed ≥ by ≥ y(y−d) (l.102–104) — correct as written. This uses the decreasing exposure order, y ≤ Σ_exposed and y ≥ d ≥ 0.
+- T − ky > 0 (l.106–110) — correct as written. y ≥ 1/T forces either d > 1/T, which gives S_m > T + 1/T > √m (a contradiction), or y(y−d) ≥ (1/T)(1/T−d) > 1 − (T+d)²/(k+1) ≥ V_m ≥ s. The displayed identity is right (checked by hand and exactly). My Stage 1 route, σ + a_4 ≤ 2, is shorter for k = 2.
+- Squared norm of the auxiliary list = 1 − s − 2y(T+d) + (k+1)y² ≤ (T−ky)²/k (l.113) — correct, but the inequality is asserted without derivation. It is equivalent to s ≥ y² − 2yd, which follows from s ≥ y² − yd and yd ≥ 0.
+- Auxiliary row threshold Z > y − d + 2a(I) − 2|I|y (l.116) — correct as written. For I ≠ ∅ it is implied by the original win Z > 2a(I) − d − y, since (2|I|−1)y ≥ y ≥ 0.
+- Empty row Pr(Z > y−d) = Pr(−y−Z > −d) — correct as written (Z is symmetric).
+- Minimality (l.117) — correct with a stated repair. The list is shorter (length ≤ n−1) and may have zero or negative entries; minimality is over real vectors by sign symmetry. T − ky > 0 is needed to turn ‖aux‖ ≤ (T−ky)/√k into Pr(aux > T−ky) ≤ Pr(aux > T‖aux‖) ≤ C. For zero norm the event 0 > T − ky is empty.
+- Averaging over the disjoint stopped prefixes and the non-stopped event — correct as written.
+
+Overall: **PROVED-AFTER-READING as well**. The argument is the same as my blind proof (same shift by y, same threshold √2 − 2y). The only difference is where the empty row is reflected: per stopped event (author) or globally (mine). The repairs are omissions, not errors. First wrong step: none.
+
+**Exact tests** (src/r5N2_author.py, sha256 b4616dc1…ebb4; every step above is asserted exactly, including the T−ky identity in Q(√k) and the non-stopped case): `python3 -m src.runlog --range "k=K, N=k+2..11, ints<=40, 300 samples" --seed 5 -- python3 -m src.r5N2_author K 5 300 11 40`. Results by run:
+
+| k | runs.jsonl line | output sha256 | stopping events | max tail (vector, aux) |
+|---|---|---|---|---|
+| 2 | 733 | 6d63aca3… | 427 | 1/8, 1/8 |
+| 3 | 734 | fe2fffb5… | 372 | 1/16, 1/16 |
+| 4 | 735 | 31385b3f… | 360 | 1/32, 1/32 (≤ 9/256) |
+
+All steps held.
+
+**(e) Fidelity.**
+- Mismatch 1: the author's minimality is "over all three endpoints" (l.75), so its IH is stronger, covering √2, √3 and 2. N2 assumes IH only at √2. This is harmless, because the k = 2 proof uses only the bound at T = √2 on the auxiliary list.
+- Mismatch 2: the author states a property of a shortest violation (contrapositive); N2 is a direct implication with an explicit IH. They are equivalent.
+- Mismatch 3: N2 states (ii), N = 3, as a separate item, while the author folds it into "K ≥ 1".
+- No mismatch in the strictness or the comparators.
+- The proof cites Keller–Klein and Lowther (l.94) for attribution only. It uses no external theorem and none of the inputs on l.82–89 (Bentkus–Dzindzalieta, U(z)).
+
+**(f) k = 3, 4.** The proof works as written. Every step is generic in k with m = k+1; the n = k+1 case holds because a one-minus row is < S_k < √k. The proof needs K = 2^{k+1}C ≥ 1: K = 1 for k = 3 and 9/8 for k = 4. It uses only the bound at the same T, so each branch is a conditional lemma with its own IH. The exact tests above passed for k = 3 and 4.

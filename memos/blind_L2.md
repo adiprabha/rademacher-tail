@@ -146,3 +146,56 @@ Not checked: the theorem for n ≤ 2 with v < 10 (outside its statement), and wh
 
 ### Stage 1 frozen
 `date -u`: Mon Dec 21 22:26:04 UTC 2026. `sha256sum memos/blind_L2.md` (of the file up to and excluding this subsection): 739d6d9ad0a11e89ebb8098506aed85b308c2ca1d7cf883ae7b71307adf7f349. Nothing above this line is edited after the freeze.
+
+## Stage 2 (after the freeze; started 22:26Z)
+
+What I read: memos/external_round3.md lines 2108–2433, 530–604 (to find (9) and (10)), and memos/external_round4.md lines 478–552. Statuses below that depend on this reading are PROVED-AFTER-READING; everything in Stage 1 stays PROVED-BLIND.
+
+### (i) Fidelity: packet statement versus what the author states and uses
+1. **T1/T2/T3, range of x.** The author fixes "any x ≥ 0" (l. 2146). The packet allows every real x for T1, T2 and the first part of T3. The packet is stronger here, and still true (Stage 1).
+2. **T2, range of t.** (23) is stated with no range of t, but its proof uses tanh(tw) ≤ tw and e^{tYᵢ} ≤ e^{t(x+1)}, and both need t ≥ 0. The packet's t ≥ 0 is the correct reading. The statement is false for t < 0 (Stage 1 counterexample). Nothing uses t < 0, since (25) only integrates over [0, D].
+3. **T3, tail notation.** The author writes Q_Y(x+1), and Q_Y is not defined in the lines I may read. The packet uses Pr(Y ≥ x+1), which is at least as strong. True either way.
+4. **T4 versus (25).**
+   - The author has the actual Δ; the packet has an arbitrary Δ′ ≥ 0 (more general, true).
+   - The author does not state η ≥ 0, z ∈ ℝ or x ≥ 0 at (25); x ≥ 0 comes from l. 2146. The packet makes them explicit.
+   - Q_Y(T) may be the strict or the non-strict tail. My proof covers both, because f = 1 on Y ≥ T ≥ x+1.
+5. **T5.** The author has b_l > 1; the packet has b_l ≥ 1 (more general). The packet adds B₀ = 1, which the author never states but needs for n = 0 in the case v ≥ 10. The symmetry p_{Z} = p_{|Z|} is used silently at l. 2216.
+6. **T6 = (26).** Faithful. Uses d ≥ 0 and b ≥ 1, both available.
+7. **T7.** Faithful as a statement. The author's route differs (see (iii)).
+8. **T8 = (27).**
+   - The author proves it only for T = v+Δ and x = x* ≤ Δ+η ≤ Δ+1, x ≥ 0. The packet generalises to Δ′ and any x ∈ [0, Δ′+1]; still true.
+   - The author's "p" is p_{x*}.
+9. **T9 = (28).**
+   - The author never checks T ≥ x+1 for the t₄, j = 0 term ("For all the remaining thresholds use (25)", l. 2320). It holds because n ≥ 3: T ≥ v+Δ+3 ≥ x*+1.
+   - The packet's explicit n ≥ 3 in T9 is the correct hypothesis. With n = 1 and v < 1 the T4 hypothesis can fail.
+10. **T10.** The table matches the packet exactly. The author's (b) uses the same row convention.
+11. **(H-ord)** is used neither by the author nor by me. It encodes a₂ ≥ |aᵢ| for i ≥ 3, since (t₂ − 1)/2 = a₂/h in scaled units. Theorem 3 does not need it.
+12. **S1.** The packet's statement matches l. 495–498. The author cites "the previous signed upper bound" from an earlier section I did not read. The packet adds t > 0 explicitly (the author has t = jω).
+13. **S2.** The packet covers only the branch q < k of the author's U (l. 504–510). The other branches are not in the packet: qc (trivial), √q − 35/1000 when q = k ≤ 16 (from the row hypothesis D ≤ √k − 35/1000), and √q when q > 16 (Cauchy–Schwarz). Each is a one-line argument, but none of them is covered by S2. The facts J ⊆ I and tc < 3π/2 at t ≤ t* (l. 495) are also not covered.
+14. **S3.** The author has I = {uᵢ > δ}; the packet allows any nonempty I (more general, true). Faithful otherwise.
+
+### (ii) Completeness: what the author's Theorem 3 uses beyond T1–T10
+T1–T10 imply Theorem 3 (scaled) with no gap (Stage 1). The passage from l. 2112–2129 to Setup T is not covered by any T-lemma. It needs:
+- (a) h > 0, so that v and n are defined. If h = 0, then (10) forces d = V = 0, so R ≡ 0 and (9) is trivial. The theorem statement does not mention this case.
+- (b) Replacing aᵢ by |aᵢ| (sign symmetry of the law of R). Not stated.
+- (c) Scaling by h. Then wᵢ = |aᵢ|/h ≤ 1 (the boundary |aᵢ| = h goes into Y with w = 1), b_l = |a_l|/h > 1, d_packet = d/h ≥ 0, and V_packet = Var(R)/h² = v + L + Δ.
+- (d) The identities (10). I rederived them: H = h + a + b, d = a − b and H² = 2(a² + b² + V) give 2hH = h² + d² + 2V. Then H − d = h + 2b = V/h + (d−h)²/(2h), H + d = V/h + (d+h)²/(2h), and 2H − h = (2V + d²)/h. Dividing by h gives exactly the packet's t₂, t₃, t₄.
+
+With (a)–(d), which I checked, T1–T10 certify the author's Theorem 3 as stated. These steps are elementary but should be written into the packet as a lemma "T0".
+
+### (iii) Differences from the author's proof, and errors
+- **T2.** The author's case split (Yᵢ ≤ x+1 versus Yᵢ > x+1, factor 2e^{t(x+1)}·wᵢ/2) is the same as my (K) in coarser form. Correct.
+- **T7(i).** The author bounds the integral by 1·e^{2/v} and gets e^{−v/2}(1 + 9v/4), using e^{0.2} < 5/4 and e^5 > 141. At v = 10 this is 23.5·e^{−5} < 23.5/141 = 1/6 exactly, so the margin rests only on e^5 > 141 (true: e^5 ≈ 148.4). This is correct; mine uses the Gaussian integral and gives 0.1394.
+- **T7(ii).** The author uses B_n ≥ 2^{n/2} and 1+e^{−2} < √2; I used C(2m, m) ≥ 2·3^{m−1}. Both are correct.
+- **T8.** The author uses one pointwise linear inequality: 1_{y>T} + 1_{y>T+½} ≤ α·1_{|y−x|≤1} + β·y·g(y) with β = 2/(x+1) and α = 2 − βv. I rechecked every y-range: y ≥ x+1; window parts y ≤ T, (T, T+½], > T+½; y ≤ x−1 (using x−1 ≤ Δ ≤ T); y ≤ 0. I also rechecked the bounds v·min(v/2, 1) ≥ v − ½ and (v+½)·min((v+½)/2, 1) ≥ v. Correct, and shorter than my band decomposition. Both rest on the same identity (v−½)² ≥ 0.
+- **T10(a), row 1.**
+  - The author's method is a trapezoid rule plus the chord-excess factor e^{v/72}, convexity of I_η in v, and degree-2 Bernstein coefficients. I checked the formulas.
+  - I checked every table entry M_i against my rigorous enclosures (src/r5L2_table.py, logs/r5L2_table.out, sha256 fcc163c6…11dd375): all 16 are valid upper bounds.
+  - The Bernstein maxima are 87/10 (η = 0) and 61/5 (η = 1). So the author's 61/5 is attained exactly by the certificate (zero slack, non-strict). T10(a) only claims ≤, so this is fine. The true supremum is ≤ 11.795 (my run).
+- **T10(a), row 2.** The author uses a crude bound (length × peak), e^{4/7} < 9/5 and e^{1/7} < 7/6. This gives about 3.754 ≤ 31/8 and 2.859 ≤ 3 at v = 7/2. Monotonicity holds for v ≥ 8/3. Correct.
+- **T10(b).** I checked the author's rational stand-ins: e⁴ > 54, e^{−1} ≤ 3/8, e⁶ > 400, e^{−3} ≤ 1/20, e^{−3/4} ≤ ½, e^{4.5} > 80, e⁸ > 2000, e^{−7.5} ≤ 1/1000. I also checked G₅ ≈ 14.14 and G₆ ≈ 16.48, both < 20; G_{n+2} < 2G_n, since 2G_n − G_{n+2} = −32.6 + 32.87·(21/20)ⁿ > 0; and B_{n+2} ≥ 2B_n. Correct.
+- **S3.** The author bounds via the Taylor upper estimate at the mean μ = D/k and then shows monotonicity in D (derivative −t·tan(tD/k) + t²D/k ≤ 0). I used Jensen for ψ = log cos + θ²/2 and then monotonicity of ψ. These are equivalent.
+
+I found no wrong step in the author's proof of Theorem 3. The only repairs are presentational: state t ≥ 0 in (23); state n ≥ 3 where (25) is applied to the t₄, j = 0 term; define Q_Y; and handle h = 0 and sign symmetry in the passage to scaled units.
+
+Run logged in Stage 2: `python3 -m src.r5L2_table` (output sha256 fcc163c6f41c0f7804842ad8b1b4d558b2481b3d5ec4a42110919bf1e11dd375).

@@ -1,0 +1,18 @@
+cell ['13/8', '7/4', '25/32', '27/32']: HO level v=8, vlo=935/1024 vhi=1167/1024 yV=0.153936 yH=3.43949 yE=0.25961
+  near thresholds ['57/32', '57/32', '107/32'], far ['107/32', '107/32', '157/32']
+  sup_s G(s) <= -0.4394901829 attained on gap (Fraction(57, 32), Fraction(107, 32))
+  HO rhs 1.278e-12, ENT rhs 0.9805044893
+  independent bound = -0.0095085330  (NEGATIVE: certifies S on cell)
+  worker bound -0.0095085330; mine <= worker's
+cell ['7/4', '15/8', '27/32', '29/32']: HO level v=127/16, vlo=951/1024 vhi=1191/1024 yV=0.138793 yH=3.44544 yE=0.234072
+  near thresholds ['59/32', '59/32', '113/32'], far ['113/32', '113/32', '167/32']
+  sup_s G(s) <= -0.4454427027 attained on gap (Fraction(59, 32), Fraction(113, 32))
+  HO rhs 3.453e-12, ENT rhs 1.0243459733
+  independent bound = -0.0442445460  (NEGATIVE: certifies S on cell)
+  worker bound -0.0442445460; mine <= worker's
+cell ['2', '17/8', '29/32', '31/32']: HO level v=8, vlo=1087/1024 vhi=1335/1024 yV=0.12569 yH=3.45059 yE=0.211975
+  near thresholds ['61/32', '61/32', '119/32'], far ['119/32', '119/32', '177/32']
+  sup_s G(s) <= -0.4505931017 attained on gap (Fraction(61, 32), Fraction(119, 32))
+  HO rhs 4.377e-11, ENT rhs 1.2969993290
+  independent bound = -0.0117987119  (NEGATIVE: certifies S on cell)
+  worker bound -0.0117987119; mine <= worker's

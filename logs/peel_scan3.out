@@ -1,0 +1,12 @@
+k=0 vectors 16926 max (Fraction(1, 8), (2, 2, 1, 1, 1, 0))
+k=10 vectors 186186 max (Fraction(1, 8), (2, 2, 1, 1, 1, 0))
+k=20 vectors 355446 max (Fraction(1, 8), (2, 2, 1, 1, 1, 0))
+k=30 vectors 524706 max (Fraction(1, 8), (2, 2, 1, 1, 1, 0))
+k=40 vectors 693966 max (Fraction(1, 8), (2, 2, 1, 1, 1, 0))
+k=50 vectors 863226 max (Fraction(1, 8), (2, 2, 1, 1, 1, 0))
+k=60 vectors 1032486 max (Fraction(1, 8), (2, 2, 1, 1, 1, 0))
+box {'CMAX': 7, 'K2MAX': 20, 'DK': 12, 'KMAX': 60}
+vectors 1032486
+COUNTEREXAMPLES (Pr > 1/8): 0 []
+max Pr 1/8 0.125 at (2, 2, 1, 1, 1, 0)
+equality Pr = 1/8: 15800

@@ -18,3 +18,11 @@
 13. **K1 Prop 4.2 is stated for exact a1.** Covering a_max ≤ M needs monotonicity in a1. K1 B.1 p. 36 asserts it without proof; Barritz p. 12 proves it; my rederivation is in referee_reconciled.md §0. Task 1 must cite a proof, not K1's assertion.
 14. **The external review's 0.5583 constant (K2) was not verified**: sciencedirect is blocked. K1 p. 14 gives 0.56 (cutoff 0.08277). Do not lift C-0006's condition by citing 0.5583.
 15. **Bz Prop 5.1 ⊊ our P4** (exact algebra, novelty_table.md note 6). That is a containment, not a priority issue. But anyone claiming "P4 is new" should note that Barritz has a strictly smaller elementary region of the same kind.
+
+## Phase 5 Task 4c additions (2026-12-21 ~19:00Z, referee; detail in memos/novelty_table_4c.md)
+
+16. **(B) is not region progress.** The vectors it covers are Lebesgue-null in S^{n-1} for n >= 4: they form a finite union of 2-parameter surfaces, since an LU residual of length m has reduced sum <= 2^m - 1. (A) is countable. Neither should be listed as covering any part of P1-P8 "in measure". Any summary that says "(B) proves the target for unimodal residuals" must add "lattice, commensurable".
+17. **(B1), the continuous uniform mixtures and fine lattices with delta <= min(h, sigma/20), never applies to a finite vector with nonzero residual.** A Rademacher sum is atomic off 0, so it is not Khinchin-unimodal, and LU on a grid is already the general (B) statement. (B1) is relevant only to limit or Gaussian residuals. Do not count it as extra coverage.
+18. **Equality bookkeeping.** In the 3-weights memo, the abstract criterion s < dist(K3, {-k,...,k}) and the boxed (6) agree. At K3 = 1 they coincide with C-0040 (exact algebra). The external document gives no equality criterion for (B), so for B-only vectors equality cases are not classified.
+19. **"Two largest" ambiguity:** (B) needs residual coefficients <= a2. The memo itself (section 2, last subsection) shows that the weaker reading, with only the mesh condition, does not give (9). Auditors must check that the claim filed for (B) states "residual = all coefficients except the two largest in magnitude".
+20. **A naming caution for auditors:** "#ones >= max-1" is neither necessary nor sufficient for LU. (3,1,1) is not LU, while (4,2,1) and (3,2,1) are. The right scale for (c,1^i) is i >= c^2-3 (EXACT-FINITE c <= 26).

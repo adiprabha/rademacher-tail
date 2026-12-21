@@ -50,7 +50,8 @@ def lp_uni(levs, K, M, p):
     K = F(K)
     ms = list(range(p, M + 1, 2))
     g = [F(m * (m + 2), 3) for m in ms]
-    f = [sum(unif_ge(m, l) for l in levs) for m in ms]
+    f = [sum((unif_ge(m, l[0]) * l[1]) if isinstance(l, tuple) else unif_ge(m, l) for l in levs)
+         for m in ms]
     if K > g[-1]:
         return None
     # float search for the best chord, then exact verification of the dual line
@@ -185,16 +186,16 @@ def two_block(K1, K2, cs, Uw, mode, M=None):
         if not levs:
             return F(0)
         if K == 0:
-            return sum(Tf(l) for l in levs)
+            return sum((Tf(l[0]) * l[1]) if isinstance(l, tuple) else Tf(l) for l in levs)
         return lp_uni(levs, K, M, p)[0]
 
     info = {'neg': len(neg), 'cap_free': cap_free}
     ok = True
     for j, B in enumerate(blocks):
-        v = val(B, True)
-        capj = Tf(p) if K == 0 else F(1, 2)
-        info['D%d' % j] = (v, capj)
-        if v > capj:
+        # linear form of (D_j): sup_V [sum_B Pr(V >= l) - Pr(V >= p)] <= 0
+        v = val(B + [(p, -1)], True) if B else F(-1)
+        info['D%d' % j] = (v, F(0))
+        if v > 0:
             ok = False
     vF = val(free, False)
     info['F'] = (vF, cap_free)
@@ -221,24 +222,48 @@ def direct_lp(K1, K2, cs, Uw, M=None):
     return v / 2 ** len(cs), lawm
 
 
-def family(cs_list, K2max, DK, kmax, Mextra=0):
+def verify_fake(K1, K2, cs, k, mix):
+    """Explicit check of a fake law V = sum lam * U_m (exact): returns (E V^2, peeled objective)."""
+    from collections import defaultdict
+    mass = defaultdict(F)
+    for m, lam in mix:
+        for z in range(-m, m + 1, 2):
+            mass[z] += F(lam) / (m + 1)
+    var = sum(q * z * z for z, q in mass.items())
+    N = K1 * K1 + K2 * K2 + sum(c * c for c in cs) + k
+    m1 = isqrt(2 * N) + 1
+    obj = F(0)
+    for sig in product((1, -1), repeat=len(cs)):
+        y = sum(a * b for a, b in zip(sig, cs))
+        for s_ in (K1 + K2, K1 - K2, K2 - K1, -K1 - K2):
+            obj += sum(q for z, q in mass.items() if z >= m1 - s_ - y)
+    return var, obj / 2 ** len(cs), sum(mass.values())
+
+
+def family(cs_list, K2max, DK, kmax, Mextra=0, Ubase=()):
     """Tabulate over (K1, K2, cs, 1^k)."""
     for cs in cs_list:
-        stats = dict(n=0, direct_fail=0, tb_exact_fail=0, tb_lp_fail=0, eq=0, kmax_direct_fail=None, kmax_tb_lp_fail=None)
+        stats = dict(n=0, direct_fail=0, tb_exact_fail=0, tb_lp_fail=0, eq=0, kmax_direct_fail=None, kmax_tb_lp_fail=None, both_fail=0, kmax_both_fail=None)
         lpfail_by_k = {}
+        both_by_k = {}
+        last_both = None
         worst_direct = (F(0), None)
         ex_tb_lp = None
         ex_tb_exact = None
         tight = []
         for k in range(0, kmax + 1):
-            Uw = [1] * k
+            Uw = list(Ubase) + [1] * k
+            if (Uw and all(u % 2 == 0 for u in Uw)) or P.lattice_class(Uw) != 'LC':
+                continue
             for K2 in range(max(cs), K2max + 1):
                 for K1 in range(K2, K2 + DK + 1):
                     stats['n'] += 1
+                    if K2 < max(list(cs) + list(Ubase)):
+                        continue
                     tv = true_A(K1, K2, list(cs), Uw)
                     if tv > F(1, 2):
                         print("COUNTEREXAMPLE", (K1, K2, cs, k), tv / 4, flush=True)
-                    M = k + Mextra
+                    M = sum(Uw) + Mextra
                     dv, dl = direct_lp(K1, K2, list(cs), Uw, M)
                     if dv > F(1, 2):
                         stats['direct_fail'] += 1
@@ -258,14 +283,20 @@ def family(cs_list, K2max, DK, kmax, Mextra=0):
                         ex_tb_lp = ex_tb_lp or ((K1, K2, cs, k), tv, il)
                     if tv == F(1, 2):
                         stats['eq'] += 1
+                    if dv > F(1, 2) and not ok_l:
+                        stats['both_fail'] += 1
+                        stats['kmax_both_fail'] = k
+                        both_by_k[k] = both_by_k.get(k, 0) + 1
+                        last_both = ((K1, K2, cs, k), tv, dv, il)
                     if F(1, 2) - tv <= F(1, 64) and k > 0:
                         tight.append(((K1, K2, cs, k), tv, dv, ok_l))
-        print("family cs=%s, K2<=%d, K1<=K2+%d, k<=%d, support bound M=k+%d" % (cs, K2max, DK, kmax, Mextra))
+        print("family cs=%s, U=%s+1^k (LC only), K2<=%d, K1<=K2+%d, k<=%d, support bound M=sum(U)+%d" % (cs, list(Ubase), K2max, DK, kmax, Mextra))
         print("  ", stats)
         print("   largest LP-minus-true gap among direct-LP failures:", worst_direct)
         print("   first two-block(exact) failure:", ex_tb_exact)
         print("   first two-block(lp) failure:", ex_tb_lp)
         print("   two-block(lp) failures by k:", lpfail_by_k)
+        print("   BOTH direct and two-block(lp) fail, by k:", both_by_k, "last:", last_both)
         if stats['tb_lp_fail']:
             print("   last two-block(lp) failure:", last_lp)
         print("   tight (1/2 - 4Pr <= 1/64, k>0): count", len(tight), "first 12:", tight[:12])
@@ -274,7 +305,13 @@ def family(cs_list, K2max, DK, kmax, Mextra=0):
 
 if __name__ == "__main__":
     which = sys.argv[1]
+    if which == "fake":
+        for (K1, K2, cs, k, mix) in eval(sys.argv[2]):
+            v, o, tot = verify_fake(K1, K2, cs, k, mix)
+            print((K1, K2, cs, k), "law", mix, "mass", tot, "E V^2", v, "(=k?)", v == k,
+                  "objective", o, "> 1/2:", o > F(1, 2), " true 4Pr:", true_A(K1, K2, list(cs), [1] * k))
     if which == "fam":
         cs_list = eval(sys.argv[2])
         family(cs_list, int(sys.argv[3]), int(sys.argv[4]), int(sys.argv[5]),
-               int(sys.argv[6]) if len(sys.argv) > 6 else 0)
+               int(sys.argv[6]) if len(sys.argv) > 6 else 0,
+               eval(sys.argv[7]) if len(sys.argv) > 7 else ())

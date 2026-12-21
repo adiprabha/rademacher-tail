@@ -89,3 +89,10 @@ Both claims are disjoint from every other Barritz region (a_max ≤ 0.0826 force
 - Barritz's elementary Prop 5.1 is strictly inside our P4.
 - Barritz Thm 9.1, if correct, would cover our whole small-coefficient line (C-0006 a_max, C-0011).
 - P1, P2, P3 and the long-fine-tail parts of P6/P7 (for example (10,10,10,1¹⁰⁰⁰)) meet no Barritz region.
+
+## Pointer: Phase 5 Task 4c (external (A), (B), (C), referee 2026-12-21)
+See memos/novelty_table_4c.md for the full table and run log. Both (A) and (B) are external and PROPOSED.
+- P9 ⊂ (A) ∩ (B), so C-0008 and C-0038..C-0040 are inside it. The equality criterion of (A) at K3 = 1 equals C-0040.
+- (A) and (B) cover no region P1..P8 beyond a Lebesgue-null commensurable slice. Witnesses with residual (3,2^m) are given.
+- (A) closes the (K,K,K,1^k) gap of C-0027/C-0036, if (A) holds.
+- The smallest vectors covered by nothing (P1..P9, A, B, C-0001) are at n = 12 with max weight 3: 26 of them, the first being (3^5,1^7).

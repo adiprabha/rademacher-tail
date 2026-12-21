@@ -1,0 +1,6 @@
+witness P1: [60, 15, 13, 3, 2, 1]..(n=33) regions=['P1', 'P2', 'P5'] A=False B=False n=33 Pr=407416626/8589934592=0.047430
+witness P2: [57, 17, 9, 3, 2, 1]..(n=41) regions=['P2', 'P5'] A=False B=False n=41 Pr=107332059618/2199023255552=0.048809
+witness P4: [48, 26, 16, 3, 2, 1]..(n=37) regions=['P4', 'P5'] A=False B=False n=37 Pr=15157732240/137438953472=0.110287
+witness P5: [48, 26, 16, 3, 2, 1]..(n=37) regions=['P4', 'P5'] A=False B=False n=37 Pr=15157732240/137438953472=0.110287
+witness P8: [9, 9, 9, 9, 9, 8]..(n=27) regions=['P8'] A=False B=False n=27 Pr=10980114/134217728=0.081808
+not found: ['P3', 'P6', 'P7'] tries 400000

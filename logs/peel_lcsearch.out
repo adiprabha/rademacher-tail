@@ -1,0 +1,4 @@
+(5, 5, (3,), 16) LC search best 0.398119  unimodal LP 55/102 = 0.539216  true B_k 0.362274
+(8, 8, (8,), 20) LC search best 0.416922  unimodal LP 157/308 = 0.509740  true B_k 0.376071
+(4, 4, (3,), 10) LC search best 0.398071  unimodal LP 23/44 = 0.522727  true B_k 0.349609
+(12, 12, (4, 2), 28) LC search best 0.450618  unimodal LP 149/290 = 0.513793  true B_k 0.445176

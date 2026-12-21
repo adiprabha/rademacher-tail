@@ -1,0 +1,68 @@
+campaign exhsmall  C source sha256 737d7cc44e04bf46ab93118853ca9ee5d726f597d9c3183ee9c014512f2a4dc0
+job 0: 1 prefixes (len 0..0), V=1..12 (12 values), tail len 1..20
+EQ n=6 w=12 12 12 3 2 1 
+EQ n=6 w=12 12 12 3 1 1 
+EQ n=6 w=12 12 12 2 2 2 
+EQ n=6 w=12 12 12 2 2 1 
+EQ n=6 w=12 12 12 2 1 1 
+EQ n=6 w=12 12 12 1 1 1 
+EQ n=7 w=12 12 12 3 1 1 1 
+EQ n=7 w=12 12 12 2 2 1 1 
+SUMMARY prefixes=1 lists=225792839 disproofs=0 equality=2771 eqhash=c0daae6e0e4c4e48
+FORCED equality cases by #forced coords (w_i > J): f0=0 f1=0 f2=1203 f>=3=1568
+NEAR c=255 2^(n-3)=256 deficit=1 ratio=0.996093750 n=11 w=12 12 12 1 1 1 1 1 1 1 1 
+NEAR c=255 2^(n-3)=256 deficit=1 ratio=0.996093750 n=11 w=12 12 11 1 1 1 1 1 1 1 1 
+NEAR c=127 2^(n-3)=128 deficit=1 ratio=0.992187500 n=10 w=12 12 9 1 1 1 1 1 1 1 
+NEAR c=127 2^(n-3)=128 deficit=1 ratio=0.992187500 n=10 w=12 12 10 1 1 1 1 1 1 1 
+NEAR c=127 2^(n-3)=128 deficit=1 ratio=0.992187500 n=10 w=12 12 12 2 1 1 1 1 1 1 
+NEAR c=127 2^(n-3)=128 deficit=1 ratio=0.992187500 n=10 w=12 12 11 2 1 1 1 1 1 1 
+NEAR c=127 2^(n-3)=128 deficit=1 ratio=0.992187500 n=10 w=12 12 11 1 1 1 1 1 1 1 
+NEAR c=127 2^(n-3)=128 deficit=1 ratio=0.992187500 n=10 w=12 12 8 1 1 1 1 1 1 1 
+NEAR c=127 2^(n-3)=128 deficit=1 ratio=0.992187500 n=10 w=12 11 11 1 1 1 1 1 1 1 
+NEAR c=127 2^(n-3)=128 deficit=1 ratio=0.992187500 n=10 w=12 11 10 1 1 1 1 1 1 1 
+NEAR c=127 2^(n-3)=128 deficit=1 ratio=0.992187500 n=10 w=12 12 12 1 1 1 1 1 1 1 
+NEAR c=127 2^(n-3)=128 deficit=1 ratio=0.992187500 n=10 w=12 11 9 1 1 1 1 1 1 1 
+job 1: 1 prefixes (len 0..0), V=1..8 (8 values), tail len 1..28
+EQ n=6 w=8 8 8 2 1 1 
+EQ n=6 w=8 8 8 1 1 1 
+EQ n=7 w=8 8 8 1 1 1 1 
+EQ n=6 w=8 8 7 1 1 1 
+EQ n=6 w=8 8 6 1 1 1 
+EQ n=6 w=8 8 5 1 1 1 
+EQ n=6 w=8 8 4 4 4 1 
+EQ n=6 w=8 8 4 2 2 2 
+SUMMARY prefixes=1 lists=30260339 disproofs=0 equality=508 eqhash=7a17a290e11688f3
+FORCED equality cases by #forced coords (w_i > J): f0=0 f1=0 f2=220 f>=3=288
+NEAR c=63 2^(n-3)=64 deficit=1 ratio=0.984375000 n=9 w=8 8 8 1 1 1 1 1 1 
+NEAR c=31 2^(n-3)=32 deficit=1 ratio=0.968750000 n=8 w=8 8 8 1 1 1 1 1 
+NEAR c=31 2^(n-3)=32 deficit=1 ratio=0.968750000 n=8 w=8 8 5 1 1 1 1 1 
+NEAR c=31 2^(n-3)=32 deficit=1 ratio=0.968750000 n=8 w=7 6 6 1 1 1 1 1 
+NEAR c=31 2^(n-3)=32 deficit=1 ratio=0.968750000 n=8 w=8 8 6 1 1 1 1 1 
+NEAR c=31 2^(n-3)=32 deficit=1 ratio=0.968750000 n=8 w=8 7 7 1 1 1 1 1 
+NEAR c=31 2^(n-3)=32 deficit=1 ratio=0.968750000 n=8 w=8 7 6 1 1 1 1 1 
+NEAR c=31 2^(n-3)=32 deficit=1 ratio=0.968750000 n=8 w=8 8 7 1 1 1 1 1 
+NEAR c=31 2^(n-3)=32 deficit=1 ratio=0.968750000 n=8 w=8 7 5 1 1 1 1 1 
+NEAR c=31 2^(n-3)=32 deficit=1 ratio=0.968750000 n=8 w=8 6 6 1 1 1 1 1 
+NEAR c=31 2^(n-3)=32 deficit=1 ratio=0.968750000 n=8 w=7 7 7 1 1 1 1 1 
+NEAR c=31 2^(n-3)=32 deficit=1 ratio=0.968750000 n=8 w=7 7 6 1 1 1 1 1 
+job 2: 1 prefixes (len 0..0), V=1..4 (4 values), tail len 1..50
+EQ n=6 w=4 4 2 1 1 1 
+EQ n=7 w=4 4 1 1 1 1 1 
+EQ n=9 w=4 4 1 1 1 1 1 1 1 
+EQ n=7 w=4 3 1 1 1 1 1 
+EQ n=7 w=3 3 1 1 1 1 1 
+SUMMARY prefixes=1 lists=316250 disproofs=0 equality=41 eqhash=c664b6b98f52f6ec
+FORCED equality cases by #forced coords (w_i > J): f0=0 f1=0 f2=15 f>=3=26
+NEAR c=30 2^(n-3)=32 deficit=2 ratio=0.937500000 n=8 w=4 3 3 3 3 3 3 3 
+NEAR c=30 2^(n-3)=32 deficit=2 ratio=0.937500000 n=8 w=4 2 2 2 2 2 2 2 
+NEAR c=30 2^(n-3)=32 deficit=2 ratio=0.937500000 n=8 w=3 2 2 2 2 2 2 2 
+NEAR c=30 2^(n-3)=32 deficit=2 ratio=0.937500000 n=8 w=2 1 1 1 1 1 1 1 
+NEAR c=232 2^(n-3)=256 deficit=24 ratio=0.906250000 n=11 w=4 4 4 4 4 4 4 4 4 4 3 
+NEAR c=29 2^(n-3)=32 deficit=3 ratio=0.906250000 n=8 w=4 1 1 1 1 1 1 1 
+NEAR c=232 2^(n-3)=256 deficit=24 ratio=0.906250000 n=11 w=3 3 3 3 3 3 3 3 3 3 3 
+NEAR c=232 2^(n-3)=256 deficit=24 ratio=0.906250000 n=11 w=3 3 3 3 3 3 3 3 3 3 2 
+NEAR c=464 2^(n-3)=512 deficit=48 ratio=0.906250000 n=12 w=4 4 4 4 4 4 4 4 4 4 4 1 
+NEAR c=232 2^(n-3)=256 deficit=24 ratio=0.906250000 n=11 w=4 4 4 4 4 4 4 4 4 4 4 
+NEAR c=232 2^(n-3)=256 deficit=24 ratio=0.906250000 n=11 w=2 2 2 2 2 2 2 2 2 2 2 
+NEAR c=29 2^(n-3)=32 deficit=3 ratio=0.906250000 n=8 w=3 1 1 1 1 1 1 1 
+TOTAL {'lists': 256369428, 'disproofs': 0, 'equality': 3320}

@@ -1,0 +1,28 @@
+  subtree 20/528 nodes=943 open=0
+  subtree 40/528 nodes=8627 open=0
+  subtree 60/528 nodes=27569 open=0
+  subtree 80/528 nodes=33293 open=0
+  subtree 100/528 nodes=60941 open=0
+  subtree 120/528 nodes=102001 open=0
+  subtree 140/528 nodes=212021 open=0
+  subtree 160/528 nodes=229803 open=0
+  subtree 180/528 nodes=234447 open=0
+  subtree 200/528 nodes=237355 open=0
+  subtree 220/528 nodes=241229 open=0
+  subtree 240/528 nodes=290357 open=0
+  subtree 260/528 nodes=445429 open=0
+  subtree 280/528 nodes=449201 open=0
+  subtree 300/528 nodes=469341 open=0
+  subtree 320/528 nodes=494231 open=0
+  subtree 340/528 nodes=518047 open=0
+  subtree 360/528 nodes=562385 open=0
+  subtree 380/528 nodes=563131 open=0
+  subtree 400/528 nodes=568469 open=0
+  subtree 420/528 nodes=631681 open=0
+  subtree 440/528 nodes=631959 open=0
+  subtree 460/528 nodes=632159 open=0
+  subtree 480/528 nodes=632217 open=0
+  subtree 500/528 nodes=632357 open=0
+  subtree 520/528 nodes=632483 open=0
+n=11 possible_words=546 incompatible_pairs=36788 closed=True nodes=632505 count_leaves=249710 infeasible_leaves=66543 max_depth=50 open=0 digest=0e3f96230bf223e3 time=296.8s
+RESULT: every real vector of length <= 11 satisfies the target

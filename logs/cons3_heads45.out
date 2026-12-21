@@ -1,0 +1,48 @@
+campaign heads45  C source sha256 737d7cc44e04bf46ab93118853ca9ee5d726f597d9c3183ee9c014512f2a4dc0
+job 0: 286 prefixes (len 0..10), V=1..48 (48 values), tail len 4..5
+EQ n=6 w=3 48 48 48 19 1 
+EQ n=6 w=3 48 48 48 18 2 
+EQ n=6 w=3 48 48 48 18 1 
+EQ n=6 w=3 48 48 48 17 3 
+EQ n=6 w=3 48 48 48 17 2 
+EQ n=6 w=3 48 48 48 17 1 
+EQ n=6 w=3 48 48 48 16 4 
+EQ n=6 w=3 48 48 48 16 3 
+SUMMARY prefixes=286 lists=814773960 disproofs=0 equality=16264930 eqhash=7892ca82917d3b5f
+FORCED equality cases by #forced coords (w_i > J): f0=0 f1=0 f2=1522093 f>=3=14742837
+NEAR c=4095 2^(n-3)=4096 deficit=1 ratio=0.999755859 n=15 w=3 3 3 3 3 3 3 2 1 1 48 48 48 1 1 
+NEAR c=4095 2^(n-3)=4096 deficit=1 ratio=0.999755859 n=15 w=3 3 3 3 3 3 3 2 1 1 48 48 47 1 1 
+NEAR c=4095 2^(n-3)=4096 deficit=1 ratio=0.999755859 n=15 w=3 3 3 3 3 3 3 2 1 1 48 48 46 1 1 
+NEAR c=4095 2^(n-3)=4096 deficit=1 ratio=0.999755859 n=15 w=3 3 3 3 3 3 3 2 1 1 48 48 45 1 1 
+NEAR c=4095 2^(n-3)=4096 deficit=1 ratio=0.999755859 n=15 w=3 3 3 3 3 3 3 2 1 1 48 47 47 1 1 
+NEAR c=4095 2^(n-3)=4096 deficit=1 ratio=0.999755859 n=15 w=3 3 3 3 3 3 3 2 1 1 48 47 46 1 1 
+NEAR c=4095 2^(n-3)=4096 deficit=1 ratio=0.999755859 n=15 w=3 3 3 3 3 3 3 2 1 1 48 47 45 1 1 
+NEAR c=4095 2^(n-3)=4096 deficit=1 ratio=0.999755859 n=15 w=3 3 3 3 3 3 3 2 1 1 48 46 46 1 1 
+NEAR c=4095 2^(n-3)=4096 deficit=1 ratio=0.999755859 n=15 w=3 3 3 3 3 3 3 2 1 1 47 47 47 1 1 
+NEAR c=4095 2^(n-3)=4096 deficit=1 ratio=0.999755859 n=15 w=3 3 3 3 3 3 3 2 1 1 47 47 46 1 1 
+NEAR c=4095 2^(n-3)=4096 deficit=1 ratio=0.999755859 n=15 w=3 3 3 3 3 3 3 1 1 1 48 48 48 2 1 
+NEAR c=4095 2^(n-3)=4096 deficit=1 ratio=0.999755859 n=15 w=3 3 3 3 3 3 3 1 1 1 48 48 48 1 1 
+job 1: 462 prefixes (len 0..5), V=1..40 (40 values), tail len 4..5
+EQ n=6 w=6 40 40 40 12 2 
+EQ n=6 w=6 40 40 40 12 1 
+EQ n=6 w=6 40 40 40 11 3 
+EQ n=6 w=6 40 40 40 11 2 
+EQ n=6 w=6 40 40 40 11 1 
+EQ n=6 w=6 40 40 40 10 4 
+EQ n=6 w=6 40 40 40 10 3 
+EQ n=6 w=6 40 40 40 10 2 
+SUMMARY prefixes=462 lists=558751116 disproofs=0 equality=6626813 eqhash=8fa6418a556ed279
+FORCED equality cases by #forced coords (w_i > J): f0=0 f1=0 f2=780015 f>=3=5846798
+NEAR c=127 2^(n-3)=128 deficit=1 ratio=0.992187500 n=10 w=6 6 6 6 1 40 40 7 7 7 
+NEAR c=127 2^(n-3)=128 deficit=1 ratio=0.992187500 n=10 w=6 6 6 6 1 40 39 7 7 7 
+NEAR c=127 2^(n-3)=128 deficit=1 ratio=0.992187500 n=10 w=6 6 6 6 1 40 38 7 7 7 
+NEAR c=127 2^(n-3)=128 deficit=1 ratio=0.992187500 n=10 w=6 6 6 6 1 40 37 7 7 7 
+NEAR c=127 2^(n-3)=128 deficit=1 ratio=0.992187500 n=10 w=6 6 6 6 1 40 36 7 7 7 
+NEAR c=127 2^(n-3)=128 deficit=1 ratio=0.992187500 n=10 w=6 6 6 6 1 40 35 7 7 7 
+NEAR c=127 2^(n-3)=128 deficit=1 ratio=0.992187500 n=10 w=6 6 6 6 1 39 39 7 7 7 
+NEAR c=127 2^(n-3)=128 deficit=1 ratio=0.992187500 n=10 w=6 6 6 6 1 39 38 7 7 7 
+NEAR c=127 2^(n-3)=128 deficit=1 ratio=0.992187500 n=10 w=6 6 6 6 1 39 37 7 7 7 
+NEAR c=127 2^(n-3)=128 deficit=1 ratio=0.992187500 n=10 w=6 6 6 6 1 39 36 7 7 7 
+NEAR c=127 2^(n-3)=128 deficit=1 ratio=0.992187500 n=10 w=6 6 6 6 1 39 35 7 7 7 
+NEAR c=127 2^(n-3)=128 deficit=1 ratio=0.992187500 n=10 w=6 6 6 6 1 38 38 7 7 7 
+TOTAL {'lists': 1373525076, 'disproofs': 0, 'equality': 22891743}

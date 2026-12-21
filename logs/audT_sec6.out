@@ -1,0 +1,2 @@
+sec6 checks 39800
+min margin (2^(k-1)-total)/2^k = 153/8192 ~ 0.0186767578125 at k,m = 13 1 cutoffs 4 5 8

@@ -1,0 +1,4 @@
+m2 = 13/16: nonneg=False, reconstructs R' exactly: False
+m2 = 3/4: nonneg=False, reconstructs R' exactly: False
+m2 = 23/32: nonneg=False, reconstructs R' exactly: False
+done: candidates exhausted (m2 in (0, mu] with T-2m2 an atom)

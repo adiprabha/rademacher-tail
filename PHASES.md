@@ -1,0 +1,15 @@
+# Phase plan
+
+Phase 0 (this session): scaffolding, fixtures pass, commit, RESTART.md.
+Phase 1: referee literature pass + blind memos from probability, geometry, analysis, duality, constructions (hints sealed). Each memo to memos/<role>.md. Director reads files only.
+Phase 2: release hints. Auditor rederives Reduction E and the Q ≥ rL lemma from statements alone. Implement computation (3). Separate E from S; log worst instances.
+Phase 3: pick two distinct proof routes + one cheap disproof search; implement (4); file claims with status.
+Phase 4+: continue only for a structural gain, credible obstruction, or exact witness. Freeze claim; independent replay by a fresh auditor; statement-only packet for an outside referee.
+Each later session starts with: "Read RESTART.md, PHASES.md and CLAUDE.md, then run Phase N."
+
+## Status
+- Phase 0: done (2026-12-21).
+- Phase 1: done (2026-12-21).
+- Phase 2: done (2026-12-21). Outcome PATH-C. See logs/decisions.md, logs/worst_S.md.
+- Phase 3: done (2026-12-21). The n = 12 all-real run timed out at 2 h (about 680 of 4,138 subtrees, 0 open); n = 12 uncovered.
+- Phase 4: done (2026-12-21), 12 of 12 subagent calls. Frozen: Theorem P+ (C-0037), packet memos/packet_C-0037.md. Next: Phase 5 (see RESTART.md).

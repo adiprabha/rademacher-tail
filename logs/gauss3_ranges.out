@@ -1,0 +1,33 @@
+K=10 lattice k<=150: +prev k=1..18; none k=19..200
+    none endpoint k=19 exact slack 0.17953
+    none endpoint k=200 exact slack 0.31666
+K=15 lattice k<=337: +prev k=1..27; none k=28..433; G3 k=434..450
+    none endpoint k=28 exact slack 0.09246
+    none endpoint k=433 exact slack 0.34802
+    G3 endpoint k=434 exact slack 0.38394
+    G3 endpoint k=450 exact slack 0.37226
+K=20 lattice k<=600: +prev k=1..37; none k=38..455; G3 k=456..800
+    none endpoint k=38 exact slack 0.03647
+    none endpoint k=455 exact slack 0.35020
+    G3 endpoint k=456 exact slack 0.31914
+    G3 endpoint k=800 exact slack 0.34467
+K=25 lattice k<=937: +prev k=1..47; none k=48..494; G3 k=495..1250
+    none endpoint k=48 exact slack 0.02973
+    none endpoint k=494 exact slack 0.29700
+    G3 endpoint k=495 exact slack 0.32190
+    G3 endpoint k=1250 exact slack 0.37214
+K=30 lattice k<=1350: +prev k=1..56; none k=57..549; G3 k=550..1800
+    none endpoint k=57 exact slack 0.01657
+    none endpoint k=549 exact slack 0.28565
+    G3 endpoint k=550 exact slack 0.30625
+    G3 endpoint k=1800 exact slack 0.35387
+K=40 lattice k<=2400: +prev k=1..75; none k=76..695; G3 k=696..3200
+    none endpoint k=76 exact slack 0.00772
+    none endpoint k=695 exact slack 0.24926
+    G3 endpoint k=696 exact slack 0.26430
+    G3 endpoint k=3200 exact slack 0.35844
+K=60 lattice k<=5400: +prev k=1..113; none k=114..1071; G3 k=1072..7200
+    none endpoint k=114 exact slack 0.00093
+    none endpoint k=1071 exact slack 0.20739
+    G3 endpoint k=1072 exact slack 0.21703
+    G3 endpoint k=7200 exact slack 0.34457

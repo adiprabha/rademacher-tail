@@ -1,0 +1,16 @@
+vectors 720; G3 (k=3) covers 13; best G_k (3<=k<=12) covers 314; G_k but not G3: 301, of which not prior: 296
+  (20,16,12,10,1^20) n=24 exact 0.42395 G3 bound -2.0794 best G_k bound 0.1458 at k=12
+  (20^3,10^2,1^20) n=25 exact 0.27754 G3 bound -2.0586 best G_k bound 0.0437 at k=12
+  (20^3,10^3,1^20) n=26 exact 0.40138 G3 bound -1.7534 best G_k bound 0.1753 at k=12
+  (20,16,12,10^3,1^20) n=26 exact 0.32211 G3 bound -1.8363 best G_k bound 0.0337 at k=6
+  (20^3,10^4,1^20) n=27 exact 0.26657 G3 bound -1.5414 best G_k bound 0.0694 at k=12
+  (20,16,12,10^4,1^20) n=27 exact 0.35269 G3 bound -1.9884 best G_k bound 0.1096 at k=12
+  (20^3,10^5,1^20) n=28 exact 0.39248 G3 bound -1.3817 best G_k bound 0.1574 at k=8
+  (20,16,12,10^5,1^20) n=28 exact 0.28734 G3 bound -2.1289 best G_k bound 0.0147 at k=12
+  (20^3,10^6) n=9 exact 0.60938 G3 bound -1.3180 best G_k bound 0.0851 at k=8
+  (20^3,10^6,1^20) n=29 exact 0.36481 G3 bound -1.2546 best G_k bound 0.1532 at k=12
+  (20,16,12,10^6,1^20) n=29 exact 0.38101 G3 bound -2.2609 best G_k bound 0.1201 at k=12
+  (20^3,10^6,1^400) n=409 exact 0.37104 G3 bound -1.2629 best G_k bound 0.0013 at k=9
+min exact slack among G_k-covered: 0.000000 at (20^3,6)
+smallest nonnegative best bound: 0.000e+00 (k=3) exact 0.000000 at (20^3,6)
+violations: 0  digest ca4016ac320cd2852b13d74836f48e04a0eb835fd1e54a792a4d23538c2782f2

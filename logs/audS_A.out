@@ -1,0 +1,24 @@
+C-0015 R: Var=16/25 EY^2=1 atoms(Y^2)=[Fraction(0, 1), Fraction(49, 64), Fraction(81, 64), Fraction(441, 64)]
+  (i-a) min slack p=2: 45/256 at (a^2,b^2)=(49/64,81/64); p=4: 2401/16384
+  (i-b) sum = 21/64 <= 1/2, slack 11/64
+  (ii) inf LHS = 79/512, sup RHS = 79/512, margin 0; finite menus 360, min finite slack 49/2048
+C-0022 R': Var=5/4 EY^2=1 atoms(Y^2)=[Fraction(121, 500), Fraction(961, 500)]
+  (i-a) min slack p=2: 0 at (a^2,b^2)=(121/500,961/500); p=4: 0
+  (i-b) sum = 379/1680 <= 1/2, slack 461/1680
+  (ii) inf LHS = 174719/840000, sup RHS = 174719/840000, margin 0; finite menus 100, min finite slack 55781/3360000
+C-0022 R: Var=3/2 EY^2=1 atoms(Y^2)=[Fraction(1, 600), Fraction(147, 200), Fraction(1681, 600)]
+  (i-a) min slack p=2: 461/1008000 at (a^2,b^2)=(147/200,1681/600); p=4: 461/604800000
+  (i-b) sum = 379/1680 <= 1/2, slack 461/1680
+  (ii) inf LHS = 409699/2016000, sup RHS = 409699/2016000, margin 0; finite menus 360, min finite slack 370061/8064000
+C-0028 R3: Var=23/25 EY^2=1 atoms(Y^2)=[Fraction(0, 1), Fraction(100, 23)]
+  (i-a) min slack p=2: 0 at (a^2,b^2)=(0,100/23); p=4: 0
+  (i-b) sum = 23/50 <= 1/2, slack 1/25
+  (ii) inf LHS = 77/200, sup RHS = 77/200, margin 0; finite menus 30, min finite slack 0
+C-0033 R': Var=23/16 EY^2=1 atoms(Y^2)=[Fraction(63001, 1437500), Fraction(3066001, 1437500), Fraction(169, 23)]
+  (i-a) min slack p=2: 26365186983/1432898562500 at (a^2,b^2)=(63001/1437500,3066001/1437500); p=4: 3273841012543338443641/3092777212916015625000000
+  (i-b) sum = 685068959609/1496693698500 <= 1/2, slack 63277889641/1496693698500
+  (ii) inf LHS = 161960491941553837/614713483312500000, sup RHS = 161960491941553837/614713483312500000, margin 0; finite menus 360, min finite slack 51964905518060641/17211977532750000000
+C-0033 R: Var=2 EY^2=1 atoms(Y^2)=[Fraction(249001, 2000000), Fraction(1002001, 2000000), Fraction(25, 8), Fraction(6255001, 2000000), Fraction(8, 1)]
+  (i-a) min slack p=2: 260203826497327/5986774794000000 at (a^2,b^2)=(1002001/2000000,25/8); p=4: 1238425368621847435231/11973549588000000000000
+  (i-b) sum = 685949088859/1995591598000 <= 1/2, slack 311846710141/1995591598000
+  (ii) inf LHS = 2932699293463790359/11973549588000000000, sup RHS = 2932699293463790359/11973549588000000000, margin 0; finite menus 4896, min finite slack 1328416598578286641/47894198352000000000

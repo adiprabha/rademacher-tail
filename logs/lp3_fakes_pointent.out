@@ -1,0 +1,8 @@
+== POINT FAKE (ENT-surviving) at (2, 13/16): law of |R'| = {377/2000: 24279/9444424644655000, 627/2000: 226343/500185, 47/125: 145559/906875, 3627/2000: 3654759042878689/9444424644655000}
+   E g(|R|) = 1519852483981067/18888849289310000 = 0.080463
+   F+-: True;  M6: True;  M8: True;  M10: True
+   ENT: E[s^2 log s^2] <= 1.36757509 < q log q + c q >= 1.36957509: True
+   T1 = 0.806512 >= 1/2: True; T2 = 0.613025 >= 1/2: True
+   R': Hoeffding min ratio >= 1.51474: SAT; Lemma R' max far-near = 0 (SAT); (i) sum 0.38698 <= 1/2: True; (ii) R1 = J: True, LHS >= R1, R2: True
+   R: Hoeffding min ratio >= 1.84360: SAT; Lemma R' max far-near = 0 (SAT); (i) sum 0.29023 <= 1/2: True; (ii) R1 = J: True, LHS >= R1, R2: True
+   NUMERICAL max_p E|Y|^p/E|G|^p (R') = 1.000000 at p = 2.0

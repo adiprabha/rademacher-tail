@@ -1,0 +1,1 @@
+refine z in [585/512,587/512] width 1/8192, mu step 1/4096 up to 5/32: OK; min margin 8.974e-04 at z1=1173/1024 mu0=639/4096

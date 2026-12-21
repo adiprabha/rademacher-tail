@@ -1,0 +1,10 @@
+cell ['13/8', '7/4', '25/32', '27/32']: HO level v=8, vlo=935/1024 vhi=1167/1024 yV=0.153936 yH=3.43949 yE=0.233649
+  near thresholds ['57/32', '57/32', '107/32'], far ['107/32', '107/32', '157/32']
+  sup_s G(s) <= -0.3443826790 attained on gap (Fraction(57, 32), Fraction(107, 32))
+  HO rhs 1.278e-12, ENT rhs 0.9805044893
+  independent bound = 0.0601440645  (NOT negative)
+cell ['13/8', '7/4', '25/32', '27/32']: HO level v=8, vlo=935/1024 vhi=1167/1024 yV=0 yH=3.43949 yE=0.25961
+  near thresholds ['57/32', '57/32', '107/32'], far ['107/32', '107/32', '157/32']
+  sup_s G(s) <= 0.0489249616 attained on gap (Fraction(57, 32), Fraction(107, 32))
+  HO rhs 1.278e-12, ENT rhs 0.9805044893
+  independent bound = 0.3034740250  (NOT negative)

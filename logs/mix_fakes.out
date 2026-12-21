@@ -1,0 +1,6 @@
+C-0022 at (x,mu)=(3/2,1/2): E R1^2 = 5/4 (x-mu^2 = 5/4); minimal lattice span 1/10, lattice-unimodal: False; fake S-sum = 659/1120 (0.58839, target <= 1/2); mixture cert for all unimodal R: u=425/1024; for all R = mu e + unimodal U: u=327/1024
+C-0033 at (x,mu)=(2,3/4): E R1^2 = 23/16 (x-mu^2 = 23/16); minimal lattice span 1/1000, lattice-unimodal: False; fake S-sum = 1170764920359/1995591598000 (0.58668, target <= 1/2); mixture cert for all unimodal R: u=21/64; for all R = mu e + unimodal U: u=227/1024
+PT at (x,mu)=(2,13/16): E R1^2 = 343/256 (x-mu^2 = 343/256); minimal lattice span 13/1000, lattice-unimodal: False; fake S-sum = 14332369/26026000 (0.55069, target <= 1/2); mixture cert for all unimodal R: u=293/1024; for all R = mu e + unimodal U: u=185/1024
+C-0047 at (x,mu)=(2,13/16): E R1^2 = 343/256 (x-mu^2 = 343/256); minimal lattice span 1/2000, lattice-unimodal: False; fake S-sum = 20408701773291067/37777698578620000 (0.54023, target <= 1/2); mixture cert for all unimodal R: u=293/1024; for all R = mu e + unimodal U: u=185/1024
+C-0015 (one step, a=3/5): minimal lattice span 1/10, lattice-unimodal: False; mixture cert (sum of the two strict tails <= 1/4) for every symmetric unimodal R with E R^2 = 16/25: u=21/64
+C-0028-type unimodal fake: W in {0, 10}, p = 69/2500: E R3^2 = 23/25, pi = 69/31250, Sigma6 = 3381/62500, Sigma6 > pi: True

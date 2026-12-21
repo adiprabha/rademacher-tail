@@ -1,0 +1,25 @@
+campaign exh16  C source sha256 737d7cc44e04bf46ab93118853ca9ee5d726f597d9c3183ee9c014512f2a4dc0
+job 0: 1 prefixes (len 0..0), V=1..16 (16 values), tail len 1..16
+EQ n=6 w=16 16 16 5 2 1 
+EQ n=6 w=16 16 16 5 1 1 
+EQ n=6 w=16 16 16 4 3 1 
+EQ n=6 w=16 16 16 4 2 2 
+EQ n=6 w=16 16 16 4 2 1 
+EQ n=6 w=16 16 16 4 1 1 
+EQ n=6 w=16 16 16 3 3 2 
+EQ n=6 w=16 16 16 3 3 1 
+SUMMARY prefixes=1 lists=601080389 disproofs=0 equality=10221 eqhash=fa7b10eebf817898
+FORCED equality cases by #forced coords (w_i > J): f0=0 f1=0 f2=4071 f>=3=6150
+NEAR c=1023 2^(n-3)=1024 deficit=1 ratio=0.999023438 n=13 w=16 15 15 1 1 1 1 1 1 1 1 1 1 
+NEAR c=1023 2^(n-3)=1024 deficit=1 ratio=0.999023438 n=13 w=16 16 15 1 1 1 1 1 1 1 1 1 1 
+NEAR c=1023 2^(n-3)=1024 deficit=1 ratio=0.999023438 n=13 w=16 16 16 1 1 1 1 1 1 1 1 1 1 
+NEAR c=1023 2^(n-3)=1024 deficit=1 ratio=0.999023438 n=13 w=16 16 14 1 1 1 1 1 1 1 1 1 1 
+NEAR c=511 2^(n-3)=512 deficit=1 ratio=0.998046875 n=12 w=16 16 12 1 1 1 1 1 1 1 1 1 
+NEAR c=511 2^(n-3)=512 deficit=1 ratio=0.998046875 n=12 w=16 16 14 2 1 1 1 1 1 1 1 1 
+NEAR c=511 2^(n-3)=512 deficit=1 ratio=0.998046875 n=12 w=16 16 15 1 1 1 1 1 1 1 1 1 
+NEAR c=511 2^(n-3)=512 deficit=1 ratio=0.998046875 n=12 w=16 16 14 1 1 1 1 1 1 1 1 1 
+NEAR c=511 2^(n-3)=512 deficit=1 ratio=0.998046875 n=12 w=16 16 16 1 1 1 1 1 1 1 1 1 
+NEAR c=511 2^(n-3)=512 deficit=1 ratio=0.998046875 n=12 w=16 16 16 2 1 1 1 1 1 1 1 1 
+NEAR c=511 2^(n-3)=512 deficit=1 ratio=0.998046875 n=12 w=16 16 13 1 1 1 1 1 1 1 1 1 
+NEAR c=511 2^(n-3)=512 deficit=1 ratio=0.998046875 n=12 w=16 16 11 1 1 1 1 1 1 1 1 1 
+TOTAL {'lists': 601080389, 'disproofs': 0, 'equality': 10221}

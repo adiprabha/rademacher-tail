@@ -1,0 +1,24 @@
+campaign exh24  C source sha256 e06a75bee36d526208ae33dc20005a19763eb1f7aea1037b6cb17e9906238d03
+job 0: 1 prefixes (len 0..0), V=1..24 (24 values), tail len 1..13
+EQ n=6 w=24 24 24 9 1 1 
+EQ n=6 w=24 24 24 8 2 1 
+EQ n=6 w=24 24 24 8 1 1 
+EQ n=6 w=24 24 24 7 4 1 
+EQ n=6 w=24 24 24 7 3 2 
+EQ n=6 w=24 24 24 7 3 1 
+EQ n=6 w=24 24 24 7 2 2 
+EQ n=6 w=24 24 24 7 2 1 
+SUMMARY prefixes=1 lists=3562467299 disproofs=0 equality=80175 eqhash=4dc5161d958a47d5
+NEAR c=1023 2^(n-3)=1024 deficit=1 ratio=0.999023438 n=13 w=24 24 24 3 2 2 1 1 1 1 1 1 1 
+NEAR c=1023 2^(n-3)=1024 deficit=1 ratio=0.999023438 n=13 w=24 24 24 3 2 1 1 1 1 1 1 1 1 
+NEAR c=1023 2^(n-3)=1024 deficit=1 ratio=0.999023438 n=13 w=24 24 24 2 2 2 2 1 1 1 1 1 1 
+NEAR c=1023 2^(n-3)=1024 deficit=1 ratio=0.999023438 n=13 w=24 24 24 2 2 2 1 1 1 1 1 1 1 
+NEAR c=1023 2^(n-3)=1024 deficit=1 ratio=0.999023438 n=13 w=24 24 24 4 2 1 1 1 1 1 1 1 1 
+NEAR c=1023 2^(n-3)=1024 deficit=1 ratio=0.999023438 n=13 w=24 24 23 5 1 1 1 1 1 1 1 1 1 
+NEAR c=1023 2^(n-3)=1024 deficit=1 ratio=0.999023438 n=13 w=24 24 23 4 2 1 1 1 1 1 1 1 1 
+NEAR c=1023 2^(n-3)=1024 deficit=1 ratio=0.999023438 n=13 w=24 24 24 4 1 1 1 1 1 1 1 1 1 
+NEAR c=1023 2^(n-3)=1024 deficit=1 ratio=0.999023438 n=13 w=24 24 24 5 1 1 1 1 1 1 1 1 1 
+NEAR c=1023 2^(n-3)=1024 deficit=1 ratio=0.999023438 n=13 w=24 24 23 4 1 1 1 1 1 1 1 1 1 
+NEAR c=1023 2^(n-3)=1024 deficit=1 ratio=0.999023438 n=13 w=24 24 23 3 3 1 1 1 1 1 1 1 1 
+NEAR c=1023 2^(n-3)=1024 deficit=1 ratio=0.999023438 n=13 w=24 24 24 3 3 1 1 1 1 1 1 1 1 
+TOTAL {'lists': 3562467299, 'disproofs': 0, 'equality': 80175}

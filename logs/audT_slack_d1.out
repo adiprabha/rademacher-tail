@@ -1,0 +1,19 @@
+K 200 k 400 d=0.998753 2sumQ=0.960131 min_j L_j/RHS(6)=1.060442 argmin j 3 eq-regime
+K 200 k 401 d=1.001247 2sumQ=0.920460 min_j L_j/RHS(6)=1.064398 argmin j 3 
+K 200 k 402 d=1.003741 2sumQ=0.960230 min_j L_j/RHS(6)=1.060430 argmin j 3 
+K 200 k 403 d=1.006234 2sumQ=0.920657 min_j L_j/RHS(6)=1.064386 argmin j 3 
+K 200 k 404 d=1.008728 2sumQ=0.960328 min_j L_j/RHS(6)=1.060418 argmin j 3 
+K 200 k 405 d=1.011222 2sumQ=0.920852 min_j L_j/RHS(6)=1.064374 argmin j 3 
+K 200 k 406 d=1.013715 2sumQ=0.960426 min_j L_j/RHS(6)=1.060406 argmin j 3 
+K 500 k 1000 d=0.999500 2sumQ=0.974775 min_j L_j/RHS(6)=1.060572 argmin j 3 eq-regime
+K 500 k 1001 d=1.000500 2sumQ=0.949600 min_j L_j/RHS(6)=1.062160 argmin j 3 
+K 500 k 1002 d=1.001499 2sumQ=0.974800 min_j L_j/RHS(6)=1.060570 argmin j 3 
+K 500 k 1003 d=1.002497 2sumQ=0.949651 min_j L_j/RHS(6)=1.062158 argmin j 3 
+K 500 k 1004 d=1.003496 2sumQ=0.974825 min_j L_j/RHS(6)=1.060568 argmin j 3 
+K 500 k 1005 d=1.004495 2sumQ=0.949701 min_j L_j/RHS(6)=1.062156 argmin j 3 
+K 500 k 1006 d=1.005494 2sumQ=0.974850 min_j L_j/RHS(6)=1.060566 argmin j 3 
+K 2000 k 4000 d=0.999875 2sumQ=0.987385 min_j L_j/RHS(6)=1.060638 argmin j 3 eq-regime
+K 2000 k 4001 d=1.000125 2sumQ=0.974777 min_j L_j/RHS(6)=1.061036 argmin j 3 
+K 2000 k 4002 d=1.000375 2sumQ=0.987388 min_j L_j/RHS(6)=1.060638 argmin j 3 
+K 2000 k 4003 d=1.000625 2sumQ=0.974783 min_j L_j/RHS(6)=1.061036 argmin j 3 
+K 2000 k 4004 d=1.000875 2sumQ=0.987391 min_j L_j/RHS(6)=1.060638 argmin j 3 

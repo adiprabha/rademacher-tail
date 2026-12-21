@@ -1,0 +1,25 @@
+campaign exh40  C source sha256 737d7cc44e04bf46ab93118853ca9ee5d726f597d9c3183ee9c014512f2a4dc0
+job 0: 1 prefixes (len 0..0), V=1..40 (40 values), tail len 1..9
+EQ n=6 w=40 40 40 17 1 1 
+EQ n=6 w=40 40 40 16 2 1 
+EQ n=6 w=40 40 40 16 1 1 
+EQ n=6 w=40 40 40 15 3 1 
+EQ n=6 w=40 40 40 15 2 2 
+EQ n=6 w=40 40 40 15 2 1 
+EQ n=6 w=40 40 40 15 1 1 
+EQ n=6 w=40 40 40 14 4 1 
+SUMMARY prefixes=1 lists=2054455633 disproofs=0 equality=1426960 eqhash=86fdaebcda59fc0d
+FORCED equality cases by #forced coords (w_i > J): f0=0 f1=0 f2=291948 f>=3=1135012
+NEAR c=63 2^(n-3)=64 deficit=1 ratio=0.984375000 n=9 w=40 40 40 14 3 1 1 1 1 
+NEAR c=63 2^(n-3)=64 deficit=1 ratio=0.984375000 n=9 w=40 40 40 16 1 1 1 1 1 
+NEAR c=63 2^(n-3)=64 deficit=1 ratio=0.984375000 n=9 w=40 40 40 14 2 2 1 1 1 
+NEAR c=63 2^(n-3)=64 deficit=1 ratio=0.984375000 n=9 w=40 40 40 14 2 1 1 1 1 
+NEAR c=63 2^(n-3)=64 deficit=1 ratio=0.984375000 n=9 w=40 40 40 13 5 1 1 1 1 
+NEAR c=63 2^(n-3)=64 deficit=1 ratio=0.984375000 n=9 w=40 40 40 13 4 2 1 1 1 
+NEAR c=63 2^(n-3)=64 deficit=1 ratio=0.984375000 n=9 w=40 40 40 13 4 1 1 1 1 
+NEAR c=63 2^(n-3)=64 deficit=1 ratio=0.984375000 n=9 w=40 40 40 13 3 3 1 1 1 
+NEAR c=63 2^(n-3)=64 deficit=1 ratio=0.984375000 n=9 w=40 40 40 13 3 2 2 2 2 
+NEAR c=63 2^(n-3)=64 deficit=1 ratio=0.984375000 n=9 w=40 40 40 15 2 1 1 1 1 
+NEAR c=63 2^(n-3)=64 deficit=1 ratio=0.984375000 n=9 w=40 40 40 15 1 1 1 1 1 
+NEAR c=63 2^(n-3)=64 deficit=1 ratio=0.984375000 n=9 w=40 40 40 13 3 2 2 1 1 
+TOTAL {'lists': 2054455633, 'disproofs': 0, 'equality': 1426960}

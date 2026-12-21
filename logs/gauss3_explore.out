@@ -1,0 +1,49 @@
+grid 120 points 157547 Gam3<0 count 0 min Gam3 (1.4754001072499844e-145, (0.675, 0.55, 0.49166666666666664, 0.011785113019772003))
+equal heads a=b=c=1/sqrt(3+r): r, s, (c-h)/s, Gam3, kappa*, k_needed=1/kappa*^2
+  r= 0.02 s=0.0814 (c-h)/s=+3.835 Gam3=0.00006 kappa*=0.00000 k>=inf
+  r= 0.05 s=0.1280 (c-h)/s=+2.371 Gam3=0.00887 kappa*=0.00122 k>=671089
+  r= 0.10 s=0.1796 (c-h)/s=+1.613 Gam3=0.05339 kappa*=0.00806 k>=15406
+  r= 0.20 s=0.2500 (c-h)/s=+1.051 Gam3=0.14561 kappa*=0.02148 k>=2166
+  r= 0.30 s=0.3015 (c-h)/s=+0.787 Gam3=0.20944 kappa*=0.03052 k>=1074
+  r= 0.50 s=0.3780 (c-h)/s=+0.501 Gam3=0.27828 kappa*=0.04004 k>=624
+  r= 0.75 s=0.4472 (c-h)/s=+0.302 Gam3=0.31434 kappa*=0.04443 k>=506
+  r= 1.00 s=0.5000 (c-h)/s=+0.172 Gam3=0.33047 kappa*=0.04614 k>=470
+  r= 1.25 s=0.5423 (c-h)/s=+0.076 Gam3=0.33918 kappa*=0.04712 k>=450
+  r= 1.50 s=0.5774 (c-h)/s=+0.000 Gam3=0.34466 kappa*=0.04736 k>=446
+  r= 2.00 s=0.6325 (c-h)/s=-0.115 Gam3=0.35139 kappa*=0.04785 k>=437
+  r= 3.00 s=0.7071 (c-h)/s=-0.268 Gam3=0.35835 kappa*=0.04834 k>=428
+  r= 5.00 s=0.7906 (c-h)/s=-0.447 Gam3=0.36418 kappa*=0.04858 k>=424
+  r=10.00 s=0.8771 (c-h)/s=-0.664 Gam3=0.36836 kappa*=0.04858 k>=424
+kappa* landscape: min over grid cells binned by s and (c-h)/s
+  s in [0.0,0.1) floor((c-h)/s)=-3  min kappa* 0.14893 at (0.967, 0.233, 0.083)
+  s in [0.0,0.1) floor((c-h)/s)=-2  min kappa* 0.12573 at (0.883, 0.467, 0.017)
+  s in [0.0,0.1) floor((c-h)/s)=-1  min kappa* 0.04932 at (0.85, 0.517, 0.033)
+  s in [0.0,0.1) floor((c-h)/s)=+0  min kappa* 0.00977 at (0.717, 0.683, 0.1)
+  s in [0.0,0.1) floor((c-h)/s)=+1  min kappa* 0.00342 at (0.733, 0.65, 0.183)
+  s in [0.0,0.1) floor((c-h)/s)=+2  min kappa* 0.00000 at (0.65, 0.65, 0.383)
+  s in [0.0,0.1) floor((c-h)/s)=+3  min kappa* 0.00000 at (0.617, 0.6, 0.5)
+  s in [0.1,0.2) floor((c-h)/s)=-3  min kappa* 0.14551 at (0.983, 0.017, 0.017)
+  s in [0.1,0.2) floor((c-h)/s)=-2  min kappa* 0.10742 at (0.95, 0.25, 0.017)
+  s in [0.1,0.2) floor((c-h)/s)=-1  min kappa* 0.01685 at (0.733, 0.65, 0.017)
+  s in [0.1,0.2) floor((c-h)/s)=+0  min kappa* 0.00977 at (0.7, 0.7, 0.1)
+  s in [0.1,0.2) floor((c-h)/s)=+1  min kappa* 0.00342 at (0.733, 0.6, 0.3)
+  s in [0.1,0.2) floor((c-h)/s)=+2  min kappa* 0.00024 at (0.633, 0.55, 0.533)
+  s in [0.2,0.3) floor((c-h)/s)=-2  min kappa* 0.10278 at (0.95, 0.067, 0.067)
+  s in [0.2,0.3) floor((c-h)/s)=-1  min kappa* 0.01611 at (0.7, 0.683, 0.017)
+  s in [0.2,0.3) floor((c-h)/s)=+0  min kappa* 0.01611 at (0.7, 0.683, 0.033)
+  s in [0.2,0.3) floor((c-h)/s)=+1  min kappa* 0.01343 at (0.633, 0.583, 0.467)
+  s in [0.3,0.4) floor((c-h)/s)=-2  min kappa* 0.07861 at (0.917, 0.017, 0.017)
+  s in [0.3,0.4) floor((c-h)/s)=-1  min kappa* 0.02612 at (0.667, 0.667, 0.017)
+  s in [0.3,0.4) floor((c-h)/s)=+0  min kappa* 0.02637 at (0.667, 0.667, 0.083)
+  s in [0.4,0.5) floor((c-h)/s)=-2  min kappa* 0.06128 at (0.867, 0.017, 0.017)
+  s in [0.4,0.5) floor((c-h)/s)=-1  min kappa* 0.03320 at (0.65, 0.633, 0.017)
+  s in [0.4,0.5) floor((c-h)/s)=+0  min kappa* 0.03540 at (0.633, 0.633, 0.15)
+  s in [0.5,0.6) floor((c-h)/s)=-2  min kappa* 0.05786 at (0.85, 0.017, 0.017)
+  s in [0.5,0.6) floor((c-h)/s)=-1  min kappa* 0.03979 at (0.617, 0.6, 0.017)
+  s in [0.5,0.6) floor((c-h)/s)=+0  min kappa* 0.04321 at (0.583, 0.583, 0.25)
+  s in [0.6,0.7) floor((c-h)/s)=-1  min kappa* 0.04492 at (0.567, 0.55, 0.017)
+  s in [0.7,0.8) floor((c-h)/s)=-1  min kappa* 0.04712 at (0.5, 0.5, 0.017)
+  s in [0.8,0.9) floor((c-h)/s)=-2  min kappa* 0.04761 at (0.517, 0.017, 0.017)
+  s in [0.8,0.9) floor((c-h)/s)=-1  min kappa* 0.04736 at (0.583, 0.017, 0.017)
+  s in [0.9,1.0) floor((c-h)/s)=-2  min kappa* 0.04785 at (0.017, 0.017, 0.017)
+  s in [0.9,1.0) floor((c-h)/s)=-1  min kappa* 0.04810 at (0.15, 0.15, 0.15)

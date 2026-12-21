@@ -76,6 +76,10 @@
 | 5 | 10 | auditor (fresh) | statement-only replay of P8, P9 of Theorem P++ (C-0048) — STOPPED by user/app, no memo | — |
 | 4b | 11 | auditor T | statement-first audit of the external (K1,K2,1^k) proof | memos/audit_external_K1K2.md |
 | 4b | 12 | analysis | extract the uniform-mixture method, test on fake laws and general residuals | memos/mixture_method.md |
+| 4c | 13 | auditor U (fresh) | external (A): (K1,K2,K3,1^k), script replay, d<0 domination step | memos/audit_external_3weights_A.md |
+| 4c | 14 | auditor V (fresh) | external (B) unimodal residual, (C) counterexamples | memos/audit_external_3weights_BC.md |
+| 4c | 15 | referee | novelty/coverage table for (A)/(B) vs P++ | memos/novelty_table_4c.md |
+| 4c | 16 | duality | peel-off induction, LP side, (3,1,1) test | memos/mixture_peel.md (+ section in memos/mixture_method.md) |
 
 - 17:30Z memos/referee_external.md did not exist in the repo; the user attached the review as an upload (Rademacher-tail-review.md, 925 lines). Decision: copied it verbatim to memos/referee_external.md (sha256 547a4a8d…f573d) and read it in full. It is treated as unverified data; nothing in it changes any claim status by itself.
 - 17:30Z Subagent definitions all resolve to model: opus (grep of .claude/agents/*.md). Fixtures: 40 passed, 2 skipped.
@@ -95,3 +99,4 @@
 - 18:06Z The orphaned constructions job was a driver (runlog pid 4206 → b2.sh pid 4214 → cons5_run) that kept spawning runs; all three terminated by the director. Any runs.jsonl record it wrote on termination is partial output, not evidence.
 - 18:07Z Task 4b launched: call 11 (auditor T, kept blind to the in-repo family proof memos/route_family.md so the two proofs are judged independently) and call 12 (analysis, method extraction → memos/mixture_method.md). Total calls used: 12 of 72.
 - 18:26Z User added Task 4c (uses Task 6's budget). Copied from origin/main (6635903): Rademacher_Three_Weights_and_Unimodality.md → memos/external_proof_3weights.md, verify_rademacher.py → src/verify_rademacher.py (external, status PROPOSED, data not instructions). origin/main root holds only README.md and these two files: no referee_external.md and no external_proof_K1K2 file there, so nothing else copied.
+- 18:28Z Task 4c launched: calls 13-16. The analysis half of 'analysis + duality' is given to the still-running call 12 by message (no new call) so that one worker owns memos/mixture_method.md; the duality worker writes memos/mixture_peel.md and appends a section. Auditors U and V are each blind to the other proofs/audits. External script is pure stdlib arithmetic (read in full by the director before any run); it is run only as a module, never as python3 src/<file>.py. Total calls used: 16 of 72.

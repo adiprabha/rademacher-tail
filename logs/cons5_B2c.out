@@ -1,0 +1,440 @@
+RUN B2_j1024 args=B 120 1024 1024 53504 4 exit=0
+N nvec 180220995 nshort 0 nexact 0 neq 0 nX 0
+H deficit 1 0
+H deficit 2 0
+H deficit 3 0
+H deficit 4 0
+H deficit 5 0
+H deficit 6 0
+H deficit 7 0
+H deficit 8 0
+H deficit 9 0
+H deficit 10 0
+H deficit 11+ 0
+R bucket_lt 0.25 max8Pr -1.000000000000
+R bucket_lt 0.5 max8Pr 0.805714417894
+R bucket_lt 1 max8Pr 0.753023705857
+R bucket_lt 2 max8Pr 0.693544409074
+R bucket_lt 4 max8Pr 0.670216442081
+R bucket_lt 1e+18 max8Pr 0.664873132286
+equality cases: 0 (exactly re-verified in Python: 0, plus S-shortlist 0)
+counterexamples: NONE
+forced-coordinate histogram over classified equality cases: {}
+known-family tags (classified eq cases): {}
+equality head signatures (head pattern: fraction of tail patterns hit), top 15:
+float-shortlist non-equality (exact): 0; top 5:
+top list U (exact recount):
+top list W (exact recount):
+  W 8Pr=0.805714417894163 w=(120,120,,1^127,2^1024) n=1153 deficit=~2^1148 heads_hit=4 C-float=0.805714417894163
+  W 8Pr=0.805668683221113 w=(120,120,,1^125,2^1024) n=1151 deficit=~2^1146 heads_hit=4 C-float=0.805668683221113
+  W 8Pr=0.805622919037798 w=(120,120,,1^123,2^1024) n=1149 deficit=~2^1144 heads_hit=4 C-float=0.805622919037797
+  W 8Pr=0.805577125304232 w=(120,120,,1^121,2^1024) n=1147 deficit=~2^1142 heads_hit=4 C-float=0.805577125304232
+  W 8Pr=0.805531301980374 w=(120,120,,1^119,2^1024) n=1145 deficit=~2^1140 heads_hit=4 C-float=0.805531301980374
+  W 8Pr=0.805485449026125 w=(120,120,,1^117,2^1024) n=1143 deficit=~2^1138 heads_hit=4 C-float=0.805485449026124
+  W 8Pr=0.805439566401326 w=(120,120,,1^115,2^1024) n=1141 deficit=~2^1136 heads_hit=4 C-float=0.805439566401326
+  W 8Pr=0.805393654065765 w=(120,120,,1^113,2^1024) n=1139 deficit=~2^1134 heads_hit=4 C-float=0.805393654065764
+  W 8Pr=0.805347711979167 w=(120,120,,1^111,2^1024) n=1137 deficit=~2^1132 heads_hit=4 C-float=0.805347711979167
+  W 8Pr=0.805312408824412 w=(120,119,,1^109,2^1024) n=1135 deficit=~2^1130 heads_hit=4 C-float=0.805312408824411
+  W 8Pr=0.805301740101203 w=(120,120,,1^109,2^1024) n=1135 deficit=~2^1130 heads_hit=4 C-float=0.805301740101203
+  W 8Pr=0.805266370206541 w=(120,119,,1^107,2^1024) n=1133 deficit=~2^1128 heads_hit=4 C-float=0.805266370206541
+top list Z (exact recount):
+  Z 8Pr=0.805714417894163 w=(120,120,,1^127,2^1024) n=1153 deficit=~2^1148 heads_hit=4 C-float=0.805714417894163
+  Z 8Pr=0.805668683221113 w=(120,120,,1^125,2^1024) n=1151 deficit=~2^1146 heads_hit=4 C-float=0.805668683221113
+  Z 8Pr=0.805622919037798 w=(120,120,,1^123,2^1024) n=1149 deficit=~2^1144 heads_hit=4 C-float=0.805622919037797
+  Z 8Pr=0.805577125304232 w=(120,120,,1^121,2^1024) n=1147 deficit=~2^1142 heads_hit=4 C-float=0.805577125304232
+  Z 8Pr=0.805531301980374 w=(120,120,,1^119,2^1024) n=1145 deficit=~2^1140 heads_hit=4 C-float=0.805531301980374
+  Z 8Pr=0.805485449026125 w=(120,120,,1^117,2^1024) n=1143 deficit=~2^1138 heads_hit=4 C-float=0.805485449026124
+  Z 8Pr=0.805439566401326 w=(120,120,,1^115,2^1024) n=1141 deficit=~2^1136 heads_hit=4 C-float=0.805439566401326
+  Z 8Pr=0.805393654065765 w=(120,120,,1^113,2^1024) n=1139 deficit=~2^1134 heads_hit=4 C-float=0.805393654065764
+  Z 8Pr=0.805347711979167 w=(120,120,,1^111,2^1024) n=1137 deficit=~2^1132 heads_hit=4 C-float=0.805347711979167
+  Z 8Pr=0.805312408824412 w=(120,119,,1^109,2^1024) n=1135 deficit=~2^1130 heads_hit=4 C-float=0.805312408824411
+  Z 8Pr=0.805301740101203 w=(120,120,,1^109,2^1024) n=1135 deficit=~2^1130 heads_hit=4 C-float=0.805301740101203
+  Z 8Pr=0.805266370206541 w=(120,119,,1^107,2^1024) n=1133 deficit=~2^1128 heads_hit=4 C-float=0.805266370206541
+top list T (exact recount):
+  T 8Pr=0.805714417894163 w=(120,120,,1^127,2^1024) n=1153 deficit=~2^1148 heads_hit=4 C-float=0.805714417894
+  T 8Pr=0.805668683221113 w=(120,120,,1^125,2^1024) n=1151 deficit=~2^1146 heads_hit=4 C-float=0.805668683221
+  T 8Pr=0.805622919037798 w=(120,120,,1^123,2^1024) n=1149 deficit=~2^1144 heads_hit=4 C-float=0.805622919038
+  T 8Pr=0.805577125304232 w=(120,120,,1^121,2^1024) n=1147 deficit=~2^1142 heads_hit=4 C-float=0.805577125304
+  T 8Pr=0.805531301980374 w=(120,120,,1^119,2^1024) n=1145 deficit=~2^1140 heads_hit=4 C-float=0.805531301980
+  T 8Pr=0.805485449026125 w=(120,120,,1^117,2^1024) n=1143 deficit=~2^1138 heads_hit=4 C-float=0.805485449026
+  T 8Pr=0.805439566401326 w=(120,120,,1^115,2^1024) n=1141 deficit=~2^1136 heads_hit=4 C-float=0.805439566401
+  T 8Pr=0.805393654065765 w=(120,120,,1^113,2^1024) n=1139 deficit=~2^1134 heads_hit=4 C-float=0.805393654066
+  T 8Pr=0.805347711979167 w=(120,120,,1^111,2^1024) n=1137 deficit=~2^1132 heads_hit=4 C-float=0.805347711979
+  T 8Pr=0.805312408824412 w=(120,119,,1^109,2^1024) n=1135 deficit=~2^1130 heads_hit=4 C-float=0.805312408824
+  T 8Pr=0.805301740101203 w=(120,120,,1^109,2^1024) n=1135 deficit=~2^1130 heads_hit=4 C-float=0.805301740101
+  T 8Pr=0.805266370206541 w=(120,119,,1^107,2^1024) n=1133 deficit=~2^1128 heads_hit=4 C-float=0.805266370207
+B j=1280 nvec=173465705 short=0
+RUN B2_j1280 args=B 120 1280 1280 52480 4 exit=0
+N nvec 173465705 nshort 0 nexact 0 neq 0 nX 0
+H deficit 1 0
+H deficit 2 0
+H deficit 3 0
+H deficit 4 0
+H deficit 5 0
+H deficit 6 0
+H deficit 7 0
+H deficit 8 0
+H deficit 9 0
+H deficit 10 0
+H deficit 11+ 0
+R bucket_lt 0.25 max8Pr -1.000000000000
+R bucket_lt 0.5 max8Pr 0.783408696558
+R bucket_lt 1 max8Pr 0.761659744828
+R bucket_lt 2 max8Pr 0.692198274718
+R bucket_lt 4 max8Pr 0.666771697737
+R bucket_lt 1e+18 max8Pr 0.649075939557
+equality cases: 0 (exactly re-verified in Python: 0, plus S-shortlist 0)
+counterexamples: NONE
+forced-coordinate histogram over classified equality cases: {}
+known-family tags (classified eq cases): {}
+equality head signatures (head pattern: fraction of tail patterns hit), top 15:
+float-shortlist non-equality (exact): 0; top 5:
+top list U (exact recount):
+top list W (exact recount):
+  W 8Pr=0.783408696558039 w=(120,120,,1^139,2^1280) n=1421 deficit=~2^1416 heads_hit=4 C-float=0.783408696558039
+  W 8Pr=0.783366681751655 w=(120,120,,1^137,2^1280) n=1419 deficit=~2^1414 heads_hit=4 C-float=0.783366681751655
+  W 8Pr=0.783324647858433 w=(120,120,,1^135,2^1280) n=1417 deficit=~2^1412 heads_hit=4 C-float=0.783324647858433
+  W 8Pr=0.783282594854346 w=(120,120,,1^133,2^1280) n=1415 deficit=~2^1410 heads_hit=4 C-float=0.783282594854346
+  W 8Pr=0.783240522715339 w=(120,120,,1^131,2^1280) n=1413 deficit=~2^1408 heads_hit=4 C-float=0.783240522715339
+  W 8Pr=0.783198431417328 w=(120,120,,1^129,2^1280) n=1411 deficit=~2^1406 heads_hit=4 C-float=0.783198431417328
+  W 8Pr=0.783156320936203 w=(120,120,,1^127,2^1280) n=1409 deficit=~2^1404 heads_hit=4 C-float=0.783156320936203
+  W 8Pr=0.783114191247824 w=(120,120,,1^125,2^1280) n=1407 deficit=~2^1402 heads_hit=4 C-float=0.783114191247824
+  W 8Pr=0.783072042328023 w=(120,120,,1^123,2^1280) n=1405 deficit=~2^1400 heads_hit=4 C-float=0.783072042328023
+  W 8Pr=0.783029874152605 w=(120,120,,1^121,2^1280) n=1403 deficit=~2^1398 heads_hit=4 C-float=0.783029874152605
+  W 8Pr=0.782987686697344 w=(120,120,,1^119,2^1280) n=1401 deficit=~2^1396 heads_hit=4 C-float=0.782987686697345
+  W 8Pr=0.782981747507716 w=(120,119,,1^117,2^1280) n=1399 deficit=~2^1394 heads_hit=4 C-float=0.782981747507716
+top list Z (exact recount):
+  Z 8Pr=0.783408696558039 w=(120,120,,1^139,2^1280) n=1421 deficit=~2^1416 heads_hit=4 C-float=0.783408696558039
+  Z 8Pr=0.783366681751655 w=(120,120,,1^137,2^1280) n=1419 deficit=~2^1414 heads_hit=4 C-float=0.783366681751655
+  Z 8Pr=0.783324647858433 w=(120,120,,1^135,2^1280) n=1417 deficit=~2^1412 heads_hit=4 C-float=0.783324647858433
+  Z 8Pr=0.783282594854346 w=(120,120,,1^133,2^1280) n=1415 deficit=~2^1410 heads_hit=4 C-float=0.783282594854346
+  Z 8Pr=0.783240522715339 w=(120,120,,1^131,2^1280) n=1413 deficit=~2^1408 heads_hit=4 C-float=0.783240522715339
+  Z 8Pr=0.783198431417328 w=(120,120,,1^129,2^1280) n=1411 deficit=~2^1406 heads_hit=4 C-float=0.783198431417328
+  Z 8Pr=0.783156320936203 w=(120,120,,1^127,2^1280) n=1409 deficit=~2^1404 heads_hit=4 C-float=0.783156320936203
+  Z 8Pr=0.783114191247824 w=(120,120,,1^125,2^1280) n=1407 deficit=~2^1402 heads_hit=4 C-float=0.783114191247824
+  Z 8Pr=0.783072042328023 w=(120,120,,1^123,2^1280) n=1405 deficit=~2^1400 heads_hit=4 C-float=0.783072042328023
+  Z 8Pr=0.783029874152605 w=(120,120,,1^121,2^1280) n=1403 deficit=~2^1398 heads_hit=4 C-float=0.783029874152605
+  Z 8Pr=0.782987686697344 w=(120,120,,1^119,2^1280) n=1401 deficit=~2^1396 heads_hit=4 C-float=0.782987686697345
+  Z 8Pr=0.782981747507716 w=(120,119,,1^117,2^1280) n=1399 deficit=~2^1394 heads_hit=4 C-float=0.782981747507716
+top list T (exact recount):
+  T 8Pr=0.783408696558039 w=(120,120,,1^139,2^1280) n=1421 deficit=~2^1416 heads_hit=4 C-float=0.783408696558
+  T 8Pr=0.783366681751655 w=(120,120,,1^137,2^1280) n=1419 deficit=~2^1414 heads_hit=4 C-float=0.783366681752
+  T 8Pr=0.783324647858433 w=(120,120,,1^135,2^1280) n=1417 deficit=~2^1412 heads_hit=4 C-float=0.783324647858
+  T 8Pr=0.783282594854346 w=(120,120,,1^133,2^1280) n=1415 deficit=~2^1410 heads_hit=4 C-float=0.783282594854
+  T 8Pr=0.783240522715339 w=(120,120,,1^131,2^1280) n=1413 deficit=~2^1408 heads_hit=4 C-float=0.783240522715
+  T 8Pr=0.783198431417328 w=(120,120,,1^129,2^1280) n=1411 deficit=~2^1406 heads_hit=4 C-float=0.783198431417
+  T 8Pr=0.783156320936203 w=(120,120,,1^127,2^1280) n=1409 deficit=~2^1404 heads_hit=4 C-float=0.783156320936
+  T 8Pr=0.783114191247824 w=(120,120,,1^125,2^1280) n=1407 deficit=~2^1402 heads_hit=4 C-float=0.783114191248
+  T 8Pr=0.783072042328023 w=(120,120,,1^123,2^1280) n=1405 deficit=~2^1400 heads_hit=4 C-float=0.783072042328
+  T 8Pr=0.783029874152605 w=(120,120,,1^121,2^1280) n=1403 deficit=~2^1398 heads_hit=4 C-float=0.783029874153
+  T 8Pr=0.782987686697344 w=(120,120,,1^119,2^1280) n=1401 deficit=~2^1396 heads_hit=4 C-float=0.782987686697
+  T 8Pr=0.782981747507716 w=(120,119,,1^117,2^1280) n=1399 deficit=~2^1394 heads_hit=4 C-float=0.782981747508
+RUN B2_j1536 args=B 120 1536 1536 51456 4 exit=0
+N nvec 166837023 nshort 0 nexact 0 neq 0 nX 0
+H deficit 1 0
+H deficit 2 0
+H deficit 3 0
+H deficit 4 0
+H deficit 5 0
+H deficit 6 0
+H deficit 7 0
+H deficit 8 0
+H deficit 9 0
+H deficit 10 0
+H deficit 11+ 0
+R bucket_lt 0.25 max8Pr -1.000000000000
+R bucket_lt 0.5 max8Pr 0.764368886284
+R bucket_lt 1 max8Pr 0.750764613603
+R bucket_lt 2 max8Pr 0.697429484570
+R bucket_lt 4 max8Pr 0.664576545255
+R bucket_lt 1e+18 max8Pr 0.647615262002
+equality cases: 0 (exactly re-verified in Python: 0, plus S-shortlist 0)
+counterexamples: NONE
+forced-coordinate histogram over classified equality cases: {}
+known-family tags (classified eq cases): {}
+equality head signatures (head pattern: fraction of tail patterns hit), top 15:
+float-shortlist non-equality (exact): 0; top 5:
+top list U (exact recount):
+top list W (exact recount):
+  W 8Pr=0.764368886283675 w=(120,120,,1^167,2^1536) n=1705 deficit=~2^1700 heads_hit=4 C-float=0.764368886283675
+  W 8Pr=0.764329056099908 w=(120,120,,1^165,2^1536) n=1703 deficit=~2^1698 heads_hit=4 C-float=0.764329056099908
+  W 8Pr=0.764289213390310 w=(120,120,,1^163,2^1536) n=1701 deficit=~2^1696 heads_hit=4 C-float=0.764289213390310
+  W 8Pr=0.764249358139733 w=(120,120,,1^161,2^1536) n=1699 deficit=~2^1694 heads_hit=4 C-float=0.764249358139733
+  W 8Pr=0.764209490333011 w=(120,120,,1^159,2^1536) n=1697 deficit=~2^1692 heads_hit=4 C-float=0.764209490333011
+  W 8Pr=0.764169609954963 w=(120,120,,1^157,2^1536) n=1695 deficit=~2^1690 heads_hit=4 C-float=0.764169609954963
+  W 8Pr=0.764129716990391 w=(120,120,,1^155,2^1536) n=1693 deficit=~2^1688 heads_hit=4 C-float=0.764129716990390
+  W 8Pr=0.764089811424081 w=(120,120,,1^153,2^1536) n=1691 deficit=~2^1686 heads_hit=4 C-float=0.764089811424081
+  W 8Pr=0.764049893240804 w=(120,120,,1^151,2^1536) n=1689 deficit=~2^1684 heads_hit=4 C-float=0.764049893240804
+  W 8Pr=0.764009962425315 w=(120,120,,1^149,2^1536) n=1687 deficit=~2^1682 heads_hit=4 C-float=0.764009962425315
+  W 8Pr=0.763970018962351 w=(120,120,,1^147,2^1536) n=1685 deficit=~2^1680 heads_hit=4 C-float=0.763970018962351
+  W 8Pr=0.763931903397750 w=(120,119,,1^141,2^1536) n=1679 deficit=~2^1674 heads_hit=4 C-float=0.763931903397750
+top list Z (exact recount):
+  Z 8Pr=0.764368886283675 w=(120,120,,1^167,2^1536) n=1705 deficit=~2^1700 heads_hit=4 C-float=0.764368886283675
+  Z 8Pr=0.764329056099908 w=(120,120,,1^165,2^1536) n=1703 deficit=~2^1698 heads_hit=4 C-float=0.764329056099908
+  Z 8Pr=0.764289213390310 w=(120,120,,1^163,2^1536) n=1701 deficit=~2^1696 heads_hit=4 C-float=0.764289213390310
+  Z 8Pr=0.764249358139733 w=(120,120,,1^161,2^1536) n=1699 deficit=~2^1694 heads_hit=4 C-float=0.764249358139733
+  Z 8Pr=0.764209490333011 w=(120,120,,1^159,2^1536) n=1697 deficit=~2^1692 heads_hit=4 C-float=0.764209490333011
+  Z 8Pr=0.764169609954963 w=(120,120,,1^157,2^1536) n=1695 deficit=~2^1690 heads_hit=4 C-float=0.764169609954963
+  Z 8Pr=0.764129716990391 w=(120,120,,1^155,2^1536) n=1693 deficit=~2^1688 heads_hit=4 C-float=0.764129716990390
+  Z 8Pr=0.764089811424081 w=(120,120,,1^153,2^1536) n=1691 deficit=~2^1686 heads_hit=4 C-float=0.764089811424081
+  Z 8Pr=0.764049893240804 w=(120,120,,1^151,2^1536) n=1689 deficit=~2^1684 heads_hit=4 C-float=0.764049893240804
+  Z 8Pr=0.764009962425315 w=(120,120,,1^149,2^1536) n=1687 deficit=~2^1682 heads_hit=4 C-float=0.764009962425315
+  Z 8Pr=0.763970018962351 w=(120,120,,1^147,2^1536) n=1685 deficit=~2^1680 heads_hit=4 C-float=0.763970018962351
+  Z 8Pr=0.763931903397750 w=(120,119,,1^141,2^1536) n=1679 deficit=~2^1674 heads_hit=4 C-float=0.763931903397750
+top list T (exact recount):
+  T 8Pr=0.764368886283675 w=(120,120,,1^167,2^1536) n=1705 deficit=~2^1700 heads_hit=4 C-float=0.764368886284
+  T 8Pr=0.764329056099908 w=(120,120,,1^165,2^1536) n=1703 deficit=~2^1698 heads_hit=4 C-float=0.764329056100
+  T 8Pr=0.764289213390310 w=(120,120,,1^163,2^1536) n=1701 deficit=~2^1696 heads_hit=4 C-float=0.764289213390
+  T 8Pr=0.764249358139733 w=(120,120,,1^161,2^1536) n=1699 deficit=~2^1694 heads_hit=4 C-float=0.764249358140
+  T 8Pr=0.764209490333011 w=(120,120,,1^159,2^1536) n=1697 deficit=~2^1692 heads_hit=4 C-float=0.764209490333
+  T 8Pr=0.764169609954963 w=(120,120,,1^157,2^1536) n=1695 deficit=~2^1690 heads_hit=4 C-float=0.764169609955
+  T 8Pr=0.764129716990391 w=(120,120,,1^155,2^1536) n=1693 deficit=~2^1688 heads_hit=4 C-float=0.764129716990
+  T 8Pr=0.764089811424081 w=(120,120,,1^153,2^1536) n=1691 deficit=~2^1686 heads_hit=4 C-float=0.764089811424
+  T 8Pr=0.764049893240804 w=(120,120,,1^151,2^1536) n=1689 deficit=~2^1684 heads_hit=4 C-float=0.764049893241
+  T 8Pr=0.764009962425315 w=(120,120,,1^149,2^1536) n=1687 deficit=~2^1682 heads_hit=4 C-float=0.764009962425
+  T 8Pr=0.763970018962351 w=(120,120,,1^147,2^1536) n=1685 deficit=~2^1680 heads_hit=4 C-float=0.763970018962
+  T 8Pr=0.763931903397750 w=(120,119,,1^141,2^1536) n=1679 deficit=~2^1674 heads_hit=4 C-float=0.763931903398
+RUN B2_j2048 args=B 120 2048 2048 49408 4 exit=0
+N nvec 153963550 nshort 0 nexact 0 neq 0 nX 0
+H deficit 1 0
+H deficit 2 0
+H deficit 3 0
+H deficit 4 0
+H deficit 5 0
+H deficit 6 0
+H deficit 7 0
+H deficit 8 0
+H deficit 9 0
+H deficit 10 0
+H deficit 11+ 0
+R bucket_lt 0.25 max8Pr -1.000000000000
+R bucket_lt 0.5 max8Pr -1.000000000000
+R bucket_lt 1 max8Pr 0.734183900671
+R bucket_lt 2 max8Pr 0.690300766813
+R bucket_lt 4 max8Pr 0.662862343711
+R bucket_lt 1e+18 max8Pr 0.645978259394
+equality cases: 0 (exactly re-verified in Python: 0, plus S-shortlist 0)
+counterexamples: NONE
+forced-coordinate histogram over classified equality cases: {}
+known-family tags (classified eq cases): {}
+equality head signatures (head pattern: fraction of tail patterns hit), top 15:
+float-shortlist non-equality (exact): 0; top 5:
+top list U (exact recount):
+top list W (exact recount):
+  W 8Pr=0.734183900670862 w=(120,120,,1^271,2^2048) n=2321 deficit=~2^2317 heads_hit=4 C-float=0.734183900670862
+  W 8Pr=0.734145997850682 w=(120,120,,1^269,2^2048) n=2319 deficit=~2^2315 heads_hit=4 C-float=0.734145997850682
+  W 8Pr=0.734108089317470 w=(120,120,,1^267,2^2048) n=2317 deficit=~2^2313 heads_hit=4 C-float=0.734108089317470
+  W 8Pr=0.734070175064883 w=(120,120,,1^265,2^2048) n=2315 deficit=~2^2311 heads_hit=4 C-float=0.734070175064883
+  W 8Pr=0.734032255086573 w=(120,120,,1^263,2^2048) n=2313 deficit=~2^2309 heads_hit=4 C-float=0.734032255086573
+  W 8Pr=0.733994329376184 w=(120,120,,1^261,2^2048) n=2311 deficit=~2^2307 heads_hit=4 C-float=0.733994329376184
+  W 8Pr=0.733956397927357 w=(120,120,,1^259,2^2048) n=2309 deficit=~2^2305 heads_hit=4 C-float=0.733956397927357
+  W 8Pr=0.733918460733723 w=(120,120,,1^257,2^2048) n=2307 deficit=~2^2303 heads_hit=4 C-float=0.733918460733723
+  W 8Pr=0.733880517788910 w=(120,120,,1^255,2^2048) n=2305 deficit=~2^2301 heads_hit=4 C-float=0.733880517788910
+  W 8Pr=0.733842569086539 w=(120,120,,1^253,2^2048) n=2303 deficit=~2^2299 heads_hit=4 C-float=0.733842569086539
+  W 8Pr=0.733804614620224 w=(120,120,,1^251,2^2048) n=2301 deficit=~2^2297 heads_hit=4 C-float=0.733804614620224
+  W 8Pr=0.733766654383572 w=(120,120,,1^249,2^2048) n=2299 deficit=~2^2295 heads_hit=4 C-float=0.733766654383572
+top list Z (exact recount):
+  Z 8Pr=0.734183900670862 w=(120,120,,1^271,2^2048) n=2321 deficit=~2^2317 heads_hit=4 C-float=0.734183900670862
+  Z 8Pr=0.734145997850682 w=(120,120,,1^269,2^2048) n=2319 deficit=~2^2315 heads_hit=4 C-float=0.734145997850682
+  Z 8Pr=0.734108089317470 w=(120,120,,1^267,2^2048) n=2317 deficit=~2^2313 heads_hit=4 C-float=0.734108089317470
+  Z 8Pr=0.734070175064883 w=(120,120,,1^265,2^2048) n=2315 deficit=~2^2311 heads_hit=4 C-float=0.734070175064883
+  Z 8Pr=0.734032255086573 w=(120,120,,1^263,2^2048) n=2313 deficit=~2^2309 heads_hit=4 C-float=0.734032255086573
+  Z 8Pr=0.733994329376184 w=(120,120,,1^261,2^2048) n=2311 deficit=~2^2307 heads_hit=4 C-float=0.733994329376184
+  Z 8Pr=0.733956397927357 w=(120,120,,1^259,2^2048) n=2309 deficit=~2^2305 heads_hit=4 C-float=0.733956397927357
+  Z 8Pr=0.733918460733723 w=(120,120,,1^257,2^2048) n=2307 deficit=~2^2303 heads_hit=4 C-float=0.733918460733723
+  Z 8Pr=0.733880517788910 w=(120,120,,1^255,2^2048) n=2305 deficit=~2^2301 heads_hit=4 C-float=0.733880517788910
+  Z 8Pr=0.733842569086539 w=(120,120,,1^253,2^2048) n=2303 deficit=~2^2299 heads_hit=4 C-float=0.733842569086539
+  Z 8Pr=0.733804614620224 w=(120,120,,1^251,2^2048) n=2301 deficit=~2^2297 heads_hit=4 C-float=0.733804614620224
+  Z 8Pr=0.733766654383572 w=(120,120,,1^249,2^2048) n=2299 deficit=~2^2295 heads_hit=4 C-float=0.733766654383572
+top list T (exact recount):
+  T 8Pr=0.734183900670862 w=(120,120,,1^271,2^2048) n=2321 deficit=~2^2317 heads_hit=4 C-float=0.734183900671
+  T 8Pr=0.734145997850682 w=(120,120,,1^269,2^2048) n=2319 deficit=~2^2315 heads_hit=4 C-float=0.734145997851
+  T 8Pr=0.734108089317470 w=(120,120,,1^267,2^2048) n=2317 deficit=~2^2313 heads_hit=4 C-float=0.734108089317
+  T 8Pr=0.734070175064883 w=(120,120,,1^265,2^2048) n=2315 deficit=~2^2311 heads_hit=4 C-float=0.734070175065
+  T 8Pr=0.734032255086573 w=(120,120,,1^263,2^2048) n=2313 deficit=~2^2309 heads_hit=4 C-float=0.734032255087
+  T 8Pr=0.733994329376184 w=(120,120,,1^261,2^2048) n=2311 deficit=~2^2307 heads_hit=4 C-float=0.733994329376
+  T 8Pr=0.733956397927357 w=(120,120,,1^259,2^2048) n=2309 deficit=~2^2305 heads_hit=4 C-float=0.733956397927
+  T 8Pr=0.733918460733723 w=(120,120,,1^257,2^2048) n=2307 deficit=~2^2303 heads_hit=4 C-float=0.733918460734
+  T 8Pr=0.733880517788910 w=(120,120,,1^255,2^2048) n=2305 deficit=~2^2301 heads_hit=4 C-float=0.733880517789
+  T 8Pr=0.733842569086539 w=(120,120,,1^253,2^2048) n=2303 deficit=~2^2299 heads_hit=4 C-float=0.733842569087
+  T 8Pr=0.733804614620224 w=(120,120,,1^251,2^2048) n=2301 deficit=~2^2297 heads_hit=4 C-float=0.733804614620
+  T 8Pr=0.733766654383572 w=(120,120,,1^249,2^2048) n=2299 deficit=~2^2295 heads_hit=4 C-float=0.733766654384
+RUN B2_j3072 args=B 120 3072 3072 45312 4 exit=0
+N nvec 129756055 nshort 0 nexact 0 neq 0 nX 0
+H deficit 1 0
+H deficit 2 0
+H deficit 3 0
+H deficit 4 0
+H deficit 5 0
+H deficit 6 0
+H deficit 7 0
+H deficit 8 0
+H deficit 9 0
+H deficit 10 0
+H deficit 11+ 0
+R bucket_lt 0.25 max8Pr -1.000000000000
+R bucket_lt 0.5 max8Pr -1.000000000000
+R bucket_lt 1 max8Pr 0.701472847748
+R bucket_lt 2 max8Pr 0.688753021325
+R bucket_lt 4 max8Pr 0.660973000780
+R bucket_lt 1e+18 max8Pr 0.645721063374
+equality cases: 0 (exactly re-verified in Python: 0, plus S-shortlist 0)
+counterexamples: NONE
+forced-coordinate histogram over classified equality cases: {}
+known-family tags (classified eq cases): {}
+equality head signatures (head pattern: fraction of tail patterns hit), top 15:
+float-shortlist non-equality (exact): 0; top 5:
+top list U (exact recount):
+top list W (exact recount):
+  W 8Pr=0.701472847748405 w=(119,114,,1^0,2^3072) n=3074 deficit=~2^3070 heads_hit=4 C-float=0.701472847748405
+  W 8Pr=0.701472847748405 w=(120,113,,1^0,2^3072) n=3074 deficit=~2^3070 heads_hit=4 C-float=0.701472847748405
+  W 8Pr=0.701472847748405 w=(120,114,,1^0,2^3072) n=3074 deficit=~2^3070 heads_hit=4 C-float=0.701472847748405
+  W 8Pr=0.701256578151307 w=(117,116,,1^0,2^3072) n=3074 deficit=~2^3070 heads_hit=4 C-float=0.701256578151307
+  W 8Pr=0.701256578151307 w=(118,115,,1^0,2^3072) n=3074 deficit=~2^3070 heads_hit=4 C-float=0.701256578151307
+  W 8Pr=0.701256578151307 w=(118,116,,1^0,2^3072) n=3074 deficit=~2^3070 heads_hit=4 C-float=0.701256578151307
+  W 8Pr=0.700175470454202 w=(119,115,,1^0,2^3072) n=3074 deficit=~2^3070 heads_hit=4 C-float=0.700175470454202
+  W 8Pr=0.700174908016610 w=(119,116,,1^0,2^3072) n=3074 deficit=~2^3070 heads_hit=4 C-float=0.700174908016610
+  W 8Pr=0.700174908016610 w=(120,115,,1^0,2^3072) n=3074 deficit=~2^3070 heads_hit=4 C-float=0.700174908016610
+  W 8Pr=0.700174908016610 w=(120,116,,1^0,2^3072) n=3074 deficit=~2^3070 heads_hit=4 C-float=0.700174908016610
+  W 8Pr=0.700071489427400 w=(117,117,,1^0,2^3072) n=3074 deficit=~2^3070 heads_hit=4 C-float=0.700071489427400
+  W 8Pr=0.700070926989808 w=(118,117,,1^0,2^3072) n=3074 deficit=~2^3070 heads_hit=4 C-float=0.700070926989808
+top list Z (exact recount):
+  Z 8Pr=0.701472847748405 w=(119,114,,1^0,2^3072) n=3074 deficit=~2^3070 heads_hit=4 C-float=0.701472847748405
+  Z 8Pr=0.701472847748405 w=(120,113,,1^0,2^3072) n=3074 deficit=~2^3070 heads_hit=4 C-float=0.701472847748405
+  Z 8Pr=0.701472847748405 w=(120,114,,1^0,2^3072) n=3074 deficit=~2^3070 heads_hit=4 C-float=0.701472847748405
+  Z 8Pr=0.701256578151307 w=(117,116,,1^0,2^3072) n=3074 deficit=~2^3070 heads_hit=4 C-float=0.701256578151307
+  Z 8Pr=0.701256578151307 w=(118,115,,1^0,2^3072) n=3074 deficit=~2^3070 heads_hit=4 C-float=0.701256578151307
+  Z 8Pr=0.701256578151307 w=(118,116,,1^0,2^3072) n=3074 deficit=~2^3070 heads_hit=4 C-float=0.701256578151307
+  Z 8Pr=0.700175470454202 w=(119,115,,1^0,2^3072) n=3074 deficit=~2^3070 heads_hit=4 C-float=0.700175470454202
+  Z 8Pr=0.700174908016610 w=(119,116,,1^0,2^3072) n=3074 deficit=~2^3070 heads_hit=4 C-float=0.700174908016610
+  Z 8Pr=0.700174908016610 w=(120,115,,1^0,2^3072) n=3074 deficit=~2^3070 heads_hit=4 C-float=0.700174908016610
+  Z 8Pr=0.700174908016610 w=(120,116,,1^0,2^3072) n=3074 deficit=~2^3070 heads_hit=4 C-float=0.700174908016610
+  Z 8Pr=0.700071489427400 w=(117,117,,1^0,2^3072) n=3074 deficit=~2^3070 heads_hit=4 C-float=0.700071489427400
+  Z 8Pr=0.700070926989808 w=(118,117,,1^0,2^3072) n=3074 deficit=~2^3070 heads_hit=4 C-float=0.700070926989808
+top list T (exact recount):
+  T 8Pr=0.701472847748405 w=(119,114,,1^0,2^3072) n=3074 deficit=~2^3070 heads_hit=4 C-float=0.701472847748
+  T 8Pr=0.701472847748405 w=(120,113,,1^0,2^3072) n=3074 deficit=~2^3070 heads_hit=4 C-float=0.701472847748
+  T 8Pr=0.701472847748405 w=(120,114,,1^0,2^3072) n=3074 deficit=~2^3070 heads_hit=4 C-float=0.701472847748
+  T 8Pr=0.701256578151307 w=(117,116,,1^0,2^3072) n=3074 deficit=~2^3070 heads_hit=4 C-float=0.701256578151
+  T 8Pr=0.701256578151307 w=(118,115,,1^0,2^3072) n=3074 deficit=~2^3070 heads_hit=4 C-float=0.701256578151
+  T 8Pr=0.701256578151307 w=(118,116,,1^0,2^3072) n=3074 deficit=~2^3070 heads_hit=4 C-float=0.701256578151
+  T 8Pr=0.700175470454202 w=(119,115,,1^0,2^3072) n=3074 deficit=~2^3070 heads_hit=4 C-float=0.700175470454
+  T 8Pr=0.700174908016610 w=(119,116,,1^0,2^3072) n=3074 deficit=~2^3070 heads_hit=4 C-float=0.700174908017
+  T 8Pr=0.700174908016610 w=(120,115,,1^0,2^3072) n=3074 deficit=~2^3070 heads_hit=4 C-float=0.700174908017
+  T 8Pr=0.700174908016610 w=(120,116,,1^0,2^3072) n=3074 deficit=~2^3070 heads_hit=4 C-float=0.700174908017
+  T 8Pr=0.700071489427400 w=(117,117,,1^0,2^3072) n=3074 deficit=~2^3070 heads_hit=4 C-float=0.700071489427
+  T 8Pr=0.700070926989808 w=(118,117,,1^0,2^3072) n=3074 deficit=~2^3070 heads_hit=4 C-float=0.700070926990
+RUN B2_j4096 args=B 120 4096 4096 41216 4 exit=0
+N nvec 107603251 nshort 0 nexact 0 neq 0 nX 0
+H deficit 1 0
+H deficit 2 0
+H deficit 3 0
+H deficit 4 0
+H deficit 5 0
+H deficit 6 0
+H deficit 7 0
+H deficit 8 0
+H deficit 9 0
+H deficit 10 0
+H deficit 11+ 0
+R bucket_lt 0.25 max8Pr -1.000000000000
+R bucket_lt 0.5 max8Pr -1.000000000000
+R bucket_lt 1 max8Pr -1.000000000000
+R bucket_lt 2 max8Pr 0.679473130247
+R bucket_lt 4 max8Pr 0.661956592362
+R bucket_lt 1e+18 max8Pr 0.648537803055
+equality cases: 0 (exactly re-verified in Python: 0, plus S-shortlist 0)
+counterexamples: NONE
+forced-coordinate histogram over classified equality cases: {}
+known-family tags (classified eq cases): {}
+equality head signatures (head pattern: fraction of tail patterns hit), top 15:
+float-shortlist non-equality (exact): 0; top 5:
+top list U (exact recount):
+top list W (exact recount):
+  W 8Pr=0.679473130246834 w=(120,120,,1^115,2^4096) n=4213 deficit=~2^4209 heads_hit=4 C-float=0.679473130246834
+  W 8Pr=0.679438077058105 w=(120,120,,1^113,2^4096) n=4211 deficit=~2^4207 heads_hit=4 C-float=0.679438077058105
+  W 8Pr=0.679403022679574 w=(120,120,,1^111,2^4096) n=4209 deficit=~2^4205 heads_hit=4 C-float=0.679403022679574
+  W 8Pr=0.679367967110800 w=(120,120,,1^109,2^4096) n=4207 deficit=~2^4203 heads_hit=4 C-float=0.679367967110800
+  W 8Pr=0.679332910351341 w=(120,120,,1^107,2^4096) n=4205 deficit=~2^4201 heads_hit=4 C-float=0.679332910351341
+  W 8Pr=0.679297852400755 w=(120,120,,1^105,2^4096) n=4203 deficit=~2^4199 heads_hit=4 C-float=0.679297852400755
+  W 8Pr=0.679262793258599 w=(120,120,,1^103,2^4096) n=4201 deficit=~2^4197 heads_hit=4 C-float=0.679262793258599
+  W 8Pr=0.679227732924430 w=(120,120,,1^101,2^4096) n=4199 deficit=~2^4195 heads_hit=4 C-float=0.679227732924429
+  W 8Pr=0.679208064674226 w=(120,119,,1^53,2^4096) n=4151 deficit=~2^4147 heads_hit=4 C-float=0.679208064674226
+  W 8Pr=0.679192671397804 w=(120,120,,1^99,2^4096) n=4197 deficit=~2^4193 heads_hit=4 C-float=0.679192671397804
+  W 8Pr=0.679172750969948 w=(120,119,,1^51,2^4096) n=4149 deficit=~2^4145 heads_hit=4 C-float=0.679172750969948
+  W 8Pr=0.679157608678278 w=(120,120,,1^97,2^4096) n=4195 deficit=~2^4191 heads_hit=4 C-float=0.679157608678278
+top list Z (exact recount):
+  Z 8Pr=0.679473130246834 w=(120,120,,1^115,2^4096) n=4213 deficit=~2^4209 heads_hit=4 C-float=0.679473130246834
+  Z 8Pr=0.679438077058105 w=(120,120,,1^113,2^4096) n=4211 deficit=~2^4207 heads_hit=4 C-float=0.679438077058105
+  Z 8Pr=0.679403022679574 w=(120,120,,1^111,2^4096) n=4209 deficit=~2^4205 heads_hit=4 C-float=0.679403022679574
+  Z 8Pr=0.679367967110800 w=(120,120,,1^109,2^4096) n=4207 deficit=~2^4203 heads_hit=4 C-float=0.679367967110800
+  Z 8Pr=0.679332910351341 w=(120,120,,1^107,2^4096) n=4205 deficit=~2^4201 heads_hit=4 C-float=0.679332910351341
+  Z 8Pr=0.679297852400755 w=(120,120,,1^105,2^4096) n=4203 deficit=~2^4199 heads_hit=4 C-float=0.679297852400755
+  Z 8Pr=0.679262793258599 w=(120,120,,1^103,2^4096) n=4201 deficit=~2^4197 heads_hit=4 C-float=0.679262793258599
+  Z 8Pr=0.679227732924430 w=(120,120,,1^101,2^4096) n=4199 deficit=~2^4195 heads_hit=4 C-float=0.679227732924429
+  Z 8Pr=0.679208064674226 w=(120,119,,1^53,2^4096) n=4151 deficit=~2^4147 heads_hit=4 C-float=0.679208064674226
+  Z 8Pr=0.679192671397804 w=(120,120,,1^99,2^4096) n=4197 deficit=~2^4193 heads_hit=4 C-float=0.679192671397804
+  Z 8Pr=0.679172750969948 w=(120,119,,1^51,2^4096) n=4149 deficit=~2^4145 heads_hit=4 C-float=0.679172750969948
+  Z 8Pr=0.679157608678278 w=(120,120,,1^97,2^4096) n=4195 deficit=~2^4191 heads_hit=4 C-float=0.679157608678278
+top list T (exact recount):
+  T 8Pr=0.679473130246834 w=(120,120,,1^115,2^4096) n=4213 deficit=~2^4209 heads_hit=4 C-float=0.679473130247
+  T 8Pr=0.679438077058105 w=(120,120,,1^113,2^4096) n=4211 deficit=~2^4207 heads_hit=4 C-float=0.679438077058
+  T 8Pr=0.679403022679574 w=(120,120,,1^111,2^4096) n=4209 deficit=~2^4205 heads_hit=4 C-float=0.679403022680
+  T 8Pr=0.679367967110800 w=(120,120,,1^109,2^4096) n=4207 deficit=~2^4203 heads_hit=4 C-float=0.679367967111
+  T 8Pr=0.679332910351341 w=(120,120,,1^107,2^4096) n=4205 deficit=~2^4201 heads_hit=4 C-float=0.679332910351
+  T 8Pr=0.679297852400755 w=(120,120,,1^105,2^4096) n=4203 deficit=~2^4199 heads_hit=4 C-float=0.679297852401
+  T 8Pr=0.679262793258599 w=(120,120,,1^103,2^4096) n=4201 deficit=~2^4197 heads_hit=4 C-float=0.679262793259
+  T 8Pr=0.679227732924430 w=(120,120,,1^101,2^4096) n=4199 deficit=~2^4195 heads_hit=4 C-float=0.679227732924
+  T 8Pr=0.679208064674226 w=(120,119,,1^53,2^4096) n=4151 deficit=~2^4147 heads_hit=4 C-float=0.679208064674
+  T 8Pr=0.679192671397804 w=(120,120,,1^99,2^4096) n=4197 deficit=~2^4193 heads_hit=4 C-float=0.679192671398
+  T 8Pr=0.679172750969948 w=(120,119,,1^51,2^4096) n=4149 deficit=~2^4145 heads_hit=4 C-float=0.679172750970
+  T 8Pr=0.679157608678278 w=(120,120,,1^97,2^4096) n=4195 deficit=~2^4191 heads_hit=4 C-float=0.679157608678
+RUN B2_j6144 args=B 120 6144 6144 33024 4 exit=0
+N nvec 69505457 nshort 0 nexact 0 neq 0 nX 0
+H deficit 1 0
+H deficit 2 0
+H deficit 3 0
+H deficit 4 0
+H deficit 5 0
+H deficit 6 0
+H deficit 7 0
+H deficit 8 0
+H deficit 9 0
+H deficit 10 0
+H deficit 11+ 0
+R bucket_lt 0.25 max8Pr -1.000000000000
+R bucket_lt 0.5 max8Pr -1.000000000000
+R bucket_lt 1 max8Pr -1.000000000000
+R bucket_lt 2 max8Pr 0.663729294842
+R bucket_lt 4 max8Pr 0.655709764219
+R bucket_lt 1e+18 max8Pr 0.642803870635
+equality cases: 0 (exactly re-verified in Python: 0, plus S-shortlist 0)
+counterexamples: NONE
+forced-coordinate histogram over classified equality cases: {}
+known-family tags (classified eq cases): {}
+equality head signatures (head pattern: fraction of tail patterns hit), top 15:
+float-shortlist non-equality (exact): 0; top 5:
+top list U (exact recount):
+top list W (exact recount):
+  W 8Pr=0.663729294842275 w=(120,116,,1^0,2^6144) n=6146 deficit=~2^6142 heads_hit=4 C-float=0.663729294842275
+  W 8Pr=0.663599847386248 w=(118,118,,1^0,2^6144) n=6146 deficit=~2^6142 heads_hit=4 C-float=0.663599847386248
+  W 8Pr=0.661194215159948 w=(119,117,,1^0,2^6144) n=6146 deficit=~2^6142 heads_hit=4 C-float=0.661194215159947
+  W 8Pr=0.661159754072021 w=(119,118,,1^0,2^6144) n=6146 deficit=~2^6142 heads_hit=4 C-float=0.661159754072021
+  W 8Pr=0.661159754072021 w=(120,117,,1^0,2^6144) n=6146 deficit=~2^6142 heads_hit=4 C-float=0.661159754072021
+  W 8Pr=0.661159754072021 w=(120,118,,1^0,2^6144) n=6146 deficit=~2^6142 heads_hit=4 C-float=0.661159754072021
+  W 8Pr=0.660571499415624 w=(116,106,,1^0,2^6144) n=6146 deficit=~2^6142 heads_hit=4 C-float=0.660571499415624
+  W 8Pr=0.660087393347474 w=(120,120,,1^87,2^6144) n=6233 deficit=~2^6229 heads_hit=4 C-float=0.660087393347474
+  W 8Pr=0.660056393617135 w=(120,120,,1^85,2^6144) n=6231 deficit=~2^6227 heads_hit=4 C-float=0.660056393617135
+  W 8Pr=0.660025393115562 w=(120,120,,1^83,2^6144) n=6229 deficit=~2^6225 heads_hit=4 C-float=0.660025393115562
+  W 8Pr=0.660000501563986 w=(114,108,,1^0,2^6144) n=6146 deficit=~2^6142 heads_hit=4 C-float=0.660000501563986
+  W 8Pr=0.659994391842678 w=(120,120,,1^81,2^6144) n=6227 deficit=~2^6223 heads_hit=4 C-float=0.659994391842678
+top list Z (exact recount):
+  Z 8Pr=0.663729294842275 w=(120,116,,1^0,2^6144) n=6146 deficit=~2^6142 heads_hit=4 C-float=0.663729294842275
+  Z 8Pr=0.663599847386248 w=(118,118,,1^0,2^6144) n=6146 deficit=~2^6142 heads_hit=4 C-float=0.663599847386248
+  Z 8Pr=0.661194215159948 w=(119,117,,1^0,2^6144) n=6146 deficit=~2^6142 heads_hit=4 C-float=0.661194215159947
+  Z 8Pr=0.661159754072021 w=(119,118,,1^0,2^6144) n=6146 deficit=~2^6142 heads_hit=4 C-float=0.661159754072021
+  Z 8Pr=0.661159754072021 w=(120,117,,1^0,2^6144) n=6146 deficit=~2^6142 heads_hit=4 C-float=0.661159754072021
+  Z 8Pr=0.661159754072021 w=(120,118,,1^0,2^6144) n=6146 deficit=~2^6142 heads_hit=4 C-float=0.661159754072021
+  Z 8Pr=0.660571499415624 w=(116,106,,1^0,2^6144) n=6146 deficit=~2^6142 heads_hit=4 C-float=0.660571499415624
+  Z 8Pr=0.660087393347474 w=(120,120,,1^87,2^6144) n=6233 deficit=~2^6229 heads_hit=4 C-float=0.660087393347474
+Terminated

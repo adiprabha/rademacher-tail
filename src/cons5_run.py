@@ -126,7 +126,7 @@ def main():
             fr = Fraction(cnt, 1 << (n - 3))
             d = (1 << (n - 3)) - cnt
             heads_hit = sum(1 for _, x in per if x)
-            print(f"  {kind} 8Pr={float(fr):.15f} w=({a},{b},{c if fam=='A' else ''},1^{k}{',2^'+str(j) if fam=='B' else ''}) n={n} deficit={d if d < 10**15 else '%.3e' % d} heads_hit={heads_hit} C-float={r[1]}")
+            print(f"  {kind} 8Pr={(fr.numerator / fr.denominator):.15f} w=({a},{b},{c if fam=='A' else ''},1^{k}{',2^'+str(j) if fam=='B' else ''}) n={n} deficit={d if d < 10**15 else '~2^%d' % d.bit_length()} heads_hit={heads_hit} C-float={r[1]}")
 
 
 if __name__ == "__main__":

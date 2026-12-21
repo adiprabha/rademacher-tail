@@ -1,0 +1,52 @@
+poly cross-checks (n<=26): 1224
+F1 {'n': 14718, 'lat': 12310, 'G3': 6036, 'prev': 1516, 'new': 6036, 'new_lat': 3931, 'unc': 7166, 'unc_lat': 6863, 'near': 3}
+F2 {'n': 10632, 'lat': 4235, 'G3': 7531, 'prev': 347, 'new': 7531, 'new_lat': 1617, 'unc': 2754, 'unc_lat': 2271, 'near': 2}
+F3 {'n': 1944, 'lat': 1666, 'G3': 64, 'prev': 124, 'new': 64, 'new_lat': 11, 'unc': 1756, 'unc_lat': 1531, 'near': 0}
+forms: {'M': 13631, 'Tb': 13085, 'Bd': 10246, 'Tb_not_M': 0, 'Bd_not_Tb': 3}
+violations (exact slack < 0, or exact < G3 bound, or table/band-covered with negative slack): 0
+min exact slack among G3-covered: 216955573650323899692860120979200803891138903893517487152521509053648130208654183901825999096996306674389841018729005165987362016323561370523657456577017807971626296437327717370842700831254864460601385451395519577465189000142359102432233968321512633433247975697448369478771641796201267785600300188070869966517734034743020964011032673722174205725825227118969703639946170194186761753230188918441157964805428311591962327525035203159852114359265747615584111958497857766427/1263697881685574333801492175141372749630455544778949368930461306881445667322883316472393249119192245685950226775874210254218810872978451110281668454195278460462150891277713525844623794067305398102573996120414785402357597265149086457901291731471306831952774766968072137673001326493888638307162738638342518404740006076335569996640017192878215502275846910955173180192793445519404108968894169772129452127556996299223380996236756130215149344863673640213285311788779692883968 ~ 0.171683 at (80^3,1^1560)
+nearest-to-boundary (smallest master bound >= 0): bound 7.164e-06, exact slack 0.282672 at (32^3,1^576)
+min (exact - master bound): 0.065004 at (80^3,1^10080)
+newly covered examples (shortest per head triple, first 25):
+  F1 (15^3,1^436) n=439 exact slack 0.38248 forms M=1 Tb=0 Bd=0
+  F1 (16^3,1^441) n=444 exact slack 0.37747 forms M=1 Tb=0 Bd=0
+  F1 (17^3,1^446) n=449 exact slack 0.37126 forms M=1 Tb=0 Bd=0
+  F1 (18^3,1^446) n=449 exact slack 0.33396 forms M=1 Tb=0 Bd=0
+  F1 (19^3,1^451) n=454 exact slack 0.32687 forms M=1 Tb=0 Bd=0
+  F1 (20^3,1^456) n=459 exact slack 0.31914 forms M=1 Tb=0 Bd=0
+  F1 (21^3,1^466) n=469 exact slack 0.33844 forms M=1 Tb=0 Bd=0
+  F1 (22^3,1^471) n=474 exact slack 0.32894 forms M=1 Tb=0 Bd=0
+  F1 (23^3,1^481) n=484 exact slack 0.34450 forms M=1 Tb=0 Bd=0
+  F1 (24^3,1^486) n=489 exact slack 0.33375 forms M=1 Tb=0 Bd=0
+  F1 (25^3,1^496) n=499 exact slack 0.29651 forms M=1 Tb=0 Bd=0
+  F1 (26^3,1^506) n=509 exact slack 0.30981 forms M=1 Tb=0 Bd=0
+  F1 (27^3,1^516) n=519 exact slack 0.32133 forms M=1 Tb=0 Bd=0
+  F1 (28^3,1^531) n=534 exact slack 0.30852 forms M=1 Tb=0 Bd=0
+  F1 (29^3,1^541) n=544 exact slack 0.31823 forms M=1 Tb=0 Bd=0
+  F1 (30^3,1^551) n=554 exact slack 0.28546 forms M=1 Tb=0 Bd=0
+  F1 (31^3,1^566) n=569 exact slack 0.31391 forms M=1 Tb=0 Bd=0
+  F1 (32^3,1^576) n=579 exact slack 0.28267 forms M=1 Tb=0 Bd=0
+  F1 (33^3,1^591) n=594 exact slack 0.27143 forms M=1 Tb=0 Bd=0
+  F1 (34^3,1^606) n=609 exact slack 0.29674 forms M=1 Tb=0 Bd=0
+  F1 (35^3,1^621) n=624 exact slack 0.28528 forms M=1 Tb=0 Bd=0
+  F1 (36^3,1^636) n=639 exact slack 0.27427 forms M=1 Tb=0 Bd=0
+  F1 (37^3,1^651) n=654 exact slack 0.26368 forms M=1 Tb=0 Bd=0
+  F1 (38^3,1^666) n=669 exact slack 0.25352 forms M=1 Tb=0 Bd=0
+  F1 (39^3,1^681) n=684 exact slack 0.27464 forms M=1 Tb=0 Bd=0
+still uncovered examples (lattice first, largest n per head, 15):
+  (25^3,1^491) n=494 exact slack 0.32283 m3>=h:False
+  (24^3,1^481) n=484 exact slack 0.30910 m3>=h:False
+  (23^3,1^476) n=479 exact slack 0.31914 m3>=h:False
+  (22^3,1^466) n=469 exact slack 0.30220 m3>=h:False
+  (21^3,1^461) n=464 exact slack 0.31088 m3>=h:False
+  (20^3,1^451) n=454 exact slack 0.35198 m3>=h:False
+  (19^3,1^446) n=449 exact slack 0.36108 m3>=h:False
+  (17^3,1^441) n=444 exact slack 0.34024 m3>=h:False
+  (18^3,1^441) n=444 exact slack 0.36957 m3>=h:False
+  (16^3,1^436) n=439 exact slack 0.34550 m3>=h:False
+  (15^3,1^431) n=434 exact slack 0.34951 m3>=h:False
+  (14^3,1^391) n=394 exact slack 0.34163 m3>=h:False
+  (13^3,1^336) n=339 exact slack 0.39077 m3>=h:False
+  (12^3,1^286) n=289 exact slack 0.30924 m3>=h:False
+  (11^3,1^241) n=244 exact slack 0.36389 m3>=h:False
+digest c7559e55dec8841a7803a54a888d3ec45f1fe91e2679f73b482ce13f72510dba

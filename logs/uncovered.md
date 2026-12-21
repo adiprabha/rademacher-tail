@@ -42,3 +42,18 @@ Status as of Phase 0 (2026-12-21). Nothing below is evidence for or against the 
 - **not-run** (217 cells, budget): for mu < 31/32 every x between the old LP-1 edge X(mu) and the fail band (e.g. mu in [3/32,5/32]: x in [1/2,2]; mu~3/4: x in [3/2,3]); for mu in [31/32,3/2] everything except the old LP-1 band and the 3 failed [7,8] cells.
 - Never examined: mu in (0, 3/32) (other worker), mu > 3/2, x > 8 for mu > 99/100.
 - Inline real-residual validation hit only run-1 certificates (3307 hits); run-2 cells (mu < 5/16 at x ~ 2) had 0 integer hits with entries <= 4, length <= 8.
+
+## analysis worker, Phase 4 round 2, route_gplus (Theorem G+), 2026-12-21 — src/gplus_cert.py, logs/gplus_cert_{A,B}.out
+- Theorem G+ (PROPOSED) covers mu <= kappa_plus(z) only for z = sqrt(x) in [1/2, 8) (cells 1/512, mu step 1/1024; envelope kappa_plus >= 5/32 after refining z in [585/512,587/512]). z < 1/2 and z >= 8 are not claimed by G+ (the unit-vector corollary uses LP-0 / Theorem R there).
+- Uncovered: mu > kappa_plus(x) outside LP-1/LP-2/Theorem R cells, nonempty from mu ~ 0.156 at x ~ 1.3-1.6. The union map was NOT recomputed (src/gauss_cover.py not rerun with kappa_plus).
+- Tests: T1 lemma points subsampled (<= 300 per law) for 15 large random laws; T3 only shapes 1^n, 2^a1^b, 3^a2^b1^c and a few others; not generic many-distinct-weight residuals at the kappa boundary.
+
+## n = 12 all-real run (director, 2026-12-21, 05:42:40Z–07:42:40Z)
+`timeout 7200 python3 -m src.allreal 12 12 --workers 3 --frontier 3000` hit its 2 h limit (exit 124; logs/runs.jsonl record 2026-12-21T07:42:40Z; logs/allreal_n12.out). Last progress line: subtree 680 of 4,138, 4,815,391 nodes, 0 open. **n = 12 is NOT covered**: at least 3,458 of the 4,138 frontier subtrees were not finished (the progress line is printed every 20 completed subtrees, so the exact number finished is between 680 and 699). No open branch and no counterexample was reported in the finished part. Which subtrees finished is not recorded, so the partial run proves nothing about any specific region. The record's git_commit is from run end and the tree was dirty; src_sha256 is in the record.
+
+## analysis worker, Phase 4 round 2, route_gauss3 (Theorem G3), 2026-12-21 — src/gauss3_cert.py, logs/gauss3_cells.txt, logs/gauss3_test.out
+- G3 (PROPOSED) is void when |a4| >= h (proved: window bound <= 0), i.e. the whole deep-lattice regime (ii) is untouched.
+- Table/band forms: no certificate for s = sqrt(Q3) < 1/16 (not examined), and kappa_cell <= 0 for 830 of 24,716 boxes. Float summary at box centres (logs/gauss3_summary.out): the 435 such boxes whose centre has s >= 1/16 all have centre s < 1/4, and 432 of them have rho = (a+b+c-sqrt2)/s >= 0; the other 395 have centre s < 1/16. Every box with centre s < 1/4 and rho >= 2 fails. Band envelope only for s >= 1/8.
+- Family (K,K,K,1^k): uncovered k in [~1.9K, k0(K)] with k0 = 434, 456, 495, 550, 696, 1072 for K = 15, 20, 25, 30, 40, 60 (logs/gauss3_ranges.out); near-tight uncovered members at the lower end, e.g. (60^3,1^114) exact slack 0.00093.
+- Tested families only: F1 (K,K,K,1^k) K <= 40 (+ K = 60, 80 sampled), F2 (K,L,M,1^k) sampled, F3 (K,L,M,2^p,1^q) sampled; generic many-distinct-weight tails not tested. G+ (route_gplus) was not included in the prior-coverage union.
+- k-step form G_k: per-vector only; no region certificate for k >= 4.

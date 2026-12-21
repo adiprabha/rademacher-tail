@@ -1,0 +1,9 @@
+T1/T2 stats: {'L1_checks': 6514, 'L2_checks': 6514, 'q<=M_checks': 6514, 'avg_checks': 16609, 'density_checks': 300}
+T1 L1 min rigorous gap: 2.651e-05  at ('len', 40, 1) u=161/4
+T1 L2 min rigorous gap: 1.621e-02  at ('len', 40, 1) u=2
+T2 q<=M min gap: 0 at (1,) u=3/4
+T2 averaging min gap: 0.000e+00 at (1,) u=3/4 d=1/2
+T3 stats: {'chain_checks': 1580, 'inside_kappa': 1458, 'outside_kappa': 122}
+T3 min (slack - certified lb): 5.8750e-02  n=118 m=1 h=1024/589 mu=589/1024 z~6.2482 lb=0.0145 slack=0.0733
+T3 min exact S slack inside kappa: 761146863077606120304520677157933/10384593717069655257060992658440192 (0.07330) n=118 m=1 h=1024/589 mu=589/1024 z~6.2482
+VIOLATIONS (incl. undecided-negative lower bounds): 0

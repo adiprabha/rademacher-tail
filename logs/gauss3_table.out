@@ -1,0 +1,2 @@
+table: 24716 boxes, 23886 with kappa>0, digest 51c455ee3b222eeb160d3dd2e9ba7e82771d62c12d39b3f70bdd81ebc78b77c0
+  boxes meeting a+b+c>=sqrt2 (float filter, summary only): 5786, kappa>0: 4956

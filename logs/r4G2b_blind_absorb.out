@@ -1,0 +1,1 @@
+absorb: 200000 random (Y, L, t_2) with atoms on the endpoints; Q(t2-L) - P_L <= Q(max(t2-L, L+1)) always; comparisons 200000

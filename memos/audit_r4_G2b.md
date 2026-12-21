@@ -103,4 +103,15 @@ Left exterior: Phi = t g(-1), so A_{-J-1} = 0 is valid IFF G_{-J} = 0 (if g(-1) 
 Corner test: defect affine on cell products, admissible set has lattice vertices, test at corners a in {i,i+1}, b in {j,j+1}, 0 < b - a <= 2J: (u/8)(G_b - G_a)/B <= ((b-a)/J)(A_i + A_j)/(2JB) <=> u J^2 (G_b - G_a) <= 4(b-a)(A_i + A_j). Must include exterior cells with G extended constantly.
 Required of the code: rows cover [1,10]; G >= 0 nondecreasing; G_{-J} = 0; B > 0; S(l/8) as above; A_i as above; corner range.
 
-### Blind falsification runs: see section 5 (runs r4G2b_blind*). Stage 1 closed at the time stamped there.
+### Blind falsification runs (src/r4G2b_blind.py, exact integers; all logged in logs/runs.jsonl; finished 20:43:43Z)
+- dom1 (G2.2): 2,000,000 admissible rational (c,d,v), 12,000,000 comparisons, 0 violations; equality attained for A (193,290 times) and B (81,785 times) (b = c resp. b = c, d = 0), so A and B are sharp and cannot be raised; C and the "+2" entries have slack -> 0+ as c -> 1+.
+- dom2 (G2.7/8/9): 2,000,000 admissible rational (c_1,c_2,d,v); 1,760,095 in v+x^2 >= 1 (417,235 with v+x^2 = 1 exactly), 541,691 in 0 < v+x^2 <= 1; 0 violations of any matched S(w) entry, of sorted domination, of s_j^2 >= j v; min slack of every S(w) entry -> 0+ (never 0: all twelve bounds are strict because c_2 > 1), min s_1^2/v = 1.000002, min s_2^2/(2v) = 1.000004.
+- jwin (G2.4): 20,000 random rows x (v,w) incl. endpoints, 10,631,028 pointwise comparisons on the 1/(4N) grid: J <= H (r=0), J <= H(z_+)+H(z_-) (r>0); 0 violations.
+- absorb (G2.8): 200,000 random integer-weight Y with atoms on L-1, L+1, t_2-L; 0 violations.
+- cheb (G2.7): 20,000 random Y: max sum_{j<=12} Pr(Y > sqrt(jv)) = 0.40625 <= 1/2; 27,431 (Y,x) instances with v+x^2 <= 1: min P_x = 1/2 (attained, e.g. one step 5/12 ... no: Y = single step, x chosen so that one atom leaves the window), never below. NUMERICAL only for P_x.
+Keller-Klein wording confirmed: arXiv:2006.16834v4 (3 Aug 2021), page 2, Theorem 1.2: "Let X = sum a_i x_i, where sum a_i^2 = 1 and {x_i} are independent and uniformly distributed in {-1,1}. Then Pr[|X| <= 1] >= 1/2." (closed event). Read 2026-12-21 20:41Z from https://arxiv.org/pdf/2006.16834v4 (pages 1-2).
+
+**Stage 1 closed 2026-12-21 20:45Z. The document and the scripts were not opened before this line was written.**
+
+## Stage 2 notes (document lines 1-90, 205-413)
+

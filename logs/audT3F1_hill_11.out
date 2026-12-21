@@ -2,3 +2,5 @@ best ratio centre/tails = 9 (~9.0000)  w=[334, 247, 123, 120, 120, 97, 96, 58]  
 best ratio centre/tails = 11/2 (~5.5000)  w=[375, 275, 164, 162, 151, 127, 99, 3]  n=3 v>=10:False centre=22 tails=(4,0,0)/64 h~147.6591 v~1.1897
 best ratio centre/tails = 5 (~5.0000)  w=[339, 193, 132, 121, 119, 88, 65, 11]  n=3 v>=10:False centre=20 tails=(4,0,0)/64 h~116.8236 v~0.8859
 best ratio centre/tails = 3 (~3.0000)  w=[372, 228, 190, 186, 182, 88, 3]  n=3 v>=10:False centre=12 tails=(4,0,0)/32 h~177.0984 v~0.2472
+hill seed=11 restarts=60 steps=1500 evaluated=91050 violations=0 wall=230.8s
+RESULT violations=0

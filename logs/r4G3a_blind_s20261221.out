@@ -1,3 +1,5 @@
 seed 20261221 n 500
 (a)-(c) box tests: violations = 0
 (d),(e) omega=7/10, c<=3/10 : {'low': 3994, 'high': 2681, 'fail': 0, 'inconcl': 0, 'minslack_low': 0.0, 'minslack_high': 1.146876582225596e-24, 'kmax': 44}
+(d),(e) omega=151/200, c<=347/1000 (generic bound, t c < 3pi/2 still) : {'low': 3455, 'high': 3205, 'fail': 0, 'inconcl': 0, 'minslack_low': 0.0, 'minslack_high': 1.41138304107e-28, 'kmax': 51}
+(h) single-lobe Taylor enclosure, omega=151/200 : {'configs': 414, 'checks': 5751, 'fail': 0, 'inconcl': 0, 'skipped_lobe': 399, 'minslack': 0.0, 'ident_fail': 0}

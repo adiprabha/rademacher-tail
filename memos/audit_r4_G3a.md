@@ -131,4 +131,13 @@ With n <= 2, c_* <= 347/1000, s < 7/20: v > (1 - 2*0.120409)/0.1225 = 6.197 > 6.
 c_* <= 34/100 <= 347/1000 provided c is an upper bound of a_3/h and 0 < v_lo <= v.  Risk to check: v_lo = 0 with c = 0 (sigma = 0) passes the inequality trivially.
 (i) to be decided from the text and scripts.
 
-### Stage 1 numerical attack (rigorous enclosures, own code src/r4G3a_iv.py + src/r4G3a_blind.py; results in section 5)
+### Stage 1 numerical attack (rigorous enclosures, own code src/r4G3a_iv.py + src/r4G3a_blind.py)
+Run finished 20:43:12Z (logs/r4G3a_blind_s20261221.out, seed 20261221, logged in logs/runs.jsonl). Status NUMERICAL (random sampling of
+inequalities that are proved above; every comparison is rigorous, outward-rounded rationals, 0 inconclusive):
+- 10000 random boxes/(s,r) incl. the r >= 1 line and the +3/5 variants: 0 violations of (b),(c).
+- omega = 7/10, class c <= 3/10: 3994 low-frequency and 2681 high-frequency (config, j) pairs, k up to 44: 0 violations of (d), of the sign rule,
+  of |phi| <= B(k), of the parity enclosure. Slack 0 occurs (equal steps, 1/c^2 integer): the lower bound of (d) is attained, as it should be.
+- omega = 151/200, class c <= 347/1000: 3455 + 3205 pairs, k up to 51: 0 violations.
+- (h): 414 near-equal configurations (k = 1..16) in their width-1/1000 slice, 5751 single-lobe (config, j) checks: 0 violations of the step
+  intervals, the sign, or the two-sided Taylor enclosure; identity for V holds (0 failures); 399 (config, j) pairs were not single-lobe (skipped).
+(Stage-1 text above was actually written 20:36Z-20:42Z; Stage 2 started 20:44Z.)

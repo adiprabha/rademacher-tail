@@ -1,0 +1,4 @@
+I(1,10) in [0.537660493626, 0.543607407116]  (body IV[0.537660493626455, 0.543607407115948], tail<= 2.639e-14)
+e^5/10 in IV[14.8413159102577, 14.8413159102577] ;  8 I(1,10)(1+e^-1/2+e^-15) in IV[6.91014585598977, 6.98657706135574] ; certain inequality: True
+v=10: centre >= 0.045989 ; tails <= 0.021548 ; certain: True
+RESULT blind n=0 v>=10 constants certified: True

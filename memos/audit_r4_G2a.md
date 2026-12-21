@@ -137,3 +137,14 @@ contribute the single corner -J resp. M (monotonicity in sigma resp. tau follows
 "10 g(10) >= 12" (A_M >= 0) is NOT needed by this derivation; only the corner tests are.
 
 (Blind numerical attacks: Section 5, runs B1-B6. Stage 1 closed at the time recorded there.)
+
+**Stage 1 closed 2026-12-21T20:45Z.** Blind attack runs B1-B8 (logs/r4G2a_blind_*.out, all in logs/runs.jsonl, exact Fraction arithmetic) were
+completed at 20:44:48Z, before memos/external_round4.md or any src/ext_round4 file was opened:
+dom (121,703 admissible (a,b,c,v), incl. c = 1 + 10^-k, d = 0, v = 0, b = c: 0 violations, slack 0 attained on A and B),
+tuple (200,000 samples with v + x^2 >= 1: all 12 matched entries hold, min slack ~1e-12, i.e. every entry is essentially attained as c_2 -> 1+),
+small (158,914 samples with 0 < v + x^2 <= 1: s_j^2 >= j v, equality attained for j = 1, 2), window (3,909 random rectangles x all breakpoints +- 1e-9),
+absorb (99,948 random symmetric laws with atoms at L-1, L+1, tau), cells (2,000 random rows), e2e1/e2e2 (exact enumeration of (9) on 12,275 / 18,653
+random rational n = 1 / n = 2 vectors with <= 9 small steps: 0 violations, four-tail sum = 1 attained, so (9) is tight and the certificates must
+tolerate equality).
+
+---------------------------------------------------------------------------------------------------------------

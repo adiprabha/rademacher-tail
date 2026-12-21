@@ -1,0 +1,3 @@
+dom1: 2000000 admissible samples (2658806 tries), 6 comparisons each = 12000000; violations 0
+  min slack per entry (A,B,C,A+2,B+2,C+2): [0.0, 0.0, 2e-06, 2e-06, 2e-06, 4e-06]
+  exact-equality hits per entry: [193290, 81785, 0, 0, 0, 0]

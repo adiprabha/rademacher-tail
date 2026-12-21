@@ -1,0 +1,1 @@
+cheb: 20000 random Y; max sum_j Pr(Y>sqrt(jv)) = 0.40625 (<= 1/2); 27431 (Y,x) pairs with v+x^2<=1, min P_x = (0.5, [5], 12, 15)

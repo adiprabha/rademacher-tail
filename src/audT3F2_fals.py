@@ -150,16 +150,18 @@ def grid_check(res, bs, ds):
     tails = ge(K + 1 - D) + ge(K + 1 + D) + ge(K + 1 + S)
     n = np.zeros_like(B)
     s = np.zeros_like(B)
+    weq = np.zeros(B.shape, dtype=bool)            # some residual weight equals h exactly
     for r in set(res):
         mult = res.count(r)
         sm = (r + S <= K)
         n += mult * (~sm)
         s += mult * r * r * sm
+        weq |= (K * K == N) & (r + S == K)
     Q = 10 * N - 10 * S * S - s
     assert int(np.abs(Q).max()) < 2 ** 31 and int((40 * S * S * s).max()) < 2 ** 62
     v10 = (s > 0) & ((Q <= 0) | (40 * S * S * s >= Q * Q))
     hyp = v10 | (n >= 3)
-    return dict(a=Aa, b=B, K=K, N=N, hyp=hyp, n=n, s=s, v10=v10, centre=centre, tails=tails, total=total,
+    return dict(a=Aa, b=B, K=K, N=N, hyp=hyp, n=n, s=s, v10=v10, centre=centre, tails=tails, total=total, weq=weq,
                 veq10=(s > 0) & (Q > 0) & (40 * S * S * s == Q * Q))
 
 
@@ -187,6 +189,7 @@ class Stats:
         if not bool(hyp.any()):
             return
         self.veq10 += int((g["veq10"] & hyp).sum())
+        self.weq_h += int((g["weq"] & hyp).sum())
         ncl = np.minimum(g["n"], 3)
         for cls_n in range(4):
             for cls_v in (0, 1):
@@ -221,6 +224,7 @@ class Stats:
         print("equality with positive sides: %s" % dict(sorted(self.eq_pos.items())))
         print("equality 0=0: %s" % dict(sorted(self.eq_zero.items())))
         print("cases with v == 10 exactly (hyp): %d" % self.veq10)
+        print("cases with some residual weight == h exactly (hyp): %d" % self.weq_h)
         for key in sorted(self.best):
             fr, cfg = self.best[key]
             print("worst tails/centre in class %s: %s  (%s)  at a=%d b=%d res=%s centre=%d tails=%d total=%d"

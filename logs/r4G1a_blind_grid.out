@@ -1,0 +1,1 @@
+grid: 12159 random instances, 3000 pass all corner tests; for those, (S) with cell constants holds at 60 random rational points each (interior, boundary with both adjacent constants, exterior): 0 failures

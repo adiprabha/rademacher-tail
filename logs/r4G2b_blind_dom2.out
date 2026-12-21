@@ -1,0 +1,5 @@
+dom2: 2000000 admissible samples (2588583 tries); regime v+x^2>=1: 1760095 (exactly 1: 417235); regime 0<v+x^2<=1, v>0: 541691; violations 0
+  comparisons: 48742572
+  min slack per S(w) entry (order of the packet): [2e-06, 2e-06, 4e-06, 4e-06, 4e-06, 4e-06, 6e-06, 6e-06, 6e-06, 8e-06, 8e-06, 1e-05]
+  equality hits per entry: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+  min s_j^2/(j v), j=1..12: [1.000002, 1.000004, 3.000008, 2.250006, 2.450006, 2.041671, 2.285721, 3.125008, 3.361118, 3.60001, 3.272736, 5.333347]

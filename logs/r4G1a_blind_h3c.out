@@ -1,0 +1,2 @@
+H<=3C: 400 random (p,T>=0) m<=5, all breakpoints: max H/C seen = 3
+TARGET<=>E H(X)<=0 and Pr=E N/(4C): 400 random integer vectors n<=9, all agree; 95 equality cases (E H = 0); violations of target seen: 0 expected

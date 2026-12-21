@@ -13,7 +13,7 @@ from math import cos, pi, sqrt, comb
 from fractions import Fraction as F
 
 OWN = ([392908, 665891, 130561, -186026, -121755, 103354, 74726, -40893, -65878, 47100], 10 ** 6)
-DOC = None   # filled in Stage 2 (after the document was opened)
+DOC = ([3805, 6855, 1113, -1649, -1352, 1067, 669, -288, -677, 452], 10 ** 4)   # typed in Stage 2
 
 LAM = pi / (2 * sqrt(2.0))
 

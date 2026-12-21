@@ -371,8 +371,12 @@ def cmd_tau(seed, trials):
             d_eff, t_eff = d, t
         # random box containing the configuration: v in [vlo, vhi], d in [dlo, dhi] (or the ray), r_i in [lo_i, hi_i]
         def box(x, wmax):
-            lo = Fr(int(x * W) - rng.randint(0, wmax), W)
-            hi = Fr(-int(-x * W) + rng.randint(0, wmax), W)
+            xw = x * W
+            fl = xw.numerator // xw.denominator                 # floor
+            ce = -((-xw.numerator) // xw.denominator)           # ceil
+            lo = Fr(fl - rng.randint(0, wmax), W)
+            hi = Fr(ce + rng.randint(0, wmax), W)
+            assert lo <= x <= hi
             return max(lo, Fr(0)), hi
         vlo, vhi = box(v, 16)
         lows = [box(x, 4)[0] for x in r]
@@ -557,14 +561,17 @@ def cmd_grid(seed, trials):
             x = Fr(rng.randint(-(N + 4) * den, (N + 4) * den), den)
             sep = Fr(rng.randint(1, M * den), den)
             y = x + sep
-            for ci in cells(x):
-                for cj in cells(y):
-                    lhs = V2 * (f(y) - f(x)) * J
-                    rhs = (y - x) * (gc(ci) + gc(cj))
-                    if lhs > rhs:
-                        fails_seen += 1
-                        print("GRID FAIL", J, N, M, V2, F, g, x, y, ci, cj, lhs, rhs)
-                        return 1
+            # a function G with G >= g_i on every CLOSED cell satisfies G(x) >= max over the closed cells
+            # containing x; (S) must hold with that lower bound (first version of this test wrongly demanded
+            # every combination of adjacent constants; see memo, Stage 1, G1.3).
+            gx = max(gc(ci) for ci in cells(x))
+            gy = max(gc(cj) for cj in cells(y))
+            lhs = V2 * (f(y) - f(x)) * J
+            rhs = (y - x) * (gx + gy)
+            if lhs > rhs:
+                fails_seen += 1
+                print("GRID FAIL", J, N, M, V2, F, g, x, y, lhs, rhs)
+                return 1
     print(f"grid: {tested} random instances, {passed} pass all corner tests; for those, (S) with cell constants holds"
           f" at 60 random rational points each (interior, boundary with both adjacent constants, exterior): 0 failures")
     return 0

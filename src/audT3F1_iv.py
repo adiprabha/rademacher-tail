@@ -144,8 +144,7 @@ def _exp_point(k):
     N = 60
     for j in range(1, N + 1):
         term = term * y
-        term = IV(term.lo // j if term.lo >= 0 else -((-term.lo + j - 1) // j),
-                  -((-term.hi) // j) if term.hi >= 0 else -((-term.hi) // j))
+        term = IV(term.lo // j, -((-term.hi) // j))      # floor / ceil: outward
         total = total + term
     # remainder: |R| <= 2 |y|^(N+1)/(N+1)!  <= 2 * (1/2)^(N+1)/(N+1)!  (tiny); use |term|*|y| bound
     amax = max(abs(term.lo), abs(term.hi))
@@ -266,7 +265,8 @@ def selftest():
     q = integrate(exp, 0, 1, 400)
     assert q.lo <= (e1 - 1).hi and q.hi >= (e1 - 1).lo and q.width_float() < 0.01
     th = tanh(Fraction(1, 2))
-    assert th.lower() <= Fraction(46211715726000975850231848364367254873, 10 ** 38) <= th.upper() + Fraction(1, 10 ** 37)
+    T = Fraction(46211715726000975850231848364367254873, 10 ** 38)      # truncated digits
+    assert th.lower() <= T + Fraction(1, 10 ** 38) and th.upper() >= T and th.width_float() < 1e-50
     print("audT3F1_iv selftest OK: e=%r pi=%r ln2=%r" % (e1, p, l2))
 
 

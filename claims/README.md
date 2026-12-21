@@ -10,7 +10,7 @@ One JSON object per line in `claims/claims.jsonl`. Schema:
 | statement | the precise claim, quantifiers and strict/inclusive comparators explicit |
 | assumptions | every hypothesis the claim needs |
 | boundaries | exact range covered (n, weight ranges, endpoints, atoms); what is NOT covered |
-| status | one of CONJECTURAL / NUMERICAL / EXACT-FINITE / CONDITIONAL / CHECKED / REFUTED |
+| status | one of CONJECTURAL / NUMERICAL / EXACT-FINITE / CONDITIONAL / PROPOSED / CHECKED / REFUTED |
 | author | role that wrote it |
 | reviewer | role that rederived it from the statement alone (null until then; required for CHECKED; must differ from author) |
 | dependencies | list of claim ids it relies on |

@@ -1,7 +1,7 @@
 # Standing rules
 
 - Evidence before claims. Never state that a computation ran, a source was read, or a lemma was checked unless the command, file hash, or URL+page is in the log. "Model agreement" is not evidence.
-- Separate status labels, used everywhere: CONJECTURAL / NUMERICAL / EXACT-FINITE / CONDITIONAL / CHECKED / REFUTED. A lemma is CHECKED only after a reviewer who did not write it has rederived it from the statement alone.
+- Separate status labels, used everywhere: CONJECTURAL / NUMERICAL / EXACT-FINITE / CONDITIONAL / PROPOSED / CHECKED / REFUTED. PROPOSED = proof written in full by one worker, not yet rederived by an independent reviewer. A lemma is CHECKED only after a reviewer who did not write it has rederived it from the statement alone.
 - Network: read-only fetches of arxiv.org, doi.org, journal pages, github.com, zenodo.org. Nothing else. Never post, email, open issues, or contact anyone. Never push to any remote other than this repo. Never incur charges.
 - If a fetch is blocked, log it in logs/blocked.md and move on; do not try workarounds.
 - Every run: log command, seed, ranges, environment, wall time, output hash to logs/runs.jsonl. Uncovered regions go in logs/uncovered.md.

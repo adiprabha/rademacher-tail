@@ -17,7 +17,7 @@ def parse(path):
     G = int(m.group(1))
     d = {"G": G, "seed": int(m.group(2)), "acc": int(m.group(5)), "n": {}, "eqe": 0, "eqn": 0, "over": 0}
     for n in range(3):
-        b = re.search(rf"n={n} count=(\d+) eqhits=(\d+) max=(\d+)/(\d+) (\[[0-9,]*\])?\n  perL:([ 0-9]+)\n  vbins[^:]*:([ 0-9]+)\n  dbins[^:]*:([ 0-9]+)", txt)
+        b = re.search(rf"n={n} count=(\d+) eqhits=(\d+) max=(\d+)/(\d+) (\[[0-9,]*\])?\n  perL:([ 0-9]+)\n  vbins[^:]*:([ 0-9]+)\n(?:  eq1/8 vbins[^\n]*\n)?  dbins[^:]*:([ 0-9]+)", txt)
         cn = re.search(rf"CN n={n} max_with_central_nonempty=(-?\d+)/(\d+)", txt)
         d["n"][n] = dict(count=int(b.group(1)), eq=int(b.group(2)), max=Fraction(int(b.group(3)), int(b.group(4))),
                          arg=b.group(5), perL=list(map(int, b.group(6).split())), vb=list(map(int, b.group(7).split())),

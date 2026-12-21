@@ -1,0 +1,1 @@
+direct2: 6196896 exact evaluations of E N_w(Y-x) <= P_x for lattice Y (steps <= 1, v <= 10), x >= 0, w = max(1,v) (ALL x >= 0, i.e. also outside the regime v + x^2 >= 1); violations 0

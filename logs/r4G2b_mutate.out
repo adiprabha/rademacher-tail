@@ -1,0 +1,10 @@
+mutate: unmutated tables pass with 1034734 and 28800 corner tests
+  n1 lower cutoffs a0-1        accepted    49   rejected   225
+  n1 numerator +2%             accepted    80   rejected   220
+  n1 numerator -2%             accepted    55   rejected   245
+  n1 r-1 (same L)              accepted     0   rejected   250
+  n1 widen variance b0+1       accepted    23   rejected   277
+  n2 lower cutoffs l-1         accepted   169   rejected   131
+  n2 numerator +2%             accepted    97   rejected   203
+  n2 numerator -2%             accepted    46   rejected   254
+  n2 widen variance u+1        accepted    17   rejected   283

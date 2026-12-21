@@ -1,0 +1,2 @@
+parameter relations (J in {8,16,32}, N* rule, M = ceil(2Jc'), B = ceil(2J^2U*), 1 <= cap <= box cap) hold for all 161142 certificate lines
+PARAMS OK

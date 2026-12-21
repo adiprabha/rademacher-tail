@@ -1,0 +1,5 @@
+vec seed=51 admissible instances=600 (v>=10: 137, n>=3: 512) links checked=14104 failed instances=0
+instances with nonzero tails=600 ; with centre=0 (then tails=0, chain 0<=0)=0 ; with analytic links (23)/(24)=560 ; integrated-(23) links that are exact equalities because v=0 (checked by overlap)=0
+non-vacuity: (25) applications with a NONZERO tail count: 554 in the v>=10 chain, 2090 in the n>=3 chain ; v>=10 instances with nonzero tails: 137 ; n>=3 instances with Q(T)+Q(T+1/2) > 0 in (27): 512
+float diagnostics: max tails/centre=(0.0506872852233677, [22855, 16295, 6560, 6560, 6560, 3840, 3840, 3680, 3680, 3520, 3520, 3360, 3200, 3040, 2880]) ; max (25) lhs/rhs=0.0291 ; max (23) lhs/rhs=0.5925 ; max (27) lhs/rhs=0.1128 ; wall=22.4s
+RESULT failures=0

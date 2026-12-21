@@ -1,0 +1,6 @@
+R4-G3b adversarial search; seed 20261221 samples per leaf 60000 (float exploration, then rigorous confirmation)
+ sec 61: 113 leaves; float violations 0; smallest (B_leaf - found value) = 1.498e-06 at leaf #18 (s in [167/160,23/20], r in [1/2,3/4], c=1/5): found 0.998529 vs B_leaf 0.998530; config m1=24 u1=0.20000 m2=1 u2=0.19995 dust variance 0.00002
+   rigorous: integer configuration [(4000, 24), (3999, 1), (1, 7999)] (admissible for c: True): value in [0.998528869, 0.998528869], exact B_leaf 0.998530353, value <= B_leaf: True
+ sec 62: 120 leaves; float violations 0; smallest (B_leaf - found value) = 4.734e-04 at leaf #64 (s in [211/320,91/128], r in [3/4,7/8], c=347/1000): found 0.998921 vs B_leaf 0.999395; config m1=10 u1=0.31622 m2=0 u2=0.17018 dust variance 0.00003
+   rigorous: integer configuration [(4000, 10), (1, 4231)] (admissible for c: True): value in [0.998921156, 0.998921156], exact B_leaf 0.999394565, value <= B_leaf: True
+RESULT: no configuration found above any per-leaf bound

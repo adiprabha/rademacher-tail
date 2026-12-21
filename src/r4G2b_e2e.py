@@ -145,6 +145,18 @@ def check_vector(vec, rows1, rows2, stats):
     small = res[nbig:]
     need(all((t + a1 + a2) ** 2 <= D for t in small), "small part not small", vec)
     v = sum(t * t for t in small) * inv_h * inv_h
+    if small and (small[0] + a1 + a2) ** 2 == D:
+        key = "n=%d: largest small coefficient exactly equal to h (step 1)" % nbig
+        stats[key] = stats.get(key, 0) + 1
+    if len(small) >= 2 and small[0] == small[1]:
+        key = "n=%d: largest small coefficient repeated" % nbig
+        stats[key] = stats.get(key, 0) + 1
+    if len(small) == 1:
+        key = "n=%d: small part has exactly one step" % nbig
+        stats[key] = stats.get(key, 0) + 1
+    if not small:
+        key = "n=%d: small part empty" % nbig
+        stats[key] = stats.get(key, 0) + 1
     Yl = law(small)
     totY = 2 ** len(small)
     Ys = {val: val * inv_h for val in Yl}                         # scaled values

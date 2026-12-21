@@ -388,6 +388,7 @@ def chain(w, verbose=False, analytic_limit=400):
             rhs = Ct * exp(-D * (2 * j + zk[ki])) * p_cnt
             good = (q == 0) if p_cnt == 0 else le_cert(q, rhs)
             ok = ok and good
+            out["nz25_v10"] = out.get("nz25_v10", 0) + (q > 0)
             rr = ratio(q, rhs)
             if rr is not None:
                 worst25 = max(worst25, rr)
@@ -423,6 +424,7 @@ def chain(w, verbose=False, analytic_limit=400):
             rhs = Ct * exp(-D * (2 * j + zk[ki])) * p_cnt
             good = (q == 0) if p_cnt == 0 else le_cert(q, rhs)
             ok = ok and good
+            out["nz25_n3"] = out.get("nz25_n3", 0) + (q > 0)
             rr = ratio(q, rhs)
             if rr is not None:
                 worst25 = max(worst25, rr)
@@ -569,8 +571,23 @@ def vec_instance(rng):
     return w
 
 
-def mode_vec(seed, count):
+def tail_instance(rng):
+    """Targeted generator (mode vecT): n >= 3 large weights barely above h (small Delta) and MANY small
+    weights near h/2, so that assignments with j >= 1 negative large signs still have nonzero tails and
+    (25) is exercised non-vacuously in the n >= 3 chain; also v >= 10 with 1-3 large weights."""
+    hn = rng.randint(10, 40)
+    if rng.random() < 0.7:
+        res = [hn + 1] * rng.randint(3, 4)
+        res += [rng.randint(2 * hn // 5, 3 * hn // 5) for _ in range(rng.randint(10, 18))]
+    else:
+        res = [hn + rng.randint(1, 2) for _ in range(rng.randint(1, 3))]
+        res += [rng.randint(hn // 2, hn) for _ in range(rng.randint(14, 24))]
+    return from_params(hn, hn + rng.randint(-1, 1), res, None)
+
+
+def mode_vec(seed, count, gen=None):
     rng = random.Random(seed)
+    gen = gen or vec_instance
     t0 = time.time()
     done = fails = links = 0
     nz = 0
@@ -579,8 +596,9 @@ def mode_vec(seed, count):
     wend = None
     analytic = 0
     eq_links = 0
+    nz25 = [0, 0, 0, 0]
     while done < count:
-        w = vec_instance(rng)
+        w = gen(rng)
         if w is None or len(w) < 3:
             continue
         status, out = chain(w)
@@ -599,6 +617,10 @@ def mode_vec(seed, count):
             eq_cases += 1
         w25 = max(w25, out["worst25"])
         eq_links += out.get("eq_links", 0)
+        nz25[0] += out.get("nz25_v10", 0)
+        nz25[1] += out.get("nz25_n3", 0)
+        nz25[2] += (out["v_ge10"] and out["tails2"] > 0)
+        nz25[3] += (out.get("r27") or 0) > 0
         if "r23" in out:
             analytic += 1
             w23 = max(w23, out["r23"])
@@ -612,6 +634,8 @@ def mode_vec(seed, count):
     print("instances with nonzero tails=%d ; with centre=0 (then tails=0, chain 0<=0)=%d ; with analytic links (23)/(24)=%d ; "
           "integrated-(23) links that are exact equalities because v=0 (checked by overlap)=%d"
           % (nz, eq_cases, analytic, eq_links))
+    print("non-vacuity: (25) applications with a NONZERO tail count: %d in the v>=10 chain, %d in the n>=3 chain ; "
+          "v>=10 instances with nonzero tails: %d ; n>=3 instances with Q(T)+Q(T+1/2) > 0 in (27): %d" % tuple(nz25))
     print("float diagnostics: max tails/centre=%s ; max (25) lhs/rhs=%.4f ; max (23) lhs/rhs=%.4f ; max (27) lhs/rhs=%.4f ; wall=%.1fs"
           % (wend, w25, w23, w27, time.time() - t0))
     return fails
@@ -663,6 +687,8 @@ def main(argv):
         bad = mode_lemma(int(argv[2]), int(argv[3]))
     elif mode == "vec":
         bad = mode_vec(int(argv[2]), int(argv[3]))
+    elif mode == "vecT":
+        bad = mode_vec(int(argv[2]), int(argv[3]), tail_instance)
     elif mode == "fixed":
         bad = mode_fixed()
     else:

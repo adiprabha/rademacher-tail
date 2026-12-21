@@ -73,3 +73,10 @@ Status as of Phase 0 (2026-12-21). Nothing below is evidence for or against the 
 - Exhaustively covered (integer weights only, exact): S1 (a,b;c^3,1^k) and S3 j=2,4,5 (a,b;c^j,1^k): 2<=c<=25, c<=b<=a<=60, a-12<=b, plus b=a<=150, k<=40. S2 (a,b;c,d,1^k): 2<=d<=c<=25, c<=b<=a<=100, a-40<=b, plus b=a<=150, k<=40. S3 (a,b;c,c,d,1^k): 2<=c,d<=25, max(c,d)<=b<=a<=60, a-12<=b, b=a<=150, k<=40. (a,b;c,c,c,d): same a,b box, 2<=c<=25, 1<=d<=25. GEN: any multiset of <=5 weights in 2..10 plus 1^k (k<=10), max<=b<=a<=40 (all b).
 - NOT covered: a > 60 with b < a (a > 100 for S2) except b = a <= 150; b < a-12 (S1/S3); c,d > 25; k > 40; residuals with two distinct non-one weights plus a repeated block beyond c,c,d / c,c,c,d; non-integer (real) weights except via scaling; weights with 2..k mixed blocks of 2s, 3s etc. beyond GEN's 5-weight / entries<=10 box.
 - logs/cons6_eq_S2wide.txt.gz (65 MB) deleted after checking (logs/cons6_check_D.out); regenerate with `python3 -m src.cons6_search S2 100 40 150 25 40` (~60 s).
+
+## constructions worker, round 4 random falsification of the n in {0,1,2} claim (cons7), 2026-12-21 — src/cons7_*.py, src/cons7_eval.cpp, memos/constructions_r4.md
+- Random/adversarial evidence only, lengths 3..22 (no L > 22), integer weights <= ~4e9 (i.i.d. generators mostly <= 1e6). No exhaustive box is claimed.
+- v >= 10 thin: ~1.9e6 of 2.52e8 i.i.d. samples (n=0: 1.16e6, n=1: 4.7e5, n=2: 3.1e5); since every small entry is <= h, v <= L-2-n <= 20 at L <= 22, so v > 20 is not reachable at all here.
+- Lengths 17..22 are ~15% of i.i.d. samples (~3.8e7 total, of which only ~7.7e6 have n in {1,2}); L = 3 is n in {0,1} only by definition.
+- Not sampled: real weights with irrational ratios beyond integer approximation at resolution ~1e-6 relative; exact boundary ties S^2 = 2N2 only where integer generators hit them (small-integer generator G7, G4).
+- Hill-climb (G8/G10) is local and unrestarted beyond ~1.3e4 restarts total; landscape is a union of plateaus, so absence of excess is weak evidence there.

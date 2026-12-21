@@ -1,0 +1,4 @@
+vec seed=22 admissible instances=500 (v>=10: 88, n>=3: 439) links checked=11999 failed instances=0
+instances with nonzero tails=200 ; with centre=0 (then tails=0, chain 0<=0)=17 ; with analytic links (23)/(24)=500 ; integrated-(23) links that are exact equalities because v=0 (checked by overlap)=10
+float diagnostics: max tails/centre=(0.3333333333333333, [5478, 3174, 2400, 2400, 2400, 1152, 1152]) ; max (25) lhs/rhs=0.0117 ; max (23) lhs/rhs=0.9884 ; max (27) lhs/rhs=0.5000 ; wall=161.9s
+RESULT failures=0

@@ -1,0 +1,18 @@
+R4-G3b sec 6.2 rows: script table vs text formulas
+  c = 31/100: 211 rows
+  c = 8/25: 246 rows
+  c = 33/100: 252 rows
+  c = 17/50: 281 rows
+  c = 347/1000: 281 rows
+  cells                          18990
+  taylor_ok                      10523
+  fallback_ok                    6771
+  both                           1696
+  neither                        0
+  unsafe_taylor                  0
+  uncertain                      200
+  script_fallback_where_taylor   0
+independent sec 6.2 certificate values (my row table, 120 regions): max 0.999995251 < 1: True ; regions where mine exceeds the script's value: 0 (max mine-script -9.286e-09)
+slices cover (sqrt k - 35/1000, min(sqrt k, k c)] without gaps for every k <= 16 and c: True
+cells where the script contains neither the Taylor nor the fallback enclosure of the text: 0
+RESULT: script table consistent with the text formulas (safe direction everywhere)

@@ -1,0 +1,1 @@
+infcells: n=1: G_i <= exact inf of Ny*S*f + N*S*J on all 9630 interior cells (min slack 0); n=2: A_i <= exact inf of (tJ)*B*g + J*B*H_l on all 704 interior cells (min slack 0); exterior rays checked by formula

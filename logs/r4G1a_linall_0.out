@@ -1,0 +1,6 @@
+PL certificates in dump: 82203; re-verified in this pass (id % 2 == 0): 41025, 406752987 corner comparisons; by m: m=0:1146, m=1:1805, m=2:7377, m=3:5091, m=4:6557, m=5:5986, m=6:4451, m=7:4241, m=8:4371
+LINALL OK
+
+real	4m3.057s
+user	4m0.111s
+sys	0m0.401s

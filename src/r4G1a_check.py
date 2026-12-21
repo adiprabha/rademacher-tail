@@ -42,10 +42,12 @@ class Node:
         self.children = []
 
 
-def load(path):
+def load(path, skip_rows=False):
     nodes = {}
     with open(path) as fh:
         for line in fh:
+            if skip_rows and line[0] in "FH":
+                continue
             t = line.split()
             k = t[0]
             if k == "N":
@@ -718,11 +720,64 @@ def cmd_e2e(path, seed, step):
     return 0
 
 
+def cmd_params(path):
+    """All certificate lines: parameter relations required by the proof (and the text's choice of N*)."""
+    nodes = load(path, skip_rows=True)
+    tot = 0
+    for n in nodes.values():
+        if n.cert is None:
+            continue
+        r, tb, cap, J, N, M, B, last = check_common(n, n.cert[0])
+        assert N == (16 if n.v[1] > 896 else 6) * J and N <= 512
+        assert M == -((-2 * J * cap) // W) and M <= 64            # M = ceil(2 J c')
+        assert B == -((-2 * J * J * tb["Veff"]) // (W * W)) and B <= 20480
+        tot += 1
+    print(f"parameter relations (J in {{8,16,32}}, N* rule, M = ceil(2Jc'), B = ceil(2J^2U*), 1 <= cap <= box cap) hold for all {tot} certificate lines")
+    print("PARAMS OK")
+    return 0
+
+
+def cmd_linall(path, mod=1, res=0):
+    """Streaming re-verification of every dumped PL certificate with node id % mod == res."""
+    nodes = load(path, skip_rows=True)
+    cnt = {}
+    tot = ncorn = 0
+    curF = None
+    with open(path) as fh:
+        for line in fh:
+            c0 = line[0]
+            if c0 == "F":
+                t = line.split()
+                nid = int(t[1])
+                curF = (nid, [int(x) for x in t[2:]]) if nid % mod == res else None
+            elif c0 == "H":
+                if curF is None:
+                    continue
+                t = line.split()
+                nid = int(t[1])
+                assert nid == curF[0]
+                Hd = [int(x) for x in t[2:]]
+                n = nodes[nid]
+                r, tb, cap, J, N, M, B, z = check_common(n, "L")
+                H = my_scores(r, tb["T"], J, N)
+                assert H == Hd, (nid, "H row differs from own scorer")
+                assert max(curF[1]) <= 100 * D
+                ncorn += my_verify(N, M, B, H, curF[1])
+                cnt[n.m] = cnt.get(n.m, 0) + 1
+                tot += 1
+                curF = None
+    nL = sum(1 for n in nodes.values() if n.cert is not None and n.cert[0] == "L")
+    print(f"PL certificates in dump: {nL}; re-verified in this pass (id % {mod} == {res}): {tot}, {ncorn} corner comparisons; by m: "
+          + ", ".join(f"m={m}:{c}" for m, c in sorted(cnt.items())))
+    print("LINALL OK")
+    return 0
+
+
 def main():
     cmd = sys.argv[1]
     path = sys.argv[2]
     args = [int(x) for x in sys.argv[3:]]
-    fn = {"tree": cmd_tree, "quad": cmd_quad, "lin": cmd_lin, "sem": cmd_sem, "pts": cmd_pts, "mut": cmd_mut, "e2e": cmd_e2e}[cmd]
+    fn = {"tree": cmd_tree, "quad": cmd_quad, "lin": cmd_lin, "sem": cmd_sem, "pts": cmd_pts, "mut": cmd_mut, "e2e": cmd_e2e, "params": cmd_params, "linall": cmd_linall}[cmd]
     sys.exit(fn(path, *args))
 
 

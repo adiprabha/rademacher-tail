@@ -1,4 +1,4 @@
 part A: tested=20000 newly-admissible (n<3, v<10, n+#{==h}>=3)=16981 violations=0 equalities=39 min_slack=(Fraction(0, 1), [626, 434, 208, 64, 64])
 part B: instances=3000 (x3 Deltas) pointwise checks=57144 fails=0  largest (Q(T)+Q(T+1/2))/(2p)=1/2 at ([Fraction(5, 6)], Fraction(5, 6), Fraction(0, 1))
-conv seed=41 wall=15.2s
+conv seed=41 wall=11.6s
 RESULT failures=0

@@ -1,0 +1,2 @@
+vector (2,2,1^10)/sqrt18: h = 2/sqrt18, n = 0, v = 10/4, c_* = 1/sqrt10, s = 2/sqrt10, r = 0
+Pr(S >= sqrt2) = 499/4096  Pr(S > sqrt2) = 99/2048  8*Pr(S >= sqrt2) = 499/512

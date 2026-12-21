@@ -34,8 +34,12 @@ PART C: OK
   ... 1000 configurations, violations 0
   ... 1200 configurations, violations 0
   ... 1400 configurations, violations 0
- configurations tested 1540 | sec 6.1 (config,c) pairs 2383 | sec 6.2 (config,c) pairs 7077 | row-1 hits 4786 slice-row hits 2432 distinct (c,row) hit 624
- min margin 6.1 -2.579e-21 ; min margin 6.2 -2.579e-21 ; ambiguous (within interval width) 9601 ; skipped (delta-ambiguous) 0 ; no covering row 0
+  ... 1600 configurations, violations 0
+  ... 1800 configurations, violations 0
+  ... 2000 configurations, violations 0
+  ... 2200 configurations, violations 0
+ configurations tested 2360 | sec 6.1 (config,c) pairs 3401 | sec 6.2 (config,c) pairs 10651 | row-1 hits 4738 slice-row hits 5913 distinct (c,row) hit 1270 of 1271 rows in total {310: 211, 320: 246, 330: 252, 340: 281, 347: 281}
+ min margin 6.1 0.000e+00 ; min margin 6.2 0.000e+00 ; ambiguous (within interval width) 0 ; skipped (delta-ambiguous) 0 ; no covering row 0
  VIOLATIONS: 0
 PART E: OK
 SUMMARY {'A': True, 'B': True, 'C': True, 'E': True}

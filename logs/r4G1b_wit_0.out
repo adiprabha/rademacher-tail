@@ -1,0 +1,6 @@
+mod 3 res 0 nodes with witnesses: 57658 witness configurations traced: 666069 nodes without any constructible witness: 814
+witness kinds: [(('L', 'max'), 185525), (('L', 'tiny'), 186191), (('U', 'max'), 56298), (('U', 'tiny'), 56641), (('mid', 'max'), 90707), (('mid', 'tiny'), 90707)]
+walks truncated at 3000 boxes (no verdict for those): 0
+escapes: 0
+WITNESS TRACE PASSED
+Mon Dec 21 21:08:15 UTC 2026

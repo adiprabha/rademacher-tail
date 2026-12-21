@@ -1,0 +1,35 @@
+== B_n and balanced counts ==
+ok   B_0 = #balanced assignments count=1 C(2r,r)=1
+ok   B_1 = #balanced assignments count=2 C(2r,r)=2
+ok   B_2 = #balanced assignments count=2 C(2r,r)=2
+ok   B_3 = #balanced assignments count=6 C(2r,r)=6
+ok   B_4 = #balanced assignments count=6 C(2r,r)=6
+ok   B_5 = #balanced assignments count=20 C(2r,r)=20
+ok   B_6 = #balanced assignments count=20 C(2r,r)=20
+ok   B_7 = #balanced assignments count=70 C(2r,r)=70
+ok   B_8 = #balanced assignments count=70 C(2r,r)=70
+ok   B_9 = #balanced assignments count=252 C(2r,r)=252
+ok   B_10 = #balanced assignments count=252 C(2r,r)=252
+ok   B_11 = #balanced assignments count=924 C(2r,r)=924
+ok   B_12 = #balanced assignments count=924 C(2r,r)=924
+ok   B_n >= 2^(n/2), n<=400 (B_n^2 >= 2^n) 
+ok   B_(n+2) >= 2 B_n, n<=400 
+ok   B_3=B_4=6, B_5=B_6=20 
+== case v >= 10 (lines 2249-2271) ==
+ok   e^5 > 141 [148.413159103, 148.413159103]
+ok   e^5 > 141 via document's Taylor enclosure lower=148.413147067
+ok   e^(2/v) <= 5/4 for v>=10  (e^(1/5) <= 5/4) [1.221402758, 1.221402758]
+ok   e^(-5)(1+90/4) < 1/6 [0.158341754, 0.158341754]
+ok   exact: (1+9*10/4)/141 == 1/6 (so e^5>141 is exactly what is needed) 
+ok   d/dv[e^(-v/2)(1+9v/4)] < 0 at v>=10: (14-9v)/8 < 0 
+     true C_0(1,10) in [0.108988811, 0.109079463]  (document bound 1/6 = 0.1667)
+     true C_1(1,10) in [0.121702548, 0.121872351]  (document bound 1/6 = 0.1667)
+ok   2*(1/6)*(1+e^-1/2+1) < 1  (so tail total <= (1+e^-2)^n p) [0.868843553, 0.868843553]
+ok   1+e^-2 < sqrt 2  ((1+e^-2)^2 < 2) [1.135335283, 1.135335283]
+== table row v >= 7/2, D = 3/2 (lines 2345-2351) ==
+ok   e^(4/7) < 9/5 [1.770794952, 1.770794952]
+ok   e^(1/7) < 7/6 [1.153564995, 1.153564995]
+ok   C_0(3/2,7/2) bound e^(-21/16)(1+7/2+(3/2)(7/2)(7/6)) <= 3 [2.859679955, 2.859679955]
+ok   C_1(3/2,7/2) bound e^(-21/16)(1+7/2+(3/2)(7/2)(9/5)) <= 31/8 [3.754591565, 3.754591565]
+ok   monotonicity brackets at v>=7/2: 5/8-3v/8<0 and 3/2-(9/16)v<0 
+ok   direct: sup_{v>=7/2} C_0(3/2,v) <= 3 (grid step 1/8 to 40 + tail) sup enclosure upper 2.295723148 ; tail [0.000031837, 0.000031837]

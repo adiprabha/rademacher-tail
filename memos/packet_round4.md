@@ -156,7 +156,7 @@ G2.10 Certificate (S2). H_l(t) = 1_{[-1,1]}(t) - N_{l/8}(t). On a box l/8 <= w <
 Setting: sigma^2 = Var R > 0, Z = R/sigma, s = h/sigma, d = (a_1 - a_2)/sigma, r = d/s, c_* = max_{i>=3} a_i / sigma, u_i = a_i/sigma (i >= 3), phi(t) = prod_i cos(t u_i).
 Thresholds for Z:  s,  z = 1/s + s(1-r)^2/2,  y = 1/s + s(1+r)^2/2,  w = 2/s + s r^2.
 
-G3.1 (first certificate) (9) holds whenever c_* <= 3/10 and s >= 3/10, with no other restriction on the two leaders.
+G3.1 (first certificate) (9) holds whenever c_* <= 3/10 and s >= 3/10, with no restriction on the two leaders beyond the ordering a_1 >= a_2 >= a_3.   [wording corrected 21:15Z after auditor G3a's report; the earlier text said 'no other restriction']
 G3.2 (extension) (9) holds whenever 3/10 < c_* <= 347/1000 and s >= 7/20.
 
 Ingredients to rederive:

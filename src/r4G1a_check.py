@@ -630,84 +630,90 @@ def cmd_e2e(path, seed, step):
     A certificate for a box proves MORE than (9): for the step function hbar(y) = min over the closed cells containing
     J|y| of H_i/D (H_N beyond the window), E hbar(X) <= 0 for EVERY Rademacher sum X with Var X <= V* = B/(2J^2)
     (quadratic: no step restriction; piecewise linear: all steps <= M/(2J)).  Test with adversarial X built from
-    one or two step sizes (exact binomial laws), including the largest allowed steps, atoms on cell boundaries, X = 0."""
-    from math import comb
+    one or two step sizes (exact binomial laws, integer arithmetic), including the largest allowed steps, atoms on
+    cell boundaries, X = 0.  (First version used Fractions and ran > 10 min; killed, rewritten.)"""
+    from math import isqrt
     nodes = load(path)
     rng = random.Random(seed)
     cnt = {}
     ncert = nX = 0
-    worst = None          # largest E hbar(X) / C seen (must be <= 0)
+    worst = None          # largest E hbar(X) / (C D) seen (must be <= 0)
+    NMAX = 1500
     for n in nodes.values():
         if n.cert is None:
             continue
         key = (n.cert[0], n.m)
         cnt[key] = cnt.get(key, 0) + 1
-        if cnt[key] % step and cnt[key] > 15:
+        if cnt[key] % step and cnt[key] > 12:
             continue
         r, tb, cap, J, N, M, B, last = check_common(n, n.cert[0])
         H = my_scores(r, tb["T"], J, N)
         C = 1 << n.m
         kind = n.cert[0]
+        # hb_in[k] = bound for |y| strictly inside cell k (k < N), hb_bd[k] = bound at the lattice point k
+        Hin = H[:N] + [H[N]]
+        Hbd = [H[0]] + [min(H[k - 1], H[k]) for k in range(1, N + 1)]
 
-        def hbar_num(num, den):
-            """D*hbar at |y| = num/den (mesh units J|y| = num/den, num,den > 0 ints or num = 0)."""
-            k = num // den
+        def hb(num, den):                      # J|y| = num/den >= 0
+            k, rem = divmod(num, den)
             if k >= N:
-                c = [N] + ([N - 1] if (k == N and num == k * den) else [])
-            else:
-                c = [k] + ([k - 1] if (num == k * den and k >= 1) else [])
-            return min(H[i] for i in c)
-        # allowed step sizes in mesh units (J*s) as fractions pj/qj; variance budget in mesh units: sum (J s)^2 <= B/2
-        Xs = []
-        smax = Fr(M, 2) if kind == "L" else None
-        budget = Fr(B, 2)
+                return Hbd[N] if (k == N and rem == 0) else H[N]
+            return Hbd[k] if rem == 0 else Hin[k]
+        # step sizes in mesh units as (p, q); variance budget sum (J s)^2 <= B/2 ; PL: J s <= M/2
         cands = []
         if kind == "L":
-            cands += [smax, smax * Fr(999, 1000), smax / 2, Fr(1, 2), Fr(1), Fr(1, 3)]
-            cands = [x for x in cands if 0 < x <= smax]
+            cands = [(M, 2), (999 * M, 2000), (M, 4), (1, 2), (1, 1), (1, 3)]
+            cands = [(p_, q_) for p_, q_ in cands if 2 * p_ <= M * q_]
         else:
-            # any steps: one step of size sqrt(budget) rounded down, big steps, mesh-aligned steps
-            from math import isqrt
-            big = Fr(isqrt(int(budget * 10 ** 6)), 1000)
-            cands += [big, big / 2, Fr(1), Fr(1, 2), Fr(7, 3), Fr(int(big)) if int(big) >= 1 else big]
-        for s1 in cands:
-            n1max = int(budget / (s1 * s1))
-            for n1 in sorted(set([n1max, max(n1max - 1, 0), 1, 2, 3, n1max // 2])):
-                if 0 <= n1 <= min(n1max, 3000):
-                    Xs.append(((s1, n1), None))
+            big = isqrt(B * 500000)            # floor(1000*sqrt(B/2))
+            cands = [(big, 1000), (big, 2000), (1, 1), (1, 2), (7, 3), (max(1, big // 1000), 1)]
+        laws = []
+        for p_, q_ in cands:
+            n1max = (B * q_ * q_) // (2 * p_ * p_)            # n1 * p^2/q^2 <= B/2
+            for n1 in sorted(set([min(n1max, NMAX), max(min(n1max, NMAX) - 1, 0), 0, 1, 2, 3])):
+                if n1 <= n1max:
+                    laws.append(((p_, q_, n1), None))
         for _ in range(3):
-            s1 = rng.choice(cands)
-            s2 = s1 * Fr(rng.randint(1, 99), 100)
-            n1 = rng.randint(0, min(40, int(budget / (s1 * s1))))
-            rem = budget - n1 * s1 * s1
-            n2 = min(60, int(rem / (s2 * s2)))
-            Xs.append(((s1, n1), (s2, n2)))
-        for (s1, n1), second in Xs:
-            # exact law: X = s1 (2 K1 - n1) + s2 (2 K2 - n2)
+            p_, q_ = rng.choice(cands)
+            n1max = (B * q_ * q_) // (2 * p_ * p_)
+            n1 = rng.randint(0, min(24, n1max))
+            p2, q2 = p_ * rng.randint(1, 99), q_ * 100
+            # remaining budget: B/2 - n1 p^2/q^2
+            remn = B * q_ * q_ - 2 * n1 * p_ * p_             # over 2 q^2
+            n2 = min(40, (remn * q2 * q2) // (2 * q_ * q_ * p2 * p2))
+            laws.append(((p_, q_, n1), (p2, q2, n2)))
+        for (p_, q_, n1), second in laws:
             tot = 0
             if second is None:
+                cb = 1
                 for k in range(n1 + 1):
-                    y = abs(s1 * (2 * k - n1))
-                    tot += comb(n1, k) * hbar_num(y.numerator, y.denominator)
-                val = Fr(tot, 2 ** n1)
+                    tot += cb * hb(p_ * abs(2 * k - n1), q_)
+                    cb = cb * (n1 - k) // (k + 1)
+                den_pow = n1
+                assert n1 * p_ * p_ * 2 <= B * q_ * q_
             else:
-                s2, n2 = second
+                p2, q2, n2 = second
+                assert 2 * (n1 * p_ * p_ * q2 * q2 + n2 * p2 * p2 * q_ * q_) <= B * q_ * q_ * q2 * q2
+                c1 = 1
                 for k in range(n1 + 1):
+                    c2 = 1
                     for l in range(n2 + 1):
-                        y = abs(s1 * (2 * k - n1) + s2 * (2 * l - n2))
-                        tot += comb(n1, k) * comb(n2, l) * hbar_num(y.numerator, y.denominator)
-                val = Fr(tot, 2 ** (n1 + n2))
-            if val > 0:
-                print("E2E VIOLATION node", n.id, kind, "m", n.m, "J,N,M,B", J, N, M, B, "X steps", (s1, n1), second, "E hbar D =", val)
+                        num = abs(p_ * (2 * k - n1) * q2 + p2 * (2 * l - n2) * q_)
+                        tot += c1 * c2 * hb(num, q_ * q2)
+                        c2 = c2 * (n2 - l) // (l + 1)
+                    c1 = c1 * (n1 - k) // (k + 1)
+                den_pow = n1 + n2
+            if tot > 0:
+                print("E2E VIOLATION node", n.id, kind, "m", n.m, "J,N,M,B", J, N, M, B, "X", (p_, q_, n1), second, "sum", tot)
                 return 1
-            rel = val / (C * D)
+            rel = Fr(tot, (2 ** den_pow) * C * D)
             if worst is None or rel > worst[0]:
-                worst = (rel, n.id, kind)
+                worst = (rel, n.id, kind, (p_, q_, n1), second)
             nX += 1
         ncert += 1
     print(f"end-to-end: {ncert} certificates (both kinds, all m), {nX} exact Rademacher laws X (one/two step sizes, largest "
-          f"allowed steps, variance up to V*, atoms on cell boundaries, X=0): E hbar(X) <= 0 in every case; "
-          f"largest E hbar(X)/C = {float(worst[0]):.6g} at node {worst[1]} ({worst[2]})")
+          f"allowed steps, variance up to V* (n <= {NMAX} equal steps), atoms on cell boundaries, X=0): E hbar(X) <= 0 in every case; "
+          f"largest E hbar(X)/C = {float(worst[0]):.6g} at node {worst[1]} ({worst[2]}), X = {worst[3]} {worst[4]}")
     print("E2E OK")
     return 0
 

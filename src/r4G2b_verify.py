@@ -327,6 +327,73 @@ def mutate(trials, seed):
     return 0
 
 
+def _min_convex_quadratic(c0, c1, c2, lo, hi):
+    """exact min over [lo, hi] of c0 + c1 t + c2 t^2 with c2 >= 0 (Fractions)."""
+    cands = [lo, hi]
+    if c2 > 0:
+        ts = -c1 / (2 * c2)
+        if lo < ts < hi:
+            cands.append(ts)
+    return min(c0 + c1 * t + c2 * t * t for t in cands)
+
+
+def infcells():
+    """EXACT infimum over every cell (all real points) of the left sides of the two cell bounds:
+       n=1:  Ny*S*f(y) + N*S*J(y)  >=  G_i        on  i <= Ny < i+1
+       n=2:  (tJ)*B*g(t) + J*B*H_l(t) >= A_i      on  i <= tJ < i+1
+    using convexity of the quadratic pieces; independent of the argument in the text."""
+    worst1 = None
+    n1c = 0
+    for head, data in load_n1_rows():
+        row = Row1(head, data)
+        N, L, M, F = row.N, row.L, row.M, row.F
+        G = row.G()
+        for i in range(-L, M):
+            dF = F[i + 1] - F[i]
+            assert dF >= 0
+            # on the open cell J is constant = J(i + 1/2);  S f = F_i + (t - i) dF,  t = Ny
+            Jopen = row.J(Fr(2 * i + 1, 2))
+            m_open = _min_convex_quadratic(Fr(0), Fr(F[i] - i * dF), Fr(dF), Fr(i), Fr(i + 1)) + N * SCALE * Jopen
+            m_left = i * F[i] + N * SCALE * row.J(Fr(i))
+            m = min(m_open, m_left)
+            assert G[i] <= m, ("n1 cell bound exceeds the exact infimum", head, i)
+            sl = m - G[i]
+            if worst1 is None or sl < worst1:
+                worst1 = sl
+            n1c += 1
+        # exterior rays
+        assert G[-L - 1] == 0 and F[-L] == 0
+        assert G[M] <= M * F[M] - N * SCALE * len(row.T)
+    worst2 = None
+    n2c = 0
+    for raw in load_n2_rows():
+        row = Row2(raw)
+        J, B, M, Gn = row.J, row.B, row.M, row.Gn
+        for i in range(-J, M):
+            dG = Gn[i + 1] - Gn[i]
+            assert dG >= 0
+            # x = tJ in [i, i+1): B g = G_i + (x - i) dG;  (tJ) B g = x G_i + x (x - i) dG
+            bps = sorted({Fr(i), Fr(i + 1)} | {J * sv for sv in row.S if i < J * sv < i + 1} | {Fr(e) for e in (-J, J) if i < e < i + 1})
+            m = None
+            for lo, hi in zip(bps, bps[1:]):
+                mid = (lo + hi) / 2
+                Hmid = row.H(mid / J)
+                val = _min_convex_quadratic(Fr(0), Fr(Gn[i] - i * dG), Fr(dG), lo, hi) + J * B * Hmid
+                m = val if m is None or val < m else m
+                vlo = lo * (Gn[i] + (lo - i) * dG) + J * B * row.H(lo / J)
+                m = min(m, vlo)
+            assert row.A(i) <= m, ("n2 cell bound exceeds the exact infimum", raw[:4], i)
+            sl = m - row.A(i)
+            if worst2 is None or sl < worst2:
+                worst2 = sl
+            n2c += 1
+        assert Gn[-J] == 0 and row.A(M) == M * Gn[M] - 12 * J * B
+    print(f"infcells: n=1: G_i <= exact inf of Ny*S*f + N*S*J on all {n1c} interior cells (min slack {worst1}); "
+          f"n=2: A_i <= exact inf of (tJ)*B*g + J*B*H_l on all {n2c} interior cells (min slack {worst2}); exterior rays checked by formula")
+    return 0
+
+
+
 def main():
     part = sys.argv[1]
     if part == "n1":
@@ -339,6 +406,8 @@ def main():
         return real2(int(sys.argv[2]), int(sys.argv[3]))
     if part == "jrows":
         return jrows()
+    if part == "infcells":
+        return infcells()
     if part == "mutate":
         return mutate(int(sys.argv[2]), int(sys.argv[3]))
     raise SystemExit("unknown part")

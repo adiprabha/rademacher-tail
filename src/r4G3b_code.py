@@ -433,13 +433,15 @@ def slice_family():
     """configurations aimed at the slice rows: k in 9..16 steps with D = sqrt k - x"""
     dl = 3.141592653589793 / 22.65
     for k in range(9, 17):
-        for x in (0.0002, 0.0007, 0.002, 0.005, 0.01, 0.02, 0.03, 0.0345, 0.0355, 0.05):
+        for x in [0.0002, 0.0355, 0.05] + [0.0005 + 0.001 * f for f in range(35)]:
             D = k ** 0.5 - x
             mu = D / k
             if mu > 0.347:
                 continue
             V = 1 - D * D / k
             for typ in ("dust", "small", "spread", "outlier", "mixed", "twosmall"):
+                if typ in ("mixed", "twosmall") and int(round(x * 10000)) % 50 != 5:
+                    continue
                 us = []
                 small = []
                 if typ == "dust":
@@ -499,7 +501,7 @@ def part_E(rng, nrandom):
         # ---- sec 6.1
         if amax * amax * 100 <= 9 * Q:
             ct = max(F(1, 5), blind.tight_c(g, Q))
-            ph = [phi_iv(g, j * om61) for j in range(16)]
+            ph = [(F(1), F(1))] + [phi_iv(g, j * om61) for j in range(1, 16)]      # phi(0) = 1 exactly
             for c in sorted({ct, F(3, 10)}):
                 lo, hi = cond.fourier(c)
                 st["c61"] += 1
@@ -525,7 +527,7 @@ def part_E(rng, nrandom):
         if amb:
             st["skipped_delta"] += 1
             continue
-        ph = [phi_iv(g, j * om62) for j in range(16)]
+        ph = [(F(1), F(1))] + [phi_iv(g, j * om62) for j in range(1, 16)]
         for ci in (310, 320, 330, 340, 347):
             c = F(ci, 1000)
             if amax * amax > c * c * Q:
@@ -565,7 +567,8 @@ def part_E(rng, nrandom):
         if ncfg % 200 == 0:
             print("  ... %d configurations, violations %d" % (ncfg, len(viol)), flush=True)
     print(" configurations tested", ncfg, "| sec 6.1 (config,c) pairs", st["c61"], "| sec 6.2 (config,c) pairs", st["c62"],
-          "| row-1 hits", st["row0"], "slice-row hits", st["slice"], "distinct (c,row) hit", len(st["rows_hit"]))
+          "| row-1 hits", st["row0"], "slice-row hits", st["slice"], "distinct (c,row) hit", len(st["rows_hit"]),
+          "of", sum(maps[ci][1] for ci in maps), "rows in total", {ci: maps[ci][1] for ci in maps})
     print(" min margin 6.1 %.3e ; min margin 6.2 %.3e ; ambiguous (within interval width) %d ; skipped (delta-ambiguous) %d ; no covering row %d"
           % (float(st["min61"]), float(st["min62"]), st["amb"], st["skipped_delta"], st["nocover"]))
     print(" VIOLATIONS:", len(viol))

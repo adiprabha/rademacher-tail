@@ -1,0 +1,5 @@
+equal steps N=9..40: best so far 499/512 = 0.974609 at ([(10, 1)], 's^2=2/5', 'r=0', 'c_*=0.3162')
+two-level laws done: best so far 499/512 = 0.974609 at ([(10, 1)], 's^2=2/5', 'r=0', 'c_*=0.3162')
+admissible laws: 2758  admissible (law, s on atom, r) triples evaluated exactly: 913496
+max closed four-tail sum found: 499/512 = 0.974609 at ([(10, 1)], 's^2=2/5', 'r=0', 'c_*=0.3162')
+RESULT no counterexample (max <= 1)

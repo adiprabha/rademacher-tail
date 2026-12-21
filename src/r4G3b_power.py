@@ -67,6 +67,9 @@ def main():
     first = {}
     worst = {"low_lower": (F(10), None), "low_upper": (F(10), None), "high_upper": (F(10), None), "high_lower": (F(10), None)}
     n = 0
+    ext_min = [F(10)] * 16
+    ext_max = [F(-10)] * 16
+    ext_tag = [[None, None] for _ in range(16)]
     for tag, g in blind.families(rng, nrandom):
         Q = sum(m * a * a for a, m in g)
         amax = max(a for a, m in g)
@@ -74,6 +77,13 @@ def main():
             continue
         n += 1
         ph = [None] + [phi_iv(g, j * OM) for j in range(1, 16)]
+        for j in range(1, 16):
+            if ph[j][0] < ext_min[j]:
+                ext_min[j] = ph[j][0]
+                ext_tag[j][0] = tag
+            if ph[j][1] > ext_max[j]:
+                ext_max[j] = ph[j][1]
+                ext_tag[j][1] = tag
         for v in variants:
             lo, hi = enc[v]
             for j in range(1, 16):
@@ -96,7 +106,26 @@ def main():
     print("worst examples (smallest margin to the script's enclosure, j >= 1):")
     for key in worst:
         print("  %-11s margin %.3e  %s" % (key, float(worst[key][0]), worst[key][1]))
-    print("RESULT:", "control clean and every mutant caught" if (okc and okm) else "SEE ABOVE")
+    print("per-frequency table at c = 3/10 (high branch only): script [lo, hi], maximising k (odd, even), extreme phi found")
+    lo, hi = enc["control"]
+    for j in range(1, 16):
+        t = j * OM
+        if 2 * t * c <= cond.pi0:
+            continue
+        arg = {}
+        for par in (1, 0):
+            bestk, bestv = None, F(-1)
+            for k in range(par, 46, 2):
+                _, sk = sqrt_iv(k)
+                e = t * t + k * PI_LO * PI_LO - 2 * PI_HI * t * min(k * c, sk)
+                b = min(exp_iv(-e / 2)[1], F(1))
+                if b > bestv:
+                    bestk, bestv = k, b
+            arg[par] = bestk
+        print("  j=%2d t=%5.2f  lo %.6e (k=%d)  hi %.6e (k=%d) | min phi %.6e (%s) ratio %.3f | max phi %.6e (%s) ratio %.3f"
+              % (j, float(t), float(lo[j]), arg[1], float(hi[j]), arg[0], float(ext_min[j]), ext_tag[j][0],
+                 float(ext_min[j] / lo[j]), float(ext_max[j]), ext_tag[j][1], float(ext_max[j] / hi[j])))
+    print("RESULT: control clean:", okc, "; mutants caught:", {v: viol[v] > 0 for v in variants[1:]})
 
 
 if __name__ == "__main__":

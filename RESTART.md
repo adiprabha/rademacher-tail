@@ -1,13 +1,23 @@
-# RESTART — end of Phase 4 (2026-12-21)
+# RESTART — Phase 5 in progress (2026-12-21, draft; final statuses in memos/report_phase5.md)
 
-**Strongest precise claim (C-0037, Theorem P+, unconditional).** Unit vector, magnitudes a₁ ≥ a₂ ≥ a₃ ≥ a₄ ≥ …, h = √2−a₁−a₂, Q = 1−a₁²−a₂², Q₃ = Q−a₃². Pr(Σaᵢεᵢ > √2) ≤ 1/8 if any of: (P1) a₁ ≥ 2√2/3; (P2) Q ≤ min(h², (h+2a₂)²/2, (h+2a₁)²/3, (h+2a₁+2a₂)²/4); (P3) a₃ ≤ h/2, √Q ≥ 3h; (P4) Σaᵢ ≤ √2+2a₂; (P5) packing condition of C-0027; (P6) a₃ ≤ (5/32)h; (P7) Q₃ ≥ ¼, a₄ ≤ (151/4096)√Q₃. Finite: all real vectors n ≤ 11 (C-0001).
+**Strongest precise claim (Theorem P++, C-0048, packet memos/packet_C-0048.md).** Unit vector, magnitudes a₁ ≥ a₂ ≥ …, h = √2−a₁−a₂. Pr(Σaᵢεᵢ > √2) ≤ 1/8 if any of: P1–P7 (Theorem P+, C-0037, CHECKED); P8 a₁ ≤ 24711/100000 (CONDITIONAL on Keller–Klein Prop 4.2, C-0042); P9 (K₁,K₂,1^k) with equality iff k odd and (K₁−K₂)²+2k ≤ 2(K₁+K₂) (C-0049, CHECKED); P10 (K₁,K₂,K₃,1^k) with equality iff s < dist(K₃,{−k,…,k}) (C-0052, PROPOSED, external, one audit, no disputed step); P11 residual a genuine sign sum unimodal on one centred lattice (C-0050, PROPOSED, external, one audit, no disputed step). Finite: all real vectors n ≤ 11 (C-0001).
 
-**Status.** Target open. Every component CHECKED by an auditor who did not write it; fresh statement-only replay of P1–P3 done (memos/replay_C-0024.md), of P4–P7 see memos/replay_C-0037.md. CONDITIONAL: C-0005, C-0006, C-0021, C-0030, C-0032. PROPOSED: LP cells C-0020, C-0031.
+**External round 3 (memos/external_round3.md), all PROPOSED until audited (Task 4d):** T4 a₁ ≤ 1/4 unconditional; T3 target if n ≥ 3 or v ≥ 10, where n = #{i ≥ 3: aᵢ > h}, v = Σ_{i≥3, aᵢ≤h} aᵢ²/h²; T2 real leaders a ≥ b ≥ A with residual (A^m,1^k).
 
-**Open hypotheses.** Sufficient condition S for all residuals. Uncovered: μ = a₃/h > 5/32 outside the LP cells and Theorem R (roughly x = Q/h² below X₂(μ) ≈ 2–4, plus the 57-cell fail band and 217 cells not run); the lattice regime a₃ ≥ h with a₄ ≥ h; (K,K,K,1^k) with k between ≈1.9K and k₀(K); n = 12 all-real (2 h run finished ~680 of 4,138 subtrees). See logs/uncovered.md.
+**Uncovered (the explicit slice; valid only if T2–T4, P10, P11 survive audit).** A counterexample must satisfy ALL of:
+1. a₁ > 1/4;
+2. at most 2 residual weights exceed h (n ≤ 2);
+3. small-residual squared mass Σ_{i≥3, aᵢ≤h} aᵢ² < 10h²;
+4. positive central mass Pr(|R| ≤ h) > 0 (empty central interval forces the other three tails to vanish — external argument, unaudited);
+5. residual R not unimodal on one common lattice;
+6. residual not two-valued (A^m,1^k) with integer ratio, and not (c,1^k);
+7. outside P1–P7: in particular a₁ < 2√2/3, a₃ > (5/32)h, Σaᵢ > √2+2a₂, and not (a₃ ≤ h/2 with √Q ≥ 3h); n ≥ 12.
+Generic real vectors in this slice have incommensurable residual weights; nothing lattice-based applies to them.
 
-**Counterevidence.** None. No counterexample in ~1.08e10 integer lists (C-0017). Obstructions to proof routes: C-0015, C-0022, C-0028, C-0033.
+**Open hypotheses.** PEEL(r) (CONJECTURAL, memos/mixture_peel.md): two-block certificate (log-concave domination for negative translates + moment LP) — the external document claims the second-moment certificate provably fails on (11,11;11,5,5,5,5) and (4,4;4,1⁹) (under audit).
 
-**Next falsification test.** Exact S/E scan on residuals with 5/32 < μ < 1 and 1 < x < X₂(μ) (two-scale lists with many steps), the one band no theorem or cell touches; near-tight example (60³,1¹¹⁴), slack 0.00093.
+**Counterevidence.** None. Exact scans: 12,343,870 vectors (K₁,K₂,c₁,c₂,1^k), 1,032,486 with three peeled weights, ~1.08e10 earlier lists: max = 1/8. Equality cases outside the known families: (7,7,3,3,3,1) (external, under audit).
 
-**Resume.** "Read RESTART.md, PHASES.md and CLAUDE.md, then run Phase 5." Phase 5 = raise 5/32 (sharper atom term in Lemma ZB2, C-0034), statement-only replay of LP lemmas (C-0031), k-step region theorem. First command: `python3 -m pytest tests -q`.
+**Next falsification test.** Exact scan inside the slice: integer vectors with n ≤ 2, v < 10, non-unimodal residual with ≥ 3 distinct values, a₁ > 1/4, n ≥ 12.
+
+**Resume.** "Read RESTART.md, PHASES.md, CLAUDE.md, logs/decisions.md (Phase 5 section), then continue Phase 5 from the usage table." First command: `python3 -m pytest tests -q`.

@@ -17,7 +17,7 @@
 - The competing preprint's three "Region" hypotheses and its thresholds √3, 2 (not audited here; memos/referee_competing.md).
 - PROPOSED and unreviewed: C-0020, C-0031, C-0055, C-0061, C-0063.
 
-**Counterevidence.** None. About 313M exact evaluations with n ≤ 2, maximum 1/8; 2.2M exact vectors for the equality criterion, 0 violations.
+**Counterevidence.** None. About 313M exact evaluations with n ≤ 2, maximum 1/8; over 2M exact vectors for the equality criterion, 0 violations.
 
 **Weakest points.** K3/C-0083 → K6 (every n = 0 cover, and the equality margin, rest on the §6 certificates). Known checker hole (C-0068: missing F row skipped; real data unaffected; not patched). Nine n = 1, 2 table mutants of undecided validity. C-0071's label note (hint in the packet). C-0084 rests on sections 4–5 and on C-FINAL.
 

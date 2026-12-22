@@ -1,0 +1,21 @@
+seed 20261221 vectors 214074 (length<=14: 214072 , length 18: 2 )
+per generator tag: {'rand': 130000, 'heads': 40000, 'K1K2ones': 12000, 'xyy': 8000, 'named': 603, 'named_pm1': 180, 'bdry_a3h_big': 1258, 'bdry_vq': 1507, 'bdry_a3h': 1753, 'bdry_v10': 3013, 'bdry_v10_big': 2924, 'bdry_vq_big': 834, 'h0': 3000, 'short': 9000, 'named18': 2}
+case table: case | vectors | equality(tail=1/8) | c0>0 | c0>0&SumT>0 | c0>0&SumT=0 | minimal centre (exactly 2 central patterns)
+  C0:N<=2[A4]                    30271       0   30271       0   30271       0
+  C1:N=3[A4]                     27817   22423    5394       0    5394    5394
+  C2a:n=0,v<=1/4[A7,A8]           2107       0    2107       3    2104       0
+  C2b:n=0,1/4<v<10[A7,(M)]       57900       0   57900   51423    6477     325
+  C2c:n=0,v>=10[A6,A7]            5379       0    5379    1445    3934       0
+  C3a:n in{1,2},v>=10[A6]          592       2     590       0     590       0
+  C3b:n in{1,2},v<10[X]          70073   20958   49115   12635   36480   11772
+  C4:n>=3[A6]                    19935   11207    8728     168    8560    2250
+sum over cases: 214074  unassigned: 0  doubly assigned: 0
+boundary counts: {'N1': 14029, 'N2': 16242, 'N3': 27817, 'h0': 5418, 'a3_eq_h': 8582, 'some_ai_eq_h': 11286, 'v_eq_quarter': 2356, 'v_eq_10': 5937, 'n12_v_ge10': 592, 'n_ge3_v_lt_quarter': 16057, 'v0_n1': 0, 'v0_n2': 9331, 'v0_n_ge3': 14738, 'c0zero_n0': 0, 'T0_c0pos': 93810, 'had_zero': 99623, 'had_neg': 197814, 'unsorted': 192414}
+equality cases total: 54590
+violations: {'unassigned': 0, 'double': 0, 'identity': 0, 'cfinal': 0, 'E_main': 0, 'Ei': 0, 'Eii': 0, 's_lt': 0, 'tailset': 0, 'boundary_at_eq': 0, 'A7': 0, 'A8': 0, 'M': 0, 'A6': 0, 'X': 0, 'A4': 0, 'A3': 0, 'xcheck': 0, 'central_bdry_at_eq': 0}
+conv-vs-enumeration cross-checks run: 3000
+(E-i) holds [tail set inside {e1=e2=+}] but tail != 1/8: 93810
+tail set == {e1=e2=+, R>0} but tail != 1/8: 41072
+max SumT/c0 seen in A6 region (c0>0): 2/6
+first violations: []
+TOTAL VIOLATIONS: 0

@@ -88,3 +88,5 @@ Components (each reviewed separately; use them as given):
 - (K-d) (M): n = 0 and 1/4 ≤ v ≤ 10 ⇒ Pr(|R| > h) + ΣT ≤ 1 − 3·10⁻⁶.
 - (K-e) Theorem X of Part 4: h > 0, n ∈ {1,2}, v < 10 and ΣT > 0 ⇒ c₀ > ΣT.
 - The identity C-0013: 8·tail = 1 − c₀ + ΣT; the theorem C-FINAL; O1 and C2 of Parts 2–3.
+
+**Correction (director, 2026-12-22 00:07Z).** In Part 5, (E-i) is NOT an equivalent form of the criterion: it is equivalent to ΣT = 0 and follows from equality, but (1,1,1,1) satisfies it with tail 1/16. Found by reviewer EASM (memos/audit_eq_assembly.md). (E-ii) is the criterion itself.

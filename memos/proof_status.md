@@ -99,3 +99,11 @@ Round 5 attacked the items listed above under "nobody has checked" and "would ra
 **Still not done.** Any human reading; any formalisation; a cover that avoids the §6 black box; patching the two checkers; deciding the 9 table mutants; §7/global_bound.py (not used). Every reviewer is a model run in one session on one day.
 
 **Competing preprint (memos/referee_competing.md).** Nichols, v2.2, repo commit 04380feb (2026-12-21 07:45:52Z) claims the same bound and two further thresholds, with all analysis in three "Region" hypotheses not audited by us. No exact result of ours contradicts it. Nothing of it is committed here and none of its code was run; one lemma of it (C-0071) is used, with attribution, in the second route only.
+
+## Update after round 6 (2026-12-22 00:07Z)
+
+C-FINAL: unchanged (CHECKED; no step disputed). Round 6 added the **equality theorem** (C-0057, formerly CONJECTURAL): tail = 1/8 iff no signed sum of the coordinates from the third on lies in [−h, h]. Dependency table, weakest links and what is not done: memos/equality_status.md. It uses C-FINAL's components as follows: Theorem 3's lemma chain (K2) for n ≥ 3 or v ≥ 10; the independent n = 0 cover's method with a tightened budget and the §6 margins (K6) for n = 0; sections 4–5 with their tables (K4, K5) and C-FINAL itself for n = 1, 2. So it adds no independent support to C-FINAL and inherits all of its caveats.
+
+By-products reviewed in round 6 that bear on C-FINAL: (i) dual form (C-0082): C-FINAL ⇔ every set of more than 2^(N−3) sign vectors in {−1,1}^N has a convex combination of norm ≤ √2; (ii) inclusive form (C-0081): Pr(X ≥ √2‖a‖) ≤ 1/8 unless √2a/‖a‖ lies in the convex hull of the boundary patterns; (iii) the stopping lemma works with any head {1,2,k} (C-0082) and has an exact defect identity (C-0078); (iv) the section-6 maxima were re-run a third time (CVB) with matching hashes.
+
+Still open on the C-FINAL side (unchanged): the checker hole of C-0068 (not patched), the nine undecided n = 1, 2 table mutants, no human reading, no formalisation.

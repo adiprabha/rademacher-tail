@@ -1,0 +1,15 @@
+[15, 15, 5, 2] case ['C3b:n in{1,2},v<10[X]'] n 2 tail 2 / 16 c0cnt 0 SumTcnt 0 of 4 eq True E-i True tailset True bdry 0 s<sqrt2-d True a3=h False v=1/4 False v=10 False
+[313, 217, 104, 32, 32] case ['C3b:n in{1,2},v<10[X]'] n 1 tail 4 / 32 c0cnt 0 SumTcnt 0 of 8 eq True E-i True tailset True bdry 0 s<sqrt2-d True a3=h False v=1/4 False v=10 False
+[7, 7, 3, 3, 3, 1] case ['C4:n>=3[A6]'] n 3 tail 8 / 64 c0cnt 0 SumTcnt 0 of 16 eq True E-i True tailset True bdry 0 s<sqrt2-d True a3=h False v=1/4 False v=10 False
+[160, 158, 18, 1]...len18 case ['C3a:n in{1,2},v>=10[A6]'] n 1 tail 32768 / 262144 c0cnt 0 SumTcnt 0 of 65536 eq True E-i True tailset True bdry 0 s<sqrt2-d True a3=h False v=1/4 False v=10 False
+[1, 1, 1] case ['C1:N=3[A4]'] n 1 tail 1 / 8 c0cnt 0 SumTcnt 0 of 2 eq True E-i True tailset True bdry 0 s<sqrt2-d True a3=h False v=1/4 False v=10 False
+[1, 1, 1, 1] case ['C3b:n in{1,2},v<10[X]'] n 2 tail 1 / 16 c0cnt 2 SumTcnt 0 of 4 eq False E-i True tailset True bdry 0 s<sqrt2-d True a3=h False v=1/4 False v=10 False
+[4, 1, 1] case ['C1:N=3[A4]'] n 0 tail 0 / 8 c0cnt 2 SumTcnt 0 of 2 eq False E-i True tailset False bdry 1 s<sqrt2-d True a3=h True v=1/4 False v=10 False
+[1, 1] case ['C0:N<=2[A4]'] n 0 tail 0 / 4 c0cnt 1 SumTcnt 0 of 1 eq False E-i True tailset True bdry 1 s<sqrt2-d True a3=h False v=1/4 False v=10 False
+[1] case ['C0:N<=2[A4]'] n 0 tail 0 / 2 c0cnt 1 SumTcnt 0 of 1 eq False E-i True tailset True bdry 0 s<sqrt2-d True a3=h False v=1/4 False v=10 False
+[11, 9, 2, 2]...len12 case ['C2c:n=0,v>=10[A6,A7]'] n 0 tail 386 / 4096 c0cnt 252 SumTcnt 0 of 1024 eq False E-i True tailset True bdry 1 s<sqrt2-d False a3=h True v=1/4 False v=10 True
+[145, 25, 16, 12] case ['C2a:n=0,v<=1/4[A7,A8]'] n 0 tail 0 / 16 c0cnt 4 SumTcnt 0 of 4 eq False E-i True tailset False bdry 0 s<sqrt2-d True a3=h False v=1/4 True v=10 False
+(K1,K2,1^k) k odd: vectors 20000 equality 11843 (prediction matched on all)
+(x,y,y): vectors 20000 equality 13142 (equality iff x < 4y matched on all)
++-1 perturbations of scaled named vectors: 6000 equality 5941 minimal nonempty centre (2 central patterns) 33
+VIOLATIONS: 0
